@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="cs" class="">
+<!--#include virtual="/includes/cs/head.html"-->
+<body class="min-h-screen bg-gray-50 dark:bg-gray-950 flex flex-col transition-colors duration-200">
+
+<!--#include virtual="/includes/cs/nav.html"-->
+
+<main class="flex-1 max-w-5xl mx-auto px-4 sm:px-6 py-16 w-full">
+  <header class="mb-12 text-center">
+    <h1 class="text-4xl font-bold text-gray-900 dark:text-gray-100 mb-3">Moje projekty</h1>
+    <p class="text-gray-600 dark:text-gray-400 text-lg max-w-xl mx-auto">
+      Sbírka mých osobních a akademických projektů.
+    </p>
+  </header>
+
+  <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+
+    <!-- SVComp -->
+    <article class="group flex flex-col bg-white dark:bg-gray-900 rounded-2xl border border-gray-100 dark:border-gray-800 p-6 shadow-sm hover:shadow-md hover:border-sky-200 dark:hover:border-sky-800 transition-all duration-200">
+      <h2 class="text-xl font-semibold text-gray-900 dark:text-gray-100 mb-2 group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors">
+        SVComp
+      </h2>
+      <p class="text-sm text-gray-600 dark:text-gray-400 mb-5 flex-1">
+        Nástroje pro formální verifikaci softwaru a experimenty pro soutěž SV-Comp.
+      </p>
+      <a href="https://svcomp.strachy.win"
+        class="inline-flex items-center gap-1.5 text-sm font-medium text-sky-600 dark:text-sky-400 hover:underline">
+        svcomp.strachy.win
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+        </svg>
+      </a>
+    </article>
+
+    <!-- Sisyphos -->
+    <article class="group flex flex-col bg-white dark:bg-gray-900 rounded-2xl border border-gray-100 dark:border-gray-800 p-6 shadow-sm hover:shadow-md hover:border-sky-200 dark:hover:border-sky-800 transition-all duration-200">
+      <h2 class="text-xl font-semibold text-gray-900 dark:text-gray-100 mb-2 group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors">
+        Sisyphos
+      </h2>
+      <p class="text-sm text-gray-600 dark:text-gray-400 mb-5 flex-1">
+        Platforma pro automatizaci a správu domácí infrastruktury (homelab).
+      </p>
+      <a href="https://sisyphos.strachy.win"
+        class="inline-flex items-center gap-1.5 text-sm font-medium text-sky-600 dark:text-sky-400 hover:underline">
+        sisyphos.strachy.win
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+        </svg>
+      </a>
+    </article>
+
+    <!-- Grants & Scholarships Management System -->
+    <article class="group flex flex-col bg-white dark:bg-gray-900 rounded-2xl border border-gray-100 dark:border-gray-800 p-6 shadow-sm hover:shadow-md hover:border-sky-200 dark:hover:border-sky-800 transition-all duration-200">
+      <h2 class="text-xl font-semibold text-gray-900 dark:text-gray-100 mb-2 group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors">
+        Granty &amp; stipendia
+      </h2>
+      <p class="text-sm text-gray-600 dark:text-gray-400 mb-4 flex-1">
+        Systém pro správu grantů a stipendií.
+      </p>
+      <div class="border-t border-gray-100 dark:border-gray-800 pt-4 space-y-2">
+        <a href="https://student.strachy.win"
+          class="flex items-center justify-between text-sm rounded-lg hover:bg-sky-50 dark:hover:bg-sky-950/30 -mx-2 px-2 py-1 transition-colors group/link">
+          <span class="text-gray-600 dark:text-gray-400 group-hover/link:text-sky-700 dark:group-hover/link:text-sky-300">Studentský portál</span>
+          <span class="text-sky-500 dark:text-sky-400 text-xs font-mono">student ↗</span>
+        </a>
+        <a href="https://admin.strachy.win"
+          class="flex items-center justify-between text-sm rounded-lg hover:bg-sky-50 dark:hover:bg-sky-950/30 -mx-2 px-2 py-1 transition-colors group/link">
+          <span class="text-gray-600 dark:text-gray-400 group-hover/link:text-sky-700 dark:group-hover/link:text-sky-300">Administrace</span>
+          <span class="text-sky-500 dark:text-sky-400 text-xs font-mono">admin ↗</span>
+        </a>
+        <a href="https://mail.strachy.win"
+          class="flex items-center justify-between text-sm rounded-lg hover:bg-sky-50 dark:hover:bg-sky-950/30 -mx-2 px-2 py-1 transition-colors group/link">
+          <span class="text-gray-600 dark:text-gray-400 group-hover/link:text-sky-700 dark:group-hover/link:text-sky-300">Pošta</span>
+          <span class="text-sky-500 dark:text-sky-400 text-xs font-mono">mail ↗</span>
+        </a>
+      </div>
+    </article>
+
+  </div>
+</main>
+
+<!--#include virtual="/includes/cs/footer.html"-->
+
+</body>
+</html>
