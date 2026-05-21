@@ -2,7 +2,6 @@
 
 Personal project hub and portfolio landing page — a clean, card-based site linking to all my subdomain projects.
 
-[![CI](https://github.com/strachy/StrachyDotWin/actions/workflows/ci.yml/badge.svg)](https://github.com/strachy/StrachyDotWin/actions/workflows/ci.yml)
 [![Website](https://img.shields.io/website?url=https%3A%2F%2Fstrachy.win)](https://strachy.win)
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?logo=tailwindcss&logoColor=white)
