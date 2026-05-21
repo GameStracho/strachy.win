@@ -31,8 +31,6 @@ services:
   nginx:
     build: .
     profiles: [public]
-    ports:
-      - "${PORT:-80}:80"
     restart: unless-stopped
 
   cloudflared:
