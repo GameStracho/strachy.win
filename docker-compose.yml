@@ -9,10 +9,8 @@ services:
     ports:
       - "${PORT:-80}:80"
     volumes:
+      - ./src:/usr/share/nginx/html:ro
       - compiled-css:/usr/share/nginx/html/css
-      - ./src/index.html:/usr/share/nginx/html/index.html:ro
-      - ./src/cs:/usr/share/nginx/html/cs:ro
-      - ./src/includes:/usr/share/nginx/html/includes:ro
     restart: unless-stopped
 
   css-watcher:

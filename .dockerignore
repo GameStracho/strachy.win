@@ -1,0 +1,16 @@
+# Build artefacts
+public/
+
+# Source control
+.git
+.github
+
+# Dependencies
+node_modules
+
+# Docs & licence (not needed in image)
+README.md
+LICENSE
+
+# Local secrets
+.env

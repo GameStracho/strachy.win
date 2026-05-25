@@ -16,9 +16,7 @@ FROM nginx:alpine
 
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 
-COPY src/index.html /usr/share/nginx/html/
-COPY src/cs/ /usr/share/nginx/html/cs/
-COPY src/includes/ /usr/share/nginx/html/includes/
+COPY src/ /usr/share/nginx/html/
 COPY --from=builder /app/public/css/styles.css /usr/share/nginx/html/css/styles.css
 
 EXPOSE 80
