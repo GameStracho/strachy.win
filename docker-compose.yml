@@ -1,31 +1,13 @@
 services:
   # ── develop profile ──────────────────────────────────────────────────────────
-  # nginx-dev reads compiled CSS from the shared 'compiled-css' volume.
-  # The css-watcher sidecar watches for changes and rewrites the volume in place,
-  # so CSS hot-reload works without rebuilding the image.
   nginx-dev:
     build: .
     profiles: [develop]
     ports:
       - "${PORT:-80}:80"
-    volumes:
-      - ./src:/usr/share/nginx/html:ro
-      - compiled-css:/usr/share/nginx/html/css
-    restart: unless-stopped
-
-  css-watcher:
-    image: oven/bun:1-alpine
-    profiles: [develop]
-    working_dir: /app
-    volumes:
-      - .:/app
-      - bun-modules:/app/node_modules
-      - compiled-css:/app/public/css
-    command: sh -c "bun install --frozen-lockfile && bun run dev"
     restart: unless-stopped
 
   # ── public profile ───────────────────────────────────────────────────────────
-  # CSS is baked into the image at build time. No watcher needed.
   nginx:
     build: .
     profiles: [public]
@@ -39,7 +21,3 @@ services:
       - TUNNEL_TOKEN=${CF_TUNNEL_TOKEN}
     depends_on: [nginx]
     restart: unless-stopped
-
-volumes:
-  compiled-css:
-  bun-modules:
