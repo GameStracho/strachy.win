@@ -7,7 +7,7 @@
       <div class="flex items-center gap-1.5 text-sm font-medium">
         <span class="text-sky-600 dark:text-sky-400 font-semibold">EN</span>
         <span class="text-gray-300 dark:text-gray-700">|</span>
-        <a href="/cs/" class="text-gray-500 dark:text-gray-400 hover:text-sky-600 dark:hover:text-sky-400 transition-colors">CS</a>
+        <a id="lang-cs" href="/cs/" class="text-gray-500 dark:text-gray-400 hover:text-sky-600 dark:hover:text-sky-400 transition-colors">CS</a>
       </div>
       <button id="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode"
         class="p-2 rounded-lg text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
@@ -28,4 +28,5 @@
     var isDark = document.documentElement.classList.toggle('dark');
     localStorage.setItem('theme', isDark ? 'dark' : 'light');
   }
+  document.getElementById('lang-cs').href = '/cs' + window.location.pathname;
 </script>
