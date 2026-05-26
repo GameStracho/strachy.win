@@ -36,11 +36,17 @@ Personal project hub and portfolio landing page — a clean, card-based site lin
 ```
 src/
 ├── includes/
-│   ├── en/           # English SSI partials (head.html, nav.html, footer.html)
-│   └── cs/           # Czech SSI partials
+│   ├── en/                   # English SSI partials (head.html, nav.html, footer.html)
+│   └── cs/                   # Czech SSI partials
+├── en/
+│   ├── index.html            # English hub page (default, served at /)
+│   └── 20-games-challenge/   # English challenge pages
 ├── cs/
-│   └── index.html    # Czech hub page
-└── index.html        # English hub page (default)
+│   ├── index.html            # Czech hub page (served at /cs/)
+│   └── 20-games-challenge/   # Czech challenge pages
+├── games/                    # Godot HTML5 export assets (one subdirectory per game)
+└── css/
+    └── input.css             # Tailwind CSS entry point
 ```
 
 ## Getting Started
@@ -69,20 +75,19 @@ docker compose up --build
 
 The site is available at `http://localhost` (or the port you configured).
 
-### How CSS live-reload works (develop profile)
+### CSS compilation
 
-The `develop` profile starts two containers:
+Tailwind CSS is compiled during the Docker image build (Dockerfile Stage 1). There is no live-reload mechanism — the built CSS is baked into the image.
 
-| Container | Role |
-|---|---|
-| `nginx-dev` | Serves static files; reads CSS from the shared `compiled-css` Docker volume |
-| `css-watcher` | Runs `oven/bun:1-alpine`; installs deps and runs the Tailwind watcher, writing output CSS into the same `compiled-css` volume |
+> **Any change** requires `docker compose up --build` to rebuild the image and pick up the new content.
+> **Adding new Tailwind utility classes** to HTML files also requires a rebuild so the CSS compiler can include them.
 
-On startup the watcher produces the initial CSS. From that point on, any change to an HTML file in `src/` causes the watcher to recompile and overwrite the CSS in the shared volume — nginx picks up the new file on the next request, no container rebuild needed.
+To build CSS locally without Docker (e.g. to check output before committing):
 
-> **HTML changes** are served immediately (nginx reads from the image's file system).
-> **Tailwind class changes** in HTML trigger an automatic CSS rebuild by `css-watcher`.
-> **nginx.conf / Dockerfile changes** require `docker compose up --build` to rebuild the image.
+```bash
+bun install
+bun run build
+```
 
 
 ## Configuration
@@ -99,7 +104,7 @@ All runtime settings are controlled through `.env` (copy from `.env.example`):
 
 | Profile | Services | Use case |
 |---|---|---|
-| `develop` | `nginx-dev` + `css-watcher` | Local development with live CSS reload |
+| `develop` | `nginx-dev` | Local development — serves the built image on a configurable port |
 | `public` | `nginx` + `cloudflared` | Production deployment via Cloudflare Tunnel |
 
 ### Switching to the `public` profile
