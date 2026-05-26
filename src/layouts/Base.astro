@@ -6,6 +6,8 @@ interface Props {
   lang: 'en' | 'cs';
   title?: string;
   description?: string;
+  backHref?: string;
+  backLabel?: string;
 }
 
 const {
@@ -14,6 +16,8 @@ const {
   description = lang === 'en'
     ? 'strachy.win — personal project hub'
     : 'strachy.win — osobní rozcestník projektů',
+  backHref,
+  backLabel,
 } = Astro.props;
 ---
 <!DOCTYPE html>
@@ -39,6 +43,14 @@ const {
   <Nav lang={lang} />
 
   <main class="flex-1 max-w-5xl mx-auto px-4 sm:px-6 py-16 w-full">
+    {backHref && (
+      <div class="mb-8 -mt-6">
+        <a href={backHref}
+          class="inline-flex items-center gap-1.5 text-sm text-gray-500 dark:text-gray-400 hover:text-sky-600 dark:hover:text-sky-400 transition-colors">
+          ← {backLabel}
+        </a>
+      </div>
+    )}
     <slot />
   </main>
 

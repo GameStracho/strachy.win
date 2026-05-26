@@ -6,7 +6,8 @@ import GameListRow from '../../../components/GameListRow.astro';
 
 const games = (await getCollection('games')).sort((a: { data: { number: number; }; }, b: { data: { number: number; }; }) => a.data.number - b.data.number);
 ---
-<Base lang="en" title="20 Games Challenge | strachy.win" description="Learning game development by remaking 20 classic games with Godot Engine.">
+<Base lang="en" title="20 Games Challenge | strachy.win" description="Learning game development by remaking 20 classic games with Godot Engine."
+  backHref="/en/" backLabel="Projects">
 
   <header class="mb-10 text-center">
     <h1 class="text-4xl font-bold text-gray-900 dark:text-gray-100 mb-3">20 Games Challenge</h1>
