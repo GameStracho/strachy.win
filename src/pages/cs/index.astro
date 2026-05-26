@@ -1,0 +1,63 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import CardLink from '../../components/CardLink.astro';
+---
+<Base lang="cs" title="strachy.win" description="strachy.win — osobní rozcestník projektů">
+
+  <header class="mb-12 text-center">
+    <h1 class="text-4xl font-bold text-gray-900 dark:text-gray-100 mb-3">Moje projekty</h1>
+    <p class="text-gray-600 dark:text-gray-400 text-lg max-w-xl mx-auto">
+      Sbírka mých osobních a akademických projektů.
+    </p>
+  </header>
+
+  <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+
+    <ProjectCard
+      title="20 Games Challenge"
+      year="2026"
+      wip={true}
+      description="Výzva k učení vývoje her přetvořením 20 klasických videoher se zvyšující se složitostí v herním enginu Godot."
+    >
+      <CardLink href="/cs/20-games-challenge/" label="Přehled" />
+    </ProjectCard>
+
+    <ProjectCard
+      title="Granty & stipendia"
+      year="2026"
+      description="Systém pro správu grantů a stipendií - 4členný týmový projekt."
+    >
+      <CardLink href="https://student.strachy.win" label="Studentský portál" indicator="student ↗" />
+      <CardLink href="https://admin.strachy.win" label="Administrace" indicator="admin ↗" />
+      <CardLink href="https://mail.strachy.win" label="Pošta" indicator="mail ↗" />
+    </ProjectCard>
+
+    <ProjectCard
+      title="SV-COMP Evaluation Scripts"
+      year="2025–2026"
+      description="Webová aplikace a nástroje pro načítání, vyhodnocování a vizualizaci výsledků ze soutěže SV-COMP."
+    >
+      <CardLink href="https://svcomp.strachy.win" label="Stránky" indicator="sv-comp ↗" />
+      <CardLink href="https://gitlab.fi.muni.cz/xstrach/sv-comp" label="Repozitář" indicator="GitLab ↗" />
+    </ProjectCard>
+
+    <ProjectCard
+      title="GolfMania"
+      year="2025–2026"
+      description="3D hra mini-golfu s fyzikou míčku, dynamickým osvětlením, mlhou a post-processingem, napsaná v C++ s OpenGL 4.5."
+    >
+      <CardLink href="https://gitlab.fi.muni.cz/xstrach/golfmania" label="Repozitář" indicator="GitLab ↗" />
+    </ProjectCard>
+
+    <ProjectCard
+      title="Tournament Manager"
+      year="2025"
+      description="Desktopová aplikace (WPF a Avalonia) pro správu hokejových turnajů s automatickým generováním zápasů."
+    >
+      <CardLink href="https://gitlab.fi.muni.cz/xstrach/pv178-project" label="Repozitář" indicator="GitLab ↗" />
+    </ProjectCard>
+
+  </div>
+
+</Base>

@@ -1,0 +1,51 @@
+---
+import { getCollection } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
+import Base from '../../../../layouts/Base.astro';
+
+export async function getStaticPaths() {
+  const games = await getCollection('games');
+  return games.map((entry: CollectionEntry<'games'>) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+interface Props {
+  entry: CollectionEntry<'games'>;
+}
+
+const { entry } = Astro.props;
+const { name, engineJs, triviaEn, controlsEn } = entry.data;
+const slug = entry.id;
+---
+<Base lang="en" title={`${name} | strachy.win`} description={triviaEn.substring(0, 160)}>
+
+  <header class="mb-10 text-center">
+    <h1 class="text-4xl font-bold text-gray-900 dark:text-gray-100 mb-1">{name}</h1>
+    <p class="text-sm text-gray-400 dark:text-gray-500">
+      <a href="/en/20-games-challenge/" class="hover:text-sky-500 transition-colors">20 Games Challenge</a>
+    </p>
+  </header>
+
+  <section class="max-w-2xl mx-auto mb-10">
+    <h2 class="text-sm font-semibold uppercase tracking-widest text-gray-400 dark:text-gray-500 mb-3">About</h2>
+    <p class="text-gray-600 dark:text-gray-400 leading-relaxed">{triviaEn}</p>
+  </section>
+
+  <section class="mb-10 flex flex-col items-center">
+    <div class="rounded-2xl border border-gray-200 dark:border-gray-800 overflow-hidden shadow-md bg-black">
+      <canvas id="canvas" style="display:block;width:800px;height:600px;"></canvas>
+    </div>
+    <script is:inline src={`/games/${slug}/${engineJs}`}></script>
+    <script is:inline src={`/games/${slug}/init.js`}></script>
+  </section>
+
+  <section class="max-w-2xl mx-auto">
+    <h2 class="text-sm font-semibold uppercase tracking-widest text-gray-400 dark:text-gray-500 mb-3">Controls</h2>
+    <ul class="space-y-1 text-gray-600 dark:text-gray-400 leading-relaxed">
+      {controlsEn.map((item: unknown) => <li>{item}</li>)}
+    </ul>
+  </section>
+
+</Base>

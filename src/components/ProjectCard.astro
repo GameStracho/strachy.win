@@ -1,0 +1,30 @@
+---
+interface Props {
+  title: string;
+  year: string;
+  wip?: boolean;
+  description: string;
+}
+const { title, year, wip = false, description } = Astro.props;
+---
+<article class="group flex flex-col bg-white dark:bg-gray-900 rounded-2xl border border-gray-100 dark:border-gray-800 p-6 shadow-sm hover:shadow-md hover:border-sky-200 dark:hover:border-sky-800 transition-all duration-200">
+  <div class="flex items-start justify-between gap-2 mb-2">
+    <h2 class="text-xl font-semibold text-gray-900 dark:text-gray-100 group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors">
+      {title}
+    </h2>
+    <div class="flex items-center gap-1.5 shrink-0">
+      <span class="inline-flex items-center text-xs font-medium px-2 py-0.5 rounded-full bg-gray-100 text-gray-500 dark:bg-gray-800 dark:text-gray-400">
+        {year}
+      </span>
+      {wip && (
+        <span class="inline-flex items-center text-xs font-medium px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-900 dark:text-amber-200">
+          WIP
+        </span>
+      )}
+    </div>
+  </div>
+  <p class="text-sm text-gray-600 dark:text-gray-400 mb-4 flex-1">{description}</p>
+  <div class="border-t border-gray-100 dark:border-gray-800 pt-4 space-y-2">
+    <slot />
+  </div>
+</article>

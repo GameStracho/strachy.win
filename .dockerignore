@@ -1,5 +1,6 @@
 # Build artefacts
-public/
+.astro/
+dist/
 
 # Source control
 .git

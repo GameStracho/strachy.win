@@ -3,7 +3,7 @@
 Personal project hub and portfolio landing page — a clean, card-based site linking to all my subdomain projects.
 
 [![Website](https://img.shields.io/website?url=https%3A%2F%2Fstrachy.win)](https://strachy.win)
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)
+![Astro](https://img.shields.io/badge/Astro-FF5D01?logo=astro&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?logo=tailwindcss&logoColor=white)
 ![Bun](https://img.shields.io/badge/Bun-000000?logo=bun&logoColor=white)
 ![nginx](https://img.shields.io/badge/nginx-009639?logo=nginx&logoColor=white)
@@ -12,10 +12,10 @@ Personal project hub and portfolio landing page — a clean, card-based site lin
 
 ## Features
 
-- Available in **English** (default, `/`) and **Czech** (`/cs/`)
+- Available in **English** (`/en/`) and **Czech** (`/cs/`)
 - **Light / dark mode** — follows system preference, toggleable with localStorage persistence
-- **SSI (Server Side Includes)** — shared nav, footer, and `<head>` partials across all pages
-- Served by **nginx** in a minimal **Docker** Alpine container
+- **Astro components** — shared nav, footer, and layout shell across all pages
+- Served by **nginx** in a minimal **Docker** Alpine container via a pre-built static site
 - Optional **Cloudflare Tunnel** integration via Docker Compose profile
 - CI/CD via **GitHub Actions** — validates build on every push and pull request
 
@@ -23,8 +23,8 @@ Personal project hub and portfolio landing page — a clean, card-based site lin
 
 | Layer | Technology |
 |---|---|
-| Markup | HTML5 with SSI |
-| Styling | Tailwind CSS v3 (CLI build, minified) |
+| Framework | Astro v5 (SSG) |
+| Styling | Tailwind CSS v3 |
 | Runtime / package manager | Bun |
 | Web server | nginx (Alpine) |
 | Containerisation | Docker + Docker Compose |
@@ -35,18 +35,18 @@ Personal project hub and portfolio landing page — a clean, card-based site lin
 
 ```
 src/
-├── includes/
-│   ├── en/                   # English SSI partials (head.html, nav.html, footer.html)
-│   └── cs/                   # Czech SSI partials
-├── en/
-│   ├── index.html            # English hub page (default, served at /)
-│   └── 20-games-challenge/   # English challenge pages
-├── cs/
-│   ├── index.html            # Czech hub page (served at /cs/)
-│   └── 20-games-challenge/   # Czech challenge pages
-├── games/                    # Godot HTML5 export assets (one subdirectory per game)
-└── css/
-    └── input.css             # Tailwind CSS entry point
+├── layouts/
+│   └── Base.astro               # Full page shell
+├── components/                  # Shared components: Nav, Footer, ProjectCard, etc.
+├── content/
+│   └── games/                   # Content collection: one JSON per game
+├── pages/
+│   ├── en/                      # English pages (served at /en/)
+│   └── cs/                      # Czech pages (served at /cs/)
+└── styles/
+    └── global.css               # Tailwind CSS entry point
+public/
+└── games/                       # Godot HTML5 export assets (one subdirectory per game)
 ```
 
 ## Getting Started
@@ -55,7 +55,7 @@ src/
 
 - [Docker](https://www.docker.com/) with the Compose plugin
 
-No other tools need to be installed locally — Bun and Tailwind CSS run inside Docker.
+No other tools need to be installed locally — Bun and Astro run inside Docker.
 
 ### 1. Clone and configure
 
@@ -75,19 +75,18 @@ docker compose up --build
 
 The site is available at `http://localhost` (or the port you configured).
 
-### CSS compilation
+### Local development (optional)
 
-Tailwind CSS is compiled during the Docker image build (Dockerfile Stage 1). There is no live-reload mechanism — the built CSS is baked into the image.
-
-> **Any change** requires `docker compose up --build` to rebuild the image and pick up the new content.
-> **Adding new Tailwind utility classes** to HTML files also requires a rebuild so the CSS compiler can include them.
-
-To build CSS locally without Docker (e.g. to check output before committing):
+For a faster iteration loop with hot-reload, run Astro's dev server directly:
 
 ```bash
 bun install
-bun run build
+bun run dev
+# Visit http://localhost:4321/
 ```
+
+> **Any change** to pages, components, or layout is picked up instantly by `bun run dev`.  
+> For Docker: `docker compose up --build` to rebuild the image.
 
 
 ## Configuration
