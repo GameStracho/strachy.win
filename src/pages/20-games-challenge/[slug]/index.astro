@@ -9,6 +9,6 @@ export async function getStaticPaths() {
   }));
 }
 
-const slug = Astro.params;
+const { slug } = Astro.params;
 return Astro.redirect(`/en/20-games-challenge/${slug}/`, 301);
 ---

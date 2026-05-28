@@ -20,6 +20,8 @@ Built with Astro (SSG) and Tailwind CSS.
 | Public tunnel | Cloudflare Tunnel (`cloudflared`) | latest |
 | Game engine (games) | Godot Engine | 4.x (HTML5 export) |
 | Generator script | Python | 3 (stdlib only) |
+| Testing (E2E) | Playwright (core) | v1.60.x |
+| Testing (runner) | bun:test | built-in with Bun |
 
 Tailwind CSS class usage is scanned from `.astro`, `.html`, `.ts`, and `.tsx` files.  
 There is no JavaScript framework used at runtime — all interactivity (dark mode toggle, language switch) is vanilla JS written inline in Astro components.  
@@ -36,12 +38,27 @@ StrachyDotWin/
 ├── docker-compose.yml       # develop and public profiles
 ├── nginx.conf               # nginx server block (COOP/COEP headers)
 ├── package.json             # Scripts: dev, build, preview
+├── bunfig.toml              # Bun configuration (test timeout, preload)
 ├── tailwind.config.js       # Tailwind config (darkMode: class, content: src/**/*.{astro,html,ts,tsx})
 ├── .env                     # Local config (gitignored) — see .env.example
 ├── .env.example             # Template for .env
 ├── .dockerignore            # Excludes .astro/, dist/, node_modules, .git, .env
 ├── scripts/
 │   └── new_game.py          # Interactive generator: Godot export → content JSON + init.js
+├── tests/                   # Test suite (bun test)
+│   ├── setup.ts             # Global preview server + Chromium lifecycle (preloaded)
+│   ├── helpers.ts           # Shared BASE_URL and newPage() factory
+│   ├── content.test.ts      # Unit: content collection schema validation
+│   ├── redirects.test.ts    # Redirect chain and 404 tests
+│   ├── ui.test.ts           # JS: dark mode, language switcher, footer year
+│   ├── navigation.test.ts   # E2E: click-through flows
+│   └── pages/               # Per-page browser tests
+│       ├── en-home.test.ts
+│       ├── cs-home.test.ts
+│       ├── en-games-list.test.ts
+│       ├── cs-games-list.test.ts
+│       ├── en-pong.test.ts
+│       └── cs-pong.test.ts
 ├── public/
 │   └── games/               # Godot HTML5 export assets, one subdirectory per game
 │       └── {slug}/          # e.g. pong/ — .js, .wasm, .pck, init.js, …
@@ -143,6 +160,7 @@ Scripts in `package.json`:
 | `bun run dev` | `astro dev` | Local development server with hot-reload and COOP/COEP headers |
 | `bun run build` | `astro build` | Production static build; invoked automatically by the Dockerfile |
 | `bun run preview` | `astro preview` | Preview the `dist/` output locally |
+| `bun test` | `bun test` | Run the full test suite (requires `dist/` — run `bun run build` first) |
 
 `bun run dev` starts Astro's built-in dev server (default port 4321) with COOP/COEP headers configured in `astro.config.mjs`. The static output in `dist/` does not need to be committed.
 
@@ -177,6 +195,8 @@ Every page uses `src/layouts/Base.astro` as its layout shell.
 | `lang` | `'en' \| 'cs'` | — | Sets `<html lang>` and determines which locale components render |
 | `title` | `string` | `'strachy.win'` | `<title>` element content |
 | `description` | `string` | site tagline | `<meta name="description">` content |
+| `backHref` | `string` | — | If provided, renders a `←` back-navigation link above the page slot |
+| `backLabel` | `string` | — | Label text for the back link (displayed as `← {backLabel}`) |
 
 **Named slot:** `head` — allows individual pages to inject extra `<meta>` or `<link>` tags into `<head>`.
 
@@ -236,8 +256,8 @@ Defined in `src/content/config.ts` with `type: 'data'`.
 | `engineJs` | `string` | Filename of the Godot Engine JS file (e.g. `"pong.js"`) |
 | `triviaEn` | `string` | About / trivia paragraph (English) |
 | `triviaCs` | `string` | About / trivia paragraph (Czech) |
-| `controlsEn` | `string` | Controls description (English) |
-| `controlsCs` | `string` | Controls description (Czech) |
+| `controlsEn` | `string[]` | Controls list (English) — one entry per control |
+| `controlsCs` | `string[]` | Controls list (Czech) — one entry per control |
 
 Each game is one JSON file at `src/content/games/{slug}.json`. The `slug` (file name without extension) is used as the URL path segment.
 
@@ -398,3 +418,68 @@ docker compose up --build -d
 ```
 
 The `cloudflared` service establishes an outbound-only Cloudflare Tunnel to strachy.win — no inbound firewall ports need to be opened on the host.
+
+---
+
+## Testing
+
+### Stack
+
+The test suite uses **Playwright** (the core browser-automation library, not `@playwright/test`) as the browser driver, called from within **bun:test** (Bun's built-in Jest-compatible test runner). This means the entire suite — unit tests, browser tests, and E2E flows — is run with a single command:
+
+```bash
+bunx playwright install chromium  # download browser binaries (once)
+bun run build                     # produce dist/
+bun test                          # run all tests
+```
+
+A `bunfig.toml` at the project root configures bun:test:
+- **Timeout**: 30 000 ms per test (covers browser navigation).
+- **Preload**: `tests/setup.ts` is injected before any test file; it spawns `astro preview` on port **4322** and launches a shared Chromium instance. Both are torn down via a global `afterAll`. If the `BASE_URL` environment variable is set, the server step is skipped (useful for testing against a dev server or production).
+
+### File structure
+
+```
+tests/
+├── setup.ts              # Preloaded: global server + browser lifecycle
+├── helpers.ts            # BASE_URL constant, newPage() factory
+├── content.test.ts       # Unit: validates every game JSON against the schema
+├── redirects.test.ts     # Redirect chain (/, /20-games-challenge/, dynamic slug) + 404
+├── ui.test.ts            # Dark mode toggle, localStorage persistence, lang-switcher hrefs, footer year, aria-labels
+├── navigation.test.ts    # Click-through flows (home → list → game → back → lang switch)
+└── pages/
+    ├── en-home.test.ts         # /en/
+    ├── cs-home.test.ts         # /cs/
+    ├── en-games-list.test.ts   # /en/20-games-challenge/
+    ├── cs-games-list.test.ts   # /cs/20-games-challenge/
+    ├── en-pong.test.ts         # /en/20-games-challenge/pong/
+    └── cs-pong.test.ts         # /cs/20-games-challenge/pong/
+```
+
+### Test coverage
+
+| File | What is tested |
+|---|---|
+| `content.test.ts` | Schema types, positive integers, non-empty strings, array fields, viewport dimensions |
+| `pages/en-home.test.ts` | `lang`, title, meta description, h1, 5 cards, WIP badge, links, nav state, footer text |
+| `pages/cs-home.test.ts` | Same as EN home but in Czech |
+| `pages/en-games-list.test.ts` | Title, h1, h2, back link, Pong row text + href |
+| `pages/cs-games-list.test.ts` | Same in Czech (h2 = "Hry", back label = "Projekty") |
+| `pages/en-pong.test.ts` | Title, h1, About/Controls headings, trivia, control list items, canvas dimensions, script srcs, back link, game-wrapper style |
+| `pages/cs-pong.test.ts` | Same in Czech (O hře / Ovládání headings, Czech control text) |
+| `redirects.test.ts` | `/` → `/en/`, `/20-games-challenge/` → `/en/20-games-challenge/`, `/20-games-challenge/pong/` → `/en/20-games-challenge/pong/`, unknown route → 404 |
+| `ui.test.ts` | Dark mode add/remove, localStorage persistence across navigation, lang-switcher href patching on all 6 routes, footer year, aria-labels |
+| `navigation.test.ts` | Home → games list → game page → back → back → lang switch |
+
+### CI
+
+Tests run in a dedicated **`test`** GitHub Actions job (parallel to `build`) using `mcr.microsoft.com/playwright:v1.60.0-noble` as the container image. Browsers are pre-installed in that image; no `playwright install` step is required. The image version must be kept in sync with the `playwright` package version in `package.json`.
+
+### Adding tests for a new game
+
+When a new game is added via `scripts/new_game.py`:
+
+1. Copy `tests/pages/en-pong.test.ts` → `tests/pages/en-{slug}.test.ts` and update the URL, title, trivia snippet, control strings, and canvas dimensions.
+2. Copy `tests/pages/cs-pong.test.ts` → `tests/pages/cs-{slug}.test.ts` similarly.
+3. `content.test.ts` already validates all files in `src/content/games/` — no changes needed there.
+

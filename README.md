@@ -18,6 +18,7 @@ Personal project hub and portfolio landing page — a clean, card-based site lin
 - Served by **nginx** in a minimal **Docker** Alpine container via a pre-built static site
 - Optional **Cloudflare Tunnel** integration via Docker Compose profile
 - CI/CD via **GitHub Actions** — validates build on every push and pull request
+- Automated **E2E and unit testing** with Playwright + bun:test
 
 ## Tech Stack
 
@@ -30,6 +31,7 @@ Personal project hub and portfolio landing page — a clean, card-based site lin
 | Containerisation | Docker + Docker Compose |
 | Tunnel | Cloudflare Tunnel (`cloudflared`) |
 | CI/CD | GitHub Actions |
+| Testing | Playwright + bun:test |
 
 ## Project Structure
 
@@ -47,6 +49,14 @@ src/
     └── global.css               # Tailwind CSS entry point
 public/
 └── games/                       # Godot HTML5 export assets (one subdirectory per game)
+tests/                           # Test suite — run with `bun test`
+├── setup.ts / helpers.ts        # Global server + browser lifecycle
+├── content.test.ts              # Schema unit tests
+├── redirects.test.ts            # Redirect chain + 404
+├── ui.test.ts                   # Dark mode, lang switcher, footer year
+├── navigation.test.ts           # E2E click-through flows
+└── pages/                       # Per-page browser tests (en/cs × home/games-list/pong)
+bunfig.toml                      # Bun test configuration (timeout, preload)
 ```
 
 Directory-level documentation:
@@ -62,6 +72,7 @@ Directory-level documentation:
 | `src/styles/` | [src/styles/README.md](src/styles/README.md) |
 | `public/games/` | [public/games/README.md](public/games/README.md) |
 | `scripts/` | [scripts/README.md](scripts/README.md) |
+| `tests/` | [tests/README.md](tests/README.md) |
 
 ## Getting Started
 
@@ -136,3 +147,23 @@ All runtime settings are controlled through `.env` (copy from `.env.example`):
 ## License
 
 [GNU General Public License v3.0](./LICENSE)
+
+## Testing
+
+The test suite covers all routes, redirects, JS interactions (dark mode, language switcher), and content schema validation. Tests are run with Bun's built-in test runner using Playwright for browser automation.
+
+**Prerequisites:** browser binaries must be downloaded once, and the site must be built before running tests.
+
+```bash
+bunx playwright install chromium
+bun run build
+bun test
+```
+
+To run tests against an already-running server (e.g. `bun run dev` on port 4321):
+
+```bash
+BASE_URL=http://localhost:4321 bun test
+```
+
+See [tests/README.md](tests/README.md) for full details on test structure and how to add tests for new pages.
