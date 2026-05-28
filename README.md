@@ -49,6 +49,20 @@ public/
 └── games/                       # Godot HTML5 export assets (one subdirectory per game)
 ```
 
+Directory-level documentation:
+
+| Directory | README |
+|---|---|
+| `src/` | [src/README.md](src/README.md) |
+| `src/layouts/` | [src/layouts/README.md](src/layouts/README.md) |
+| `src/components/` | [src/components/README.md](src/components/README.md) |
+| `src/content/` | [src/content/README.md](src/content/README.md) |
+| `src/content/games/` | [src/content/games/README.md](src/content/games/README.md) |
+| `src/pages/` | [src/pages/README.md](src/pages/README.md) |
+| `src/styles/` | [src/styles/README.md](src/styles/README.md) |
+| `public/games/` | [public/games/README.md](public/games/README.md) |
+| `scripts/` | [scripts/README.md](scripts/README.md) |
+
 ## Getting Started
 
 ### Prerequisites
