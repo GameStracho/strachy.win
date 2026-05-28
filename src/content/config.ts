@@ -10,6 +10,8 @@ const games = defineCollection({
     triviaCs: z.string(),
     controlsEn: z.array(z.string()),
     controlsCs: z.array(z.string()),
+    viewportWidth: z.number().int().positive().default(1152),
+    viewportHeight: z.number().int().positive().default(864),
   }),
 });
 

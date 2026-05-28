@@ -16,7 +16,7 @@ interface Props {
 }
 
 const { entry } = Astro.props;
-const { name, engineJs, triviaCs, controlsCs } = entry.data;
+const { name, engineJs, triviaCs, controlsCs, viewportWidth, viewportHeight } = entry.data;
 const slug = entry.id;
 ---
 <Base lang="cs" title={`${name} | strachy.win`} description={triviaCs.substring(0, 160)}
@@ -33,8 +33,15 @@ const slug = entry.id;
   </section>
 
   <section class="mb-10 flex flex-col items-center">
-    <div class="rounded-2xl border border-gray-200 dark:border-gray-800 overflow-hidden shadow-md bg-black">
-      <canvas id="canvas" style="display:block;width:800px;height:600px;"></canvas>
+    <div id="game-wrapper" class="relative w-full rounded-2xl border border-gray-200 dark:border-gray-800 shadow-md bg-black overflow-hidden"
+         style={`max-width:${viewportWidth}px;`}>
+      <canvas id="canvas" width={viewportWidth} height={viewportHeight}
+              class="block w-full h-auto">
+      </canvas>
+      <div id="status" class="absolute inset-0 flex flex-col justify-center items-center invisible bg-black/70">
+        <progress id="status-progress" class="w-1/2"></progress>
+        <div id="status-notice" class="hidden text-white text-center p-4"></div>
+      </div>
     </div>
     <script is:inline src={`/games/${slug}/${engineJs}`}></script>
     <script is:inline src={`/games/${slug}/init.js`}></script>
