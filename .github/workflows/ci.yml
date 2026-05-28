@@ -41,10 +41,6 @@ jobs:
   test:
     name: Test
     runs-on: ubuntu-latest
-    container:
-      # Browsers are pre-installed — no `playwright install` step needed.
-      # Pin this image version to match the `playwright` package in package.json.
-      image: mcr.microsoft.com/playwright:v1.60.0-noble
 
     steps:
       - name: Checkout
@@ -57,6 +53,7 @@ jobs:
 
       - name: Install dependencies
         run: bun install
+        run: bunx playwright install chromium
 
       - name: Build
         run: bun run build
