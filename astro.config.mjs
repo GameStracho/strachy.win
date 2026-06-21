@@ -11,6 +11,10 @@ export default defineConfig({
       prefixDefaultLocale: false //  set to true to route english pages at '/en' instead of just '/' 
     }
   },
+  redirects: {
+    '/': '/en/',
+    '/20-games-challenge/': '/en/20-games-challenge/',
+  },
   server: {
     headers: {
       'Cross-Origin-Opener-Policy': 'same-origin',
