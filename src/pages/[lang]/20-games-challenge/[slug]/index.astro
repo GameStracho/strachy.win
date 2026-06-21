@@ -15,9 +15,6 @@ export async function getStaticPaths() {
   });
 }
 
-// Infer the Props type dynamically from getStaticPaths
-// type Props = Awaited<ReturnType<typeof getStaticPaths>>[number]['props'];
-
 const { entry } = Astro.props;
 const { lang, slug } = Astro.params;
 const { name, engineJs, viewportWidth, viewportHeight } = entry.data;
@@ -43,10 +40,15 @@ const controls = translate(`games.${slug}.controls`) as string[] || [];
     <p class="text-gray-600 dark:text-gray-400 leading-relaxed">{trivia}</p>
   </section>
 
-  <section class="mb-10 flex flex-col items-center">
+    <section class="mb-10 flex flex-col items-center">
     <div id="game-wrapper" class="relative w-full rounded-2xl border border-gray-200 dark:border-gray-800 shadow-md bg-black overflow-hidden"
          style={`max-width:${viewportWidth}px;`}>
       <canvas id="canvas" width={viewportWidth} height={viewportHeight} class="block w-full h-auto"></canvas>
+      
+      <div id="status" class="absolute inset-0 flex flex-col justify-center items-center invisible bg-black/70">
+        <progress id="status-progress" class="w-1/2"></progress>
+        <div id="status-notice" class="hidden text-white text-center p-4"></div>
+      </div>
     </div>
     <script is:inline src={`/games/${slug}/${engineJs}`}></script>
     <script is:inline src={`/games/${slug}/init.js`}></script>
