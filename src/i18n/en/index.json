@@ -11,7 +11,7 @@
   "stiplog.description": "Management system for grants and scholarships administration - 4 member team project.",
   "stiplog.student": "Student Portal",
   "stiplog.admin": "Admin Console",
-  "stiplog.api": "Backend API",
+  "stiplog.mail": "Mail",
   "20-games-challenge.description": "A guided challenge to learn game development by remaking 20 classic games with increasing complexity using Godot Engine.",
   "20-games-challenge.overview": "Overview"
 }
