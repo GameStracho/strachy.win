@@ -4,9 +4,12 @@ import tailwind from '@astrojs/tailwind';
 
 export default defineConfig({
   integrations: [react(), tailwind()],
-  redirects: {
-    '/': '/en/',
-    '/20-games-challenge/': '/en/20-games-challenge/',
+  i18n: {
+    defaultLocale: 'en',
+    locales: ['en', 'cs'],
+    routing: {
+      prefixDefaultLocale: false //  set to true to route english pages at '/en' instead of just '/' 
+    }
   },
   server: {
     headers: {

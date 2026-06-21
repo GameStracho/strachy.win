@@ -3,23 +3,22 @@ import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 
 interface Props {
-  lang: 'en' | 'cs';
-  title?: string;
-  description?: string;
+  lang: string;
+  title: string;
+  description: string;
   backHref?: string;
   backLabel?: string;
 }
 
 const {
   lang,
-  title = 'strachy.win',
-  description = lang === 'en'
-    ? 'strachy.win — personal project hub'
-    : 'strachy.win — osobní rozcestník projektů',
+  title,
+  description,
   backHref,
   backLabel,
 } = Astro.props;
 ---
+
 <!DOCTYPE html>
 <html lang={lang} class="">
 <head>

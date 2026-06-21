@@ -1,0 +1,63 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../../../layouts/Base.astro';
+import { useTranslations } from '../../../../i18n/utils';
+
+export async function getStaticPaths() {
+  const games = await getCollection('games');
+  const locales = ['en', 'cs'];
+
+  return games.flatMap((entry) => {
+    return locales.map((lang) => ({
+      params: { lang, slug: entry.id },
+      props: { entry }, // Astro passes the inferred type down automatically
+    }));
+  });
+}
+
+// Infer the Props type dynamically from getStaticPaths
+// type Props = Awaited<ReturnType<typeof getStaticPaths>>[number]['props'];
+
+const { entry } = Astro.props;
+const { lang, slug } = Astro.params;
+const { name, engineJs, viewportWidth, viewportHeight } = entry.data;
+
+const translate = useTranslations(lang as 'en' | 'cs');
+
+// Fetch the game specific copies from the global translation dictionaries
+const trivia = translate(`games.${slug}.trivia`) as string;
+const controls = translate(`games.${slug}.controls`) as string[] || [];
+---
+
+<Base lang={lang} title={`${name} | strachy.win`} description={trivia.substring(0, 160)}
+  backHref={`/${lang}/20-games-challenge/`} backLabel="20 Games Challenge">
+
+  <header class="mb-10 text-center">
+    <h1 class="text-4xl font-bold text-gray-900 dark:text-gray-100 mb-1">{name}</h1>
+  </header>
+
+  <section class="max-w-2xl mx-auto mb-10">
+    <h2 class="text-sm font-semibold uppercase tracking-widest text-gray-400 dark:text-gray-500 mb-3">
+      {translate('games.index.about')}
+    </h2>
+    <p class="text-gray-600 dark:text-gray-400 leading-relaxed">{trivia}</p>
+  </section>
+
+  <section class="mb-10 flex flex-col items-center">
+    <div id="game-wrapper" class="relative w-full rounded-2xl border border-gray-200 dark:border-gray-800 shadow-md bg-black overflow-hidden"
+         style={`max-width:${viewportWidth}px;`}>
+      <canvas id="canvas" width={viewportWidth} height={viewportHeight} class="block w-full h-auto"></canvas>
+    </div>
+    <script is:inline src={`/games/${slug}/${engineJs}`}></script>
+    <script is:inline src={`/games/${slug}/init.js`}></script>
+  </section>
+
+  <section class="max-w-2xl mx-auto">
+    <h2 class="text-sm font-semibold uppercase tracking-widest text-gray-400 dark:text-gray-500 mb-3">
+      {translate('games.index.controls')}
+    </h2>
+    <ul class="space-y-1 text-gray-600 dark:text-gray-400 leading-relaxed">
+      {controls.map((item: string) => <li>{item}</li>)}
+    </ul>
+  </section>
+</Base>

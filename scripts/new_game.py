@@ -262,18 +262,11 @@ def main():
     init_js_path.write_text(init_script, encoding="utf-8")
     print(f"Written init.js to public/games/{slug}/init.js")
 
-    # --- Write content JSON --------------------------------------------------
-
-    engine_js = Path(parser.script_sources[0]).name if parser.script_sources else ""
-
-    game_data = {
+    # --- Write Content Collection Data (Metadata Only) ---------------------
+    game_metadata = {
         "name": name,
         "number": game_number,
         "engineJs": engine_js,
-        "triviaEn": trivia_en,
-        "triviaCs": trivia_cs,
-        "controlsEn": controls_en,
-        "controlsCs": controls_cs,
         "viewportWidth": viewport_width,
         "viewportHeight": viewport_height,
     }
@@ -281,17 +274,37 @@ def main():
     CONTENT_GAMES_DIR.mkdir(parents=True, exist_ok=True)
     json_path = CONTENT_GAMES_DIR / f"{slug}.json"
     json_path.write_text(
-        json.dumps(game_data, indent=2, ensure_ascii=False) + "\n",
+        json.dumps(game_metadata, indent=2, ensure_ascii=False) + "\n",
         encoding="utf-8",
     )
+
+    # --- Write Unified Localization Entries --------------------------------
+    I18N_DIR = SRC_DIR / "i18n"
+    
+    # English localization payload
+    en_payload = {
+        f"games.{slug}.trivia": trivia_en,
+        f"games.{slug}.controls": controls_en
+    }
+    en_i18n_path = I18N_DIR / "en" / f"{slug}.json"
+    en_i18n_path.parent.mkdir(parents=True, exist_ok=True)
+    en_i18n_path.write_text(json.dumps(en_payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+    # Czech localization payload
+    cs_payload = {
+        f"games.{slug}.trivia": trivia_cs,
+        f"games.{slug}.controls": controls_cs
+    }
+    cs_i18n_path = I18N_DIR / "cs" / f"{slug}.json"
+    cs_i18n_path.parent.mkdir(parents=True, exist_ok=True)
+    cs_i18n_path.write_text(json.dumps(cs_payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
     print()
     print("Created:")
     print(f"  {json_path.relative_to(PROJECT_ROOT)}")
+    print(f"  {en_i18n_path.relative_to(PROJECT_ROOT)}")
+    print(f"  {cs_i18n_path.relative_to(PROJECT_ROOT)}")
     print(f"  public/games/{slug}/ ({len(copied)} game asset(s) + init.js)")
-    print()
-    print("Done! Rebuild the Docker image to deploy:")
-    print("  docker compose up --build")
 
 if __name__ == "__main__":
     main()
