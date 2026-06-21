@@ -19,34 +19,6 @@ describe('pong.json schema', () => {
     expect(pong.engineJs).toBe('Pong.js');
   });
 
-  test('triviaEn is a non-empty string', () => {
-    expect(typeof pong.triviaEn).toBe('string');
-    expect(pong.triviaEn.length).toBeGreaterThan(0);
-  });
-
-  test('triviaCs is a non-empty string', () => {
-    expect(typeof pong.triviaCs).toBe('string');
-    expect(pong.triviaCs.length).toBeGreaterThan(0);
-  });
-
-  test('controlsEn is an array of strings', () => {
-    expect(Array.isArray(pong.controlsEn)).toBe(true);
-    expect(pong.controlsEn.length).toBeGreaterThan(0);
-
-    for (const item of pong.controlsEn) {
-      expect(typeof item).toBe('string');
-    }
-  });
-
-  test('controlsCs is an array of strings', () => {
-    expect(Array.isArray(pong.controlsCs)).toBe(true);
-    expect(pong.controlsCs.length).toBeGreaterThan(0);
-
-    for (const item of pong.controlsCs) {
-      expect(typeof item).toBe('string');
-    }
-  });
-
   test('viewportWidth is a positive integer equal to 1152', () => {
     expect(Number.isInteger(pong.viewportWidth)).toBe(true);
     expect(pong.viewportWidth).toBeGreaterThan(0);

@@ -1,6 +1,6 @@
 import { type Browser, type Page } from 'playwright';
 
-export const BASE_URL = process.env.BASE_URL ?? 'http://localhost:4322';
+export const BASE_URL = 'http://localhost:4322';
 
 let _browser: Browser | null = null;
 

@@ -6,33 +6,31 @@ const projectRoot = new URL('..', import.meta.url).pathname;
 let _server: ReturnType<typeof Bun.spawn> | null = null;
 
 beforeAll(async () => {
-  if (!process.env.BASE_URL) {
-    _server = Bun.spawn(['bun', 'run', 'preview', '--port', '4322'], {
-      cwd: projectRoot,
-      stdout: 'ignore',
-      stderr: 'ignore',
-    });
+  _server = Bun.spawn(['bun', 'run', 'preview', '--port', '4322'], {
+    cwd: projectRoot,
+    stdout: 'ignore',
+    stderr: 'ignore',
+  });
 
-    // Poll until the preview server is ready (up to 20 s)
-    const deadline = Date.now() + 20_000;
-    let ready = false;
+  // Poll until the preview server is ready (up to 20 s)
+  const deadline = Date.now() + 20_000;
+  let ready = false;
 
-    while (Date.now() < deadline) {
-      try {
-        const res = await fetch(`${BASE_URL}/en/`);
-        if (res.ok) {
-            ready = true;
-            break;
-        }
-      } catch {
-        // server not yet accepting connections
+  while (Date.now() < deadline) {
+    try {
+      const res = await fetch(`${BASE_URL}/en/`);
+      if (res.ok) {
+          ready = true;
+          break;
       }
-      await Bun.sleep(200);
+    } catch {
+      // server not yet accepting connections
     }
-
-    if (!ready)
-        throw new Error('Preview server did not become ready within 20s');
+    await Bun.sleep(200);
   }
+
+  if (!ready)
+      throw new Error('Preview server did not become ready within 20s');
 
   _setBrowser(await chromium.launch());
 }, 30_000);
