@@ -42,9 +42,11 @@ src/
 ├── components/                  # Shared components: Nav, Footer, ProjectCard, etc.
 ├── content/
 │   └── games/                   # Content collection: one JSON per game
+├── i18n/                        # Page translations
+│   ├── cs/                      # czech translations
+│   └── en/                      # english translation
 ├── pages/
-│   ├── en/                      # English pages (served at /en/)
-│   └── cs/                      # Czech pages (served at /cs/)
+│   └── [lang]/                  # localized pages (served at /[lang]/)
 └── styles/
     └── global.css               # Tailwind CSS entry point
 public/
@@ -68,6 +70,7 @@ Directory-level documentation:
 | `src/components/` | [src/components/README.md](src/components/README.md) |
 | `src/content/` | [src/content/README.md](src/content/README.md) |
 | `src/content/games/` | [src/content/games/README.md](src/content/games/README.md) |
+| `src/i18/` | [src/i18n/README.md](src/i18n/README.md) |
 | `src/pages/` | [src/pages/README.md](src/pages/README.md) |
 | `src/styles/` | [src/styles/README.md](src/styles/README.md) |
 | `public/games/` | [public/games/README.md](public/games/README.md) |

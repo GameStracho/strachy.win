@@ -8,21 +8,16 @@ See [`../README.md`](../README.md) for the overall `src/` overview, and [SPEC.md
 
 ```
 pages/
-├── en/
-│   ├── index.astro                        # /en/
-│   └── 20-games-challenge/
-│       ├── index.astro                    # /en/20-games-challenge/
-│       └── [slug]/
-│           └── index.astro               # /en/20-games-challenge/{slug}/
-└── cs/
-    ├── index.astro                        # /cs/
+├── index.astro                            # / (root)
+└── [lang]/
+    ├── index.astro                        # /{lang}/ (en, cs, etc.)
     └── 20-games-challenge/
-        ├── index.astro                    # /cs/20-games-challenge/
+        ├── index.astro                    # /{lang}/20-games-challenge/
         └── [slug]/
-            └── index.astro               # /cs/20-games-challenge/{slug}/
+            └── index.astro               # /{lang}/20-games-challenge/{slug}/
 ```
 
-The `en/` and `cs/` trees are **exact mirrors** — same routes, same structure, only visible text differs.
+The `[lang]` folder is a dynamic segment that handles multiple languages. Content is differentiated by language based on the `lang` parameter.
 
 ## Dynamic routes
 
@@ -30,27 +25,26 @@ The `en/` and `cs/` trees are **exact mirrors** — same routes, same structure,
 
 ## Adding a new page
 
-1. Create `src/pages/en/{slug}/index.astro` using `Base.astro`:
+1. Create `src/pages/[lang]/{slug}/index.astro` using `Base.astro`:
 
    ```astro
    ---
    import Base from '../../../layouts/Base.astro';
+   import { useTranslation } from '../../../i18n/utils';
+   
+   const { lang } = Astro.params;
+   const translation = useTranslation(lang);
    ---
-   <Base lang="en" title="Page Title | strachy.win">
+   <Base lang={lang} title="Page Title | strachy.win">
      <!-- content -->
    </Base>
    ```
 
-2. Create `src/pages/cs/{slug}/index.astro` with `lang="cs"` and Czech text.
-3. Optionally add a `<ProjectCard>` or `<CardLink>` on both landing pages.
-
-## Adding a project card to the landing page
-
-Edit `pages/en/index.astro` **and** `pages/cs/index.astro`:
-
+2. Use `useTranslation()` to access translated strings for the current language.
+3. Use template literals with the `lang` parameter to ensure links work correctly for all language versions.astro
 ```astro
 <ProjectCard title="My Project" year="2025" description="Short description.">
-  <CardLink href="/en/my-project/" label="View project" />
+  <CardLink href="/${lang}/my-project/" label="View project" />
 </ProjectCard>
 ```
 
