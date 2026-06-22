@@ -3,10 +3,12 @@ interface Props {
   href: string;
   label: string;
   indicator?: string;
+  blank?: boolean;
 }
-const { href, label, indicator = '→' } = Astro.props;
+const { href, label, indicator = '→', blank = false } = Astro.props;
 ---
-<a href={href}
+
+<a href={href} target={blank ? "_blank" : "_self"}
   class="flex items-center justify-between text-sm rounded-lg hover:bg-sky-100 dark:hover:bg-sky-950/30 -mx-2 px-2 py-1 transition-colors group/link">
   <span class="text-gray-600 dark:text-gray-400 group-hover/link:text-sky-700 dark:group-hover/link:text-sky-300">
     {label}
