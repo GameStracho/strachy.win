@@ -8,12 +8,9 @@ export default defineConfig({
     defaultLocale: 'en',
     locales: ['en', 'cs'],
     routing: {
-      prefixDefaultLocale: false //  set to true to route english pages at '/en' instead of just '/' 
+      prefixDefaultLocale: true, //  set to true to route english pages at '/en' instead of just '/'
+      fallbackType: 'redirect'
     }
-  },
-  redirects: {
-    '/': '/en/',
-    '/20-games-challenge/': '/en/20-games-challenge/',
   },
   server: {
     headers: {
