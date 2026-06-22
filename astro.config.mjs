@@ -9,7 +9,7 @@ export default defineConfig({
     locales: ['en', 'cs'],
     routing: {
       prefixDefaultLocale: true, //  set to true to route english pages at '/en' instead of just '/'
-      fallbackType: 'redirect'
+      strategy: 'manual'
     }
   },
   server: {

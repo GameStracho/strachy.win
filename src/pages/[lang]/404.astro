@@ -1,0 +1,26 @@
+---
+import Base from '../../layouts/Base.astro';
+import { useTranslations } from '../../i18n/utils';
+
+export async function getStaticPaths() {
+  return ['en', 'cs'].map((lang) => ({ params: { lang } }));
+}
+
+const { lang } = Astro.params;
+const translate = useTranslations(lang as 'en' | 'cs');
+---
+
+<Base lang={lang} title={`404 - ${translate('errors.notFoundTitle')}`} description=`${translate('errors.notFoundTitle')}`>
+  <div class="flex flex-col items-center justify-center min-h-[60vh] text-center px-4">
+    <h1 class="text-9xl font-extrabold text-sky-500 dark:text-sky-400 animate-pulse">404</h1>
+    <h2 class="text-3xl font-bold mt-4 text-gray-900 dark:text-gray-100">
+      {translate('errors.notFoundHeading')}
+    </h2>
+    <p class="mt-2 text-gray-600 dark:text-gray-400 max-w-md">
+      {translate('errors.notFoundMessage')}
+    </p>
+    <a href={`/${lang}/`} class="mt-6 px-6 py-3 bg-sky-600 hover:bg-sky-400 dark:bg-sky-600 dark:hover:bg-sky-800 text-white font-medium rounded-xl shadow-md transition-colors">
+      {translate('errors.goHome')}
+    </a>
+  </div>
+</Base>
