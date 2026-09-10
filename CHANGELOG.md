@@ -1,7 +1,11 @@
 ## [1.1.0] Web Must Grow - 2026-09-10
 
+### Added
+- `Empty` layout without header and description paragraph
+
 ### Changed
 - Renamed CI/CD pipeline stages
+- Added title header and optional description paragraph to `Base` layout
 
 ### Removed
 - CI/CD pipeline restrictions to `main` branch

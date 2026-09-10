@@ -21,14 +21,11 @@ const translate = useTranslations(lang as 'en' | 'cs');
 
 const games = (await getCollection('games')).sort((a: { data: { number: number; }; }, b: { data: { number: number; }; }) => a.data.number - b.data.number);
 ---
-<Base lang={lang} title="20 Games Challenge | strachy.win" description="Learning game development by remaking 20 classic games with Godot Engine."
+<Base lang={lang} title={translate('20-games-challenge.title')} description={translate('20-games-challenge.description')}
   backHref={`/${lang}/`} backLabel={translate('20-games-challenge.projects')}>
-
-  <header class="mb-10 text-center">
-    <h1 class="text-4xl font-bold text-gray-900 dark:text-gray-100 mb-3">20 Games Challenge</h1>
+  <div class="text-center">
     <p class="text-gray-600 dark:text-gray-400 text-lg max-w-2xl mx-auto">{translate('20-games-challenge.about')}</p>
-  </header>
-
+  </div>
   <section class="max-w-lg mx-auto pt-8">
     <h2 class="text-xl font-semibold text-gray-700 dark:text-gray-100 mb-4">{translate('20-games-challenge.games')}</h2>
     <ul class="space-y-2">
