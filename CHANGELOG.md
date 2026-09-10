@@ -1,4 +1,14 @@
-## [1.0.0] Initial Release
+## [1.1.0] Web Must Grow - 2026-09-10
+
+### Changed
+- Renamed CI/CD pipeline stages
+
+### Removed
+- CI/CD pipeline restrictions to `main` branch
+
+---
+
+## [1.0.0] Initial Release - 2026-06-22
 
 ### Added
 - Home page featuring an overview of projects:
