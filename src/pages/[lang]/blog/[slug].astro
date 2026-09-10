@@ -1,0 +1,38 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { useTranslations } from '../../../i18n/utils';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  
+  return posts.map(post => {
+    // Astro slugs look like "en/v1-update". We split it to get the lang and the slug.
+    const [lang, ...slugParts] = post.slug.split('/');
+    const slug = slugParts.join('/');
+    
+    return {
+      params: { lang, slug },
+      props: { post },
+    };
+  });
+}
+
+const { post } = Astro.props;
+const { lang } = Astro.params;
+const translate = useTranslations(lang as 'en' | 'cs');
+
+// This magically compiles your Markdown into HTML
+const { Content } = await post.render();
+---
+
+<Base lang={lang} title={post.data.title} description={post.data.description}
+  backHref={`/${lang}/blog/`} backLabel={translate('blog.title')} showDescription>
+  <article class="max-w-3xl mx-auto py-12 px-4 prose dark:prose-invert lg:prose-lg">
+    <h1>{post.data.title}</h1>
+    <p class="text-gray-500 mb-8">{translate('blog.published')} {post.data.date.toLocaleDateString(lang)}</p>
+    
+    <!-- This renders the Markdown body -->
+    <Content />
+  </article>
+</Base>
