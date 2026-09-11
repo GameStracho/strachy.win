@@ -1,0 +1,26 @@
+[
+  {
+    "title": "Hollow Knight",
+    "releaseDate": "2017",
+    "developer": "Team Cherry",
+    "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1r7f.png",
+    "yearFirstFinished": 2021,
+    "lastPlayedYear": 2024,
+    "rank": 12,
+    "hasAllAchievements": true,
+    "timesFinished": 3,
+    "additionalInfo": "Finished Steel Soul mode."
+  },
+  {
+    "title": "Cyberpunk 2077",
+    "releaseDate": "2020",
+    "developer": "CD Projekt Red",
+    "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2mvt.png",
+    "yearFirstFinished": 2023,
+    "lastPlayedYear": 2023,
+    "rank": 45,
+    "hasAllAchievements": false,
+    "timesFinished": 1,
+    "additionalInfo": "Completed with Panam's ending."
+  }
+]
