@@ -1,0 +1,55 @@
+---
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  lang: string;
+  title: string;
+  description: string;
+  backHref?: string;
+  backLabel?: string;
+}
+
+const {
+  lang,
+  title,
+  description,
+  backHref,
+  backLabel,
+} = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang={lang}>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content={description} />
+  <title>{title == "strachy.win" ? title : `${title} | strachy.win`}</title>
+  <!-- Dark mode: run before first paint to prevent flash -->
+  <script is:inline>
+    (function () {
+      var t = localStorage.getItem('theme');
+      if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+      }
+    })();
+  </script>
+  <slot name="head" />
+</head>
+<body class="min-h-screen bg-white dark:bg-gray-950 flex flex-col transition-colors duration-200">
+  <Nav lang={lang} />
+  <main class="flex-1 max-w-5xl mx-auto px-4 sm:px-6 py-16 w-full">
+    {backHref && (
+      <div class="mb-8 -mt-6">
+        <a href={backHref}
+          class="inline-flex items-center gap-1.5 text-sm text-gray-500 dark:text-gray-400 hover:text-sky-600 dark:hover:text-sky-400 transition-colors">
+          ← {backLabel}
+        </a>
+      </div>
+    )}
+    <slot />
+  </main>
+  <Footer lang={lang} />
+</body>
+</html>

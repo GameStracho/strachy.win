@@ -1,7 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
-import Base from '../../../../layouts/Base.astro';
-import { useTranslations } from '../../../../i18n/utils';
+import Base from '../../..//layouts/Base.astro';
+import { useTranslations } from '../../../i18n/utils';
 
 export async function getStaticPaths() {
   const games = await getCollection('games');
@@ -26,13 +26,8 @@ const trivia = translate(`games.${slug}.trivia`) as string;
 const controls = translate(`games.${slug}.controls`) as string[] || [];
 ---
 
-<Base lang={lang} title={`${name} | strachy.win`} description={trivia.substring(0, 160)}
+<Base lang={lang} title={`${name}`} description={trivia.substring(0, 160)}
   backHref={`/${lang}/20-games-challenge/`} backLabel="20 Games Challenge">
-
-  <header class="mb-10 text-center">
-    <h1 class="text-4xl font-bold text-gray-900 dark:text-gray-100 mb-1">{name}</h1>
-  </header>
-
   <section class="max-w-2xl mx-auto mb-10">
     <h2 class="text-sm font-semibold uppercase tracking-widest text-gray-400 dark:text-gray-500 mb-3">
       {translate('games.index.about')}

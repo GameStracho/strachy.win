@@ -1,6 +1,6 @@
 import { defineCollection, z } from 'astro:content';
 
-const games = defineCollection({
+const gamesCollection = defineCollection({
   type: 'data',
   schema: z.object({
     name: z.string(),
@@ -15,4 +15,16 @@ const games = defineCollection({
   }),
 });
 
-export const collections = { games };
+const blogCollection = defineCollection({
+  type: 'content', // Folder of Markdown files
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    date: z.date(),
+  })
+})
+
+export const collections = {
+  'games': gamesCollection,
+  'blog': blogCollection,
+};

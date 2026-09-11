@@ -1,0 +1,37 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { useTranslations } from '../../../i18n/utils';
+import BlogSearch from '../../../components/BlogSearch.tsx';
+import { getCollection } from 'astro:content';
+
+export async function getStaticPaths() {
+  return ['en', 'cs'].map((lang) => ({ params: { lang } }));
+}
+
+const { lang } = Astro.params;
+const translate = useTranslations(lang as 'en' | 'cs');
+
+// Fetch all posts and filter by the folder name (en or cs)
+const allPosts = await getCollection('blog', (entry) => entry.slug.startsWith(`${lang}/`));
+
+// Sort by date (newest first)
+const sortedPosts = allPosts.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+
+// Map into a clean object for React
+const postSummaries = sortedPosts.map(post => {
+  const [, ...slugParts] = post.slug.split('/'); // Removes '[lang]/' from the slug
+  const cleanSlug = slugParts.join('/');
+  
+  return {
+    title: post.data.title,
+    description: post.data.description,
+    date: post.data.date.toLocaleDateString(lang),
+    url: `/${lang}/blog/${cleanSlug}`
+  };
+});
+---
+
+<Base lang={lang} title=`${translate('blog.title')}` description=`${translate('blog.description')}` showDescription>
+  <!-- Render the React app on the client -->
+  <BlogSearch client:load posts={postSummaries} lang={lang} />
+</Base>

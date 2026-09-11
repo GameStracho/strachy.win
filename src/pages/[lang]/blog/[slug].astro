@@ -1,0 +1,40 @@
+---
+import Empty from '../../../layouts/Empty.astro';
+import { getCollection } from 'astro:content';
+import { useTranslations } from '../../../i18n/utils';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  
+  return posts.map(post => {
+    // Astro slugs look like "en/v1-update". We split it to get the lang and the slug.
+    const [lang, ...slugParts] = post.slug.split('/');
+    const slug = slugParts.join('/');
+    
+    return {
+      params: { lang, slug },
+      props: { post },
+    };
+  });
+}
+
+const { post } = Astro.props;
+const { lang } = Astro.params;
+const translate = useTranslations(lang as 'en' | 'cs');
+
+// This magically compiles your Markdown into HTML
+const { Content } = await post.render();
+---
+
+<Empty lang={lang} title={post.data.title} description={post.data.description}
+  backHref={`/${lang}/blog/`} backLabel={translate('blog.title')}>
+  <header class="px-4 text-left">
+    <h1 class="text-4xl font-bold text-gray-900 dark:text-gray-100 mb-3">{post.data.title}</h1>
+    <p class="text-gray-600 dark:text-gray-400 text-lg max-w-xl mb-3">{post.data.description}</p>
+    <p class="text-gray-500">{translate('blog.published')} {post.data.date.toLocaleDateString(lang)}</p>
+  </header>
+  <article class="max-w-3xl mx-auto py-12 px-4 prose dark:prose-invert lg:prose-lg max-w-none prose-a:text-sky-600 hover:prose-a:text-sky-400 dark:prose-a:text-sky-400 dark:hover:prose-a:text-sky-600 prose-code:text-sky-600 prose-code:bg-gray-50 dark:prose-code:bg-gray-900 dark:prose-code:text-sky-400">
+    <!-- This renders the Markdown body -->
+    <Content />
+  </article>
+</Empty>
