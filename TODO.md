@@ -1,7 +1,3 @@
-## Blog section
-- opravit styly karet (podle karet projektů) a stránek příspěvků
-- Add @tailwindcss/typography to your Tailwind config and use the prose class, as shown above, to instantly make raw Markdown HTML look beautiful
-
 ## Finished games section
 
 ## Projects page update
@@ -11,7 +7,8 @@
 - přidat karty pro projekty `StrachyBot` a `strachy.win` s odkazy na GitHub repozitáře
 - přidat loga (nebo aspoň emoji) projektů
 - přidat hamburger menu do navbaru
-- sjednotit styly všech stránek, upravit barvy světlého režimu a zvětšit písmo
+- sjednotit styly všech stránek, upravit barvy světlého režimu
+- přidat animace (např. fade in/out při překlikávání mezi stránkami)
 - přidat automatické formátování kódu
 
 ## Finalize Pong
