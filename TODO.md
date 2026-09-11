@@ -11,6 +11,8 @@
 - přidat karty pro projekty `StrachyBot` a `strachy.win` s odkazy na GitHub repozitáře
 - přidat loga (nebo aspoň emoji) projektů
 - přidat hamburger menu do navbaru
+- sjednotit styly všech stránek, upravit barvy světlého režimu a zvětšit písmo
+- přidat automatické formátování kódu
 
 ## Finalize Pong
 - dokončit hru `Pong` a zpřístupnit v nové verzi

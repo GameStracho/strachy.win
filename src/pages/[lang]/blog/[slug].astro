@@ -33,7 +33,7 @@ const { Content } = await post.render();
     <p class="text-gray-600 dark:text-gray-400 text-lg max-w-xl mb-3">{post.data.description}</p>
     <p class="text-gray-500">{translate('blog.published')} {post.data.date.toLocaleDateString(lang)}</p>
   </header>
-  <article class="max-w-3xl mx-auto py-12 px-4 prose dark:prose-invert lg:prose-lg max-w-none">
+  <article class="max-w-3xl mx-auto py-12 px-4 prose dark:prose-invert lg:prose-lg max-w-none prose-a:text-sky-600 hover:prose-a:text-sky-400 dark:prose-a:text-sky-400 dark:hover:prose-a:text-sky-600 prose-code:text-sky-600 prose-code:bg-gray-50 dark:prose-code:bg-gray-900 dark:prose-code:text-sky-400">
     <!-- This renders the Markdown body -->
     <Content />
   </article>
