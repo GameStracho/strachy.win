@@ -2,6 +2,7 @@
 
 ### Added
 - `Empty` layout without header and description paragraph
+- Blog posts with interactive search bar
 
 ### Changed
 - Renamed CI/CD pipeline stages

@@ -4,7 +4,7 @@ description: "Poznámky k vydání verze 1.0.0 projektu strachy.win"
 date: 2026-06-22
 ---
 
-Právě jsem zpřístupnil svůj vlastní web na doméně [strachy.win](strachy.win), který slouží hlavně ke sdílení mých projektů a her.
+Právě jsem zpřístupnil svůj vlastní web na doméně [strachy.win](https://strachy.win), který slouží hlavně ke sdílení mých projektů a her.
 
 ### Co web nabízí
 - Domovskou stránku s prohlídkou projektů:

@@ -4,7 +4,7 @@ description: "Release notes for version 1.0.0 of the strachy.win project"
 date: 2026-06-22
 ---
 
-I have just launched my own website at [strachy.win](strachy.win), primarily to showcase my projects and games.
+I have just launched my own website at [strachy.win](https://strachy.win), primarily to showcase my projects and games.
 
 ### Website Features
 - Homepage featuring an overview of projects:
