@@ -1,9 +1,10 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 
 type Game = {
   title: string;
   releaseDate: string;
   developer: string;
+  platforms: string[];
   coverUrl: string;
   yearFirstFinished: number;
   lastPlayedYear: number;
@@ -13,24 +14,77 @@ type Game = {
   additionalInfo?: string;
 };
 
+// Helper for colored platform badges
+const getPlatformStyles = (platform: string) => {
+  const p = platform.toLowerCase();
+  if (p.includes('xbox')) return 'bg-green-600 text-white border-green-700';
+  if (p.includes('ps ') || p.includes('playstation') || p.includes('vita')) return 'bg-blue-600 text-white border-blue-700';
+  if (p.includes('steam') || p.includes('pc')) return 'bg-gray-700 text-white border-gray-800';
+  if (p.includes('nintendo') || p.includes('switch')) return 'bg-red-600 text-white border-red-700';
+  return 'bg-indigo-600 text-white border-indigo-700'; // Default
+};
+
 export default function GamesList({ games, lang }: { games: Game[], lang: string }) {
+  const [isInitialized, setIsInitialized] = useState(false);
+  const [showFilters, setShowFilters] = useState(false);
+  
+  // State for Filters & Sorting
+  const [searchQuery, setSearchQuery] = useState('');
+  const [selectedYears, setSelectedYears] = useState<string[]>([]); // empty = all
+  const [selectedPlatforms, setSelectedPlatforms] = useState<string[]>([]); // empty = all
+  const [sortBy, setSortBy] = useState<'rank' | 'timesFinished'>('rank');
   const [sortOrder, setSortOrder] = useState<'asc' | 'desc'>('asc');
-  const [selectedYear, setSelectedYear] = useState<string>('all');
+  const [achievementsOnly, setAchievementsOnly] = useState(false);
+  const [multipleTimesOnly, setMultipleTimesOnly] = useState(false);
 
-  // Extract unique years for filtering
-  const years = Array.from(new Set(games.map(g => g.yearFirstFinished))).sort((a, b) => b - a);
+  // Extract unique filters from data
+  const allYears = Array.from(new Set(games.map(g => g.yearFirstFinished))).sort((a, b) => b - a);
+  const allPlatforms = Array.from(new Set(games.flatMap(g => g.platforms))).sort();
 
-  // 1. Filter by year if selected
-  const filteredGames = selectedYear === 'all' 
-    ? games 
-    : games.filter(g => g.yearFirstFinished.toString() === selectedYear);
+  // --- URL SYNC LOGIC --- //
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.has('q')) setSearchQuery(params.get('q')!);
+    if (params.has('years')) setSelectedYears(params.get('years')!.split(','));
+    if (params.has('platforms')) setSelectedPlatforms(params.get('platforms')!.split(','));
+    if (params.has('sort')) setSortBy(params.get('sort') as 'rank' | 'timesFinished');
+    if (params.has('order')) setSortOrder(params.get('order') as 'asc' | 'desc');
+    if (params.has('achievements')) setAchievementsOnly(params.get('achievements') === 'true');
+    if (params.has('multiple')) setMultipleTimesOnly(params.get('multiple') === 'true');
+    if (Array.from(params.keys()).length > 0) setShowFilters(true); // Auto-open if filters exist
+    setIsInitialized(true);
+  }, []);
 
-  // 2. Sort by rank (Normal = 1, 2, 3... | Reversed = ...3, 2, 1)
-  const sortedGames = [...filteredGames].sort((a, b) => {
-    return sortOrder === 'asc' ? a.rank - b.rank : b.rank - a.rank;
+  useEffect(() => {
+    if (!isInitialized) return;
+    const params = new URLSearchParams();
+    if (searchQuery) params.set('q', searchQuery);
+    if (selectedYears.length > 0) params.set('years', selectedYears.join(','));
+    if (selectedPlatforms.length > 0) params.set('platforms', selectedPlatforms.join(','));
+    if (sortBy !== 'rank') params.set('sort', sortBy);
+    if (sortOrder !== 'asc') params.set('order', sortOrder);
+    if (achievementsOnly) params.set('achievements', 'true');
+    if (multipleTimesOnly) params.set('multiple', 'true');
+
+    const newUrl = window.location.pathname + (params.toString() ? `?${params.toString()}` : '');
+    window.history.replaceState(null, '', newUrl);
+  }, [isInitialized, searchQuery, selectedYears, selectedPlatforms, sortBy, sortOrder, achievementsOnly, multipleTimesOnly]);
+
+  // --- FILTERING & SORTING LOGIC --- //
+  const filteredGames = games.filter(game => {
+    if (searchQuery && !game.title.toLowerCase().includes(searchQuery.toLowerCase())) return false;
+    if (selectedYears.length > 0 && !selectedYears.includes(game.yearFirstFinished.toString())) return false;
+    if (selectedPlatforms.length > 0 && !game.platforms.some(p => selectedPlatforms.includes(p))) return false;
+    if (achievementsOnly && !game.hasAllAchievements) return false;
+    if (multipleTimesOnly && game.timesFinished < 2) return false;
+    return true;
   });
 
-  // 3. Group games by year for the separators
+  const sortedGames = [...filteredGames].sort((a, b) => {
+    if (sortBy === 'rank') return sortOrder === 'asc' ? a.rank - b.rank : b.rank - a.rank;
+    return sortOrder === 'asc' ? a.timesFinished - b.timesFinished : b.timesFinished - a.timesFinished;
+  });
+
   const groupedByYear = sortedGames.reduce((acc, game) => {
     const year = game.yearFirstFinished;
     if (!acc[year]) acc[year] = [];
@@ -38,152 +92,202 @@ export default function GamesList({ games, lang }: { games: Game[], lang: string
     return acc;
   }, {} as Record<number, Game[]>);
 
-  // Get sorted years keys depending on sort order
-  const groupYears = Object.keys(groupedByYear).map(Number).sort((a, b) => 
-    sortOrder === 'asc' ? b - a : a - b
-  );
+  const groupYears = Object.keys(groupedByYear).map(Number).sort((a, b) => sortOrder === 'asc' ? b - a : a - b);
+
+  // Helper for multi-select arrays
+  const toggleArrayItem = (item: string, current: string[], setter: React.Dispatch<React.SetStateAction<string[]>>) => {
+    if (item === 'all') setter([]);
+    else setter(current.includes(item) ? current.filter(i => i !== item) : [...current, item]);
+  };
+
+  if (!isInitialized) return null; // Prevent hydration flash
 
   return (
     <div className="max-w-4xl mx-auto py-8 px-4 font-sans">
       
-      {/* Controls Bar: Year Filter & Sort Toggle */}
-      <div className="flex flex-col sm:flex-row justify-between items-center gap-4 mb-10 bg-gray-50 dark:bg-gray-800/50 p-4 rounded-xl border border-gray-200 dark:border-gray-800">
-        
-        {/* Year Filter Buttons */}
-        <div className="flex flex-wrap gap-1.5 items-center">
-          <span className="text-xs font-bold uppercase tracking-wider text-gray-400 mr-2">
-            {lang === 'cs' ? 'Rok:' : 'Year:'}
-          </span>
-          <button
-            onClick={() => setSelectedYear('all')}
-            className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
-              selectedYear === 'all' 
-                ? 'bg-blue-600 text-white' 
-                : 'bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-gray-700'
-            }`}
-          >
-            {lang === 'cs' ? 'Vše' : 'All'}
-          </button>
-          {years.map(year => (
-            <button
-              key={year}
-              onClick={() => setSelectedYear(year.toString())}
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
-                selectedYear === year.toString() 
-                  ? 'bg-blue-600 text-white' 
-                  : 'bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-gray-700'
-              }`}
-            >
-              {year}
-            </button>
-          ))}
+      {/* Search & Filter Bar */}
+      <div className="flex items-center gap-2 mb-4">
+        <div className="relative flex-1">
+          <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+            <svg className="h-5 w-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+          </div>
+          <input
+            type="text"
+            placeholder={lang === 'cs' ? 'Hledat hru...' : 'Search for a game...'}
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            className="w-full pl-10 pr-4 py-3 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none text-gray-900 dark:text-white"
+          />
         </div>
-
-        {/* Sort Order Toggle */}
-        <div className="flex items-center gap-2">
-          <span className="text-xs font-bold uppercase tracking-wider text-gray-400">
-            {lang === 'cs' ? 'Řazení:' : 'Sort:'}
-          </span>
-          <button
-            onClick={() => setSortOrder(prev => prev === 'asc' ? 'desc' : 'asc')}
-            className="px-3 py-1.5 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg text-xs font-semibold text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors flex items-center gap-1.5"
-          >
-            {sortOrder === 'asc' 
-              ? (lang === 'cs' ? '↑ Normální (#1 → #N)' : '↑ Normal (#1 → #N)') 
-              : (lang === 'cs' ? '↓ Obráceně (#N → #1)' : '↓ Reversed (#N → #1)')
-            }
-          </button>
-        </div>
-
+        <button
+          onClick={() => setShowFilters(!showFilters)}
+          className={`p-3 rounded-xl border transition-colors flex items-center justify-center ${
+            showFilters || selectedYears.length > 0 || selectedPlatforms.length > 0 || achievementsOnly || multipleTimesOnly || sortBy !== 'rank'
+              ? 'bg-blue-600 text-white border-blue-600'
+              : 'bg-white dark:bg-gray-900 border-gray-200 dark:border-gray-800 text-gray-700 dark:text-gray-300'
+          }`}
+        >
+          <svg className="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" />
+          </svg>
+        </button>
       </div>
 
-      {/* Grouped Games by Year with Separators */}
+      {/* Expandable Filter Panel */}
+      {showFilters && (
+        <div className="mb-10 bg-gray-50 dark:bg-gray-800/50 p-6 rounded-xl border border-gray-200 dark:border-gray-700 space-y-6">
+          
+          {/* Sorting & Toggles */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div className="space-y-2">
+              <span className="text-xs font-bold uppercase tracking-wider text-gray-500">{lang === 'cs' ? 'Řazení' : 'Sort By'}</span>
+              <div className="flex flex-wrap gap-2">
+                <select 
+                  value={sortBy} onChange={(e) => setSortBy(e.target.value as any)}
+                  className="bg-white dark:bg-gray-900 border border-gray-300 dark:border-gray-700 rounded-lg text-sm px-3 py-2 outline-none"
+                >
+                  <option value="rank">{lang === 'cs' ? 'Pořadí (Rank)' : 'Order (Rank)'}</option>
+                  <option value="timesFinished">{lang === 'cs' ? 'Počet dohrání' : 'Times Finished'}</option>
+                </select>
+                <select 
+                  value={sortOrder} onChange={(e) => setSortOrder(e.target.value as any)}
+                  className="bg-white dark:bg-gray-900 border border-gray-300 dark:border-gray-700 rounded-lg text-sm px-3 py-2 outline-none"
+                >
+                  <option value="asc">{lang === 'cs' ? 'Vzestupně (↑)' : 'Ascending (↑)'}</option>
+                  <option value="desc">{lang === 'cs' ? 'Sestupně (↓)' : 'Descending (↓)'}</option>
+                </select>
+              </div>
+            </div>
+
+            <div className="space-y-2">
+              <span className="text-xs font-bold uppercase tracking-wider text-gray-500">{lang === 'cs' ? 'Vlastnosti' : 'Attributes'}</span>
+              <div className="flex flex-col gap-2">
+                <label className="flex items-center gap-2 cursor-pointer text-sm font-medium">
+                  <input type="checkbox" checked={achievementsOnly} onChange={(e) => setAchievementsOnly(e.target.checked)} className="rounded text-blue-600 focus:ring-blue-500 bg-gray-100 border-gray-300" />
+                  {lang === 'cs' ? '🏆 Pouze 100% (Všechny achievementy)' : '🏆 100% Completion Only'}
+                </label>
+                <label className="flex items-center gap-2 cursor-pointer text-sm font-medium">
+                  <input type="checkbox" checked={multipleTimesOnly} onChange={(e) => setMultipleTimesOnly(e.target.checked)} className="rounded text-blue-600 focus:ring-blue-500 bg-gray-100 border-gray-300" />
+                  {lang === 'cs' ? '🔁 Dohráno vícekrát' : '🔁 Finished Multiple Times'}
+                </label>
+              </div>
+            </div>
+          </div>
+
+          {/* Platforms Filter */}
+          <div className="space-y-2">
+            <span className="text-xs font-bold uppercase tracking-wider text-gray-500">{lang === 'cs' ? 'Platformy' : 'Platforms'}</span>
+            <div className="flex flex-wrap gap-2">
+              <button onClick={() => toggleArrayItem('all', selectedPlatforms, setSelectedPlatforms)} className={`px-3 py-1.5 rounded-lg text-xs font-bold border transition-colors ${selectedPlatforms.length === 0 ? 'bg-blue-600 text-white border-blue-600' : 'bg-white dark:bg-gray-900 text-gray-700 dark:text-gray-300 border-gray-300 dark:border-gray-700'}`}>{lang === 'cs' ? 'Vše' : 'All'}</button>
+              {allPlatforms.map(p => (
+                <button key={p} onClick={() => toggleArrayItem(p, selectedPlatforms, setSelectedPlatforms)} className={`px-3 py-1.5 rounded-lg text-xs font-bold border transition-colors ${selectedPlatforms.includes(p) ? 'bg-blue-600 text-white border-blue-600' : 'bg-white dark:bg-gray-900 text-gray-700 dark:text-gray-300 border-gray-300 dark:border-gray-700'}`}>{p}</button>
+              ))}
+            </div>
+          </div>
+
+          {/* Years Filter */}
+          <div className="space-y-2">
+            <span className="text-xs font-bold uppercase tracking-wider text-gray-500">{lang === 'cs' ? 'Roky' : 'Years'}</span>
+            <div className="flex flex-wrap gap-2">
+              <button onClick={() => toggleArrayItem('all', selectedYears, setSelectedYears)} className={`px-3 py-1.5 rounded-lg text-xs font-bold border transition-colors ${selectedYears.length === 0 ? 'bg-blue-600 text-white border-blue-600' : 'bg-white dark:bg-gray-900 text-gray-700 dark:text-gray-300 border-gray-300 dark:border-gray-700'}`}>{lang === 'cs' ? 'Vše' : 'All'}</button>
+              {allYears.map(y => (
+                <button key={y} onClick={() => toggleArrayItem(y.toString(), selectedYears, setSelectedYears)} className={`px-3 py-1.5 rounded-lg text-xs font-bold border transition-colors ${selectedYears.includes(y.toString()) ? 'bg-blue-600 text-white border-blue-600' : 'bg-white dark:bg-gray-900 text-gray-700 dark:text-gray-300 border-gray-300 dark:border-gray-700'}`}>{y}</button>
+              ))}
+            </div>
+          </div>
+
+        </div>
+      )}
+
+      {/* Render Grouped Games */}
       {groupYears.map(year => (
         <div key={year} className="mb-12">
           
-          {/* Year Separator Header */}
           <div className="flex items-center gap-4 mb-6">
-            <h2 className="text-2xl font-black text-gray-900 dark:text-white">
-              {year}
-            </h2>
-            <div className="flex-1 h-px bg-gray-200 dark:bg-gray-800"></div>
-            <span className="text-xs font-bold text-gray-400 uppercase tracking-widest">
-              {groupedByYear[year].length} {lang === 'cs' ? 'hry' : 'games'}
-            </span>
+            <h2 className="text-2xl font-black text-gray-900 dark:text-white">{year}</h2>
+            <div className="flex-1 h-px bg-gray-200 dark:bg-gray-700"></div>
+            <span className="text-xs font-bold text-gray-400 uppercase tracking-widest">{groupedByYear[year].length} {lang === 'cs' ? 'hry' : 'games'}</span>
           </div>
 
-          {/* Cards Grid for this Year */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {groupedByYear[year].map((game) => (
               <div
                 key={game.title}
-                className={`relative flex bg-white dark:bg-gray-900 rounded-xl overflow-hidden shadow-md transition-all ${
+                // FIXED BUG: Added ring-inset to ensure the golden border is always perfectly visible inside the card
+                className={`relative flex bg-white dark:bg-gray-900 rounded-xl overflow-hidden shadow-lg transition-all ${
                   game.hasAllAchievements 
-                    ? 'border-2 border-yellow-500 shadow-yellow-500/10' 
+                    ? 'ring-4 ring-inset ring-yellow-400 dark:ring-yellow-500 shadow-yellow-500/20' 
                     : 'border border-gray-200 dark:border-gray-800'
                 }`}
               >
-                {/* Upper-Left Corner: Numerical Rank Badge */}
-                <div className="absolute top-2 left-2 z-10 bg-black/70 backdrop-blur-md text-white font-black text-xs px-2.5 py-1 rounded-md border border-white/10 shadow">
+                
+                {/* FIXED BUG: Increased z-index (z-30) so cover art can never hide these tags */}
+                {/* Upper-Left Corner: Rank */}
+                <div className="absolute top-2 left-2 z-30 bg-black/90 text-white font-black text-xs px-2.5 py-1 rounded-md shadow-lg border border-white/10">
                   #{game.rank}
                 </div>
 
-                {/* Upper-Right Corner: Finished Count */}
-                <div className="absolute top-2 right-2 z-10 bg-black/70 backdrop-blur-md text-gray-300 font-medium text-xs px-2 py-1 rounded-md border border-white/10 shadow">
-                  {game.timesFinished}x {lang === 'cs' ? 'dohráno' : 'finished'}
+                {/* Upper-Right Corner: Times Finished */}
+                <div className="absolute top-2 right-2 z-30 bg-black/90 text-gray-200 font-bold text-xs px-2.5 py-1 rounded-md shadow-lg border border-white/10">
+                  {game.timesFinished}x
                 </div>
 
+                {/* Lower-Left Corner: Fixed Achievement Trophy */}
+                {game.hasAllAchievements && (
+                  <div className="absolute bottom-2 left-2 z-30 bg-yellow-400 text-yellow-950 p-2 rounded-full shadow-xl border-2 border-yellow-200 flex items-center justify-center" title="All Achievements Unlocked">
+                    <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                      <path d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94A5.01 5.01 0 0011 15.9V19H7v2h10v-2h-4v-3.1a5.01 5.01 0 003.61-2.96C19.08 10.63 21 8.55 21 6V7c0-1.1-.9-2-2-2zM5 8V7h2v3.82C5.84 10.4 5 9.3 5 8zm14 0c0 1.3-.84 2.4-2 2.82V7h2v1z"/>
+                    </svg>
+                  </div>
+                )}
+
                 {/* Left Side: Cover Art */}
-                <div className="relative w-1/3 min-h-[180px] bg-gray-800 flex-shrink-0">
-                  <img
-                    src={game.coverUrl}
-                    alt={game.title}
-                    crossOrigin=''
-                    className="w-full h-full object-cover"
-                  />
-                  
-                  {/* Lower-Left Corner: Achievement Trophy */}
-                  {game.hasAllAchievements && (
-                    <div className="absolute bottom-2 left-2 bg-yellow-500 text-gray-950 p-1.5 rounded-full shadow-lg flex items-center justify-center" title="All Achievements Unlocked">
-                      <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
-                        <path d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94A5.01 5.01 0 0011 15.9V19H7v2h10v-2h-4v-3.1a5.01 5.01 0 003.61-2.96C19.08 10.63 21 8.55 21 6V7c0-1.1-.9-2-2-2zM5 8V7h2v3.82C5.84 10.4 5 9.3 5 8zm14 0c0 1.3-.84 2.4-2 2.82V7h2v1z"/>
-                      </svg>
-                    </div>
-                  )}
+                <div className="relative w-1/3 min-h-[190px] bg-gray-800 flex-shrink-0">
+                  <img src={game.coverUrl} alt={game.title} crossOrigin='' className="w-full h-full object-cover" />
                 </div>
 
                 {/* Right Side: Information */}
-                <div className="w-2/3 p-4 flex flex-col justify-between">
-                  <div>
-                    <h3 className="text-lg font-bold text-gray-900 dark:text-white leading-tight mb-1 pr-12">
+                <div className="w-2/3 p-4 flex flex-col">
+                  <div className="mb-2">
+                    <h3 className="text-lg font-bold text-gray-900 dark:text-white leading-tight pr-8">
                       {game.title}
                     </h3>
-                    <p className="text-xs text-gray-500 dark:text-gray-400 mb-3">
+                    <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
                       {game.developer} • {game.releaseDate}
                     </p>
+                  </div>
 
-                    <div className="text-xs text-gray-700 dark:text-gray-300 space-y-1">
-                      <p><span className="font-semibold">{lang === 'cs' ? 'První dohrání:' : 'First Finished:'}</span> {game.yearFirstFinished}</p>
-                      <p><span className="font-semibold">{lang === 'cs' ? 'Naposledy hrano:' : 'Last Played:'}</span> {game.lastPlayedYear}</p>
-                      {game.additionalInfo && (
-                        <p className="italic text-gray-500 dark:text-gray-400 pt-1 border-t border-gray-100 dark:border-gray-800">
-                          {game.additionalInfo}
-                        </p>
-                      )}
-                    </div>
+                  {/* Dynamic Platform Badges */}
+                  <div className="flex flex-wrap gap-1 mb-4">
+                    {game.platforms.map(platform => (
+                      <span key={platform} className={`text-[10px] font-bold px-1.5 py-0.5 rounded border ${getPlatformStyles(platform)}`}>
+                        {platform}
+                      </span>
+                    ))}
+                  </div>
+
+                  <div className="mt-auto text-xs text-gray-700 dark:text-gray-300 space-y-1">
+                    <p><span className="font-semibold">{lang === 'cs' ? 'První dohrání:' : 'First Finished:'}</span> {game.yearFirstFinished}</p>
+                    <p><span className="font-semibold">{lang === 'cs' ? 'Naposledy hrano:' : 'Last Played:'}</span> {game.lastPlayedYear}</p>
+                    {game.additionalInfo && (
+                      <p className="italic text-gray-500 dark:text-gray-400 pt-2 mt-2 border-t border-gray-100 dark:border-gray-800 line-clamp-2">
+                        {game.additionalInfo}
+                      </p>
+                    )}
                   </div>
                 </div>
 
               </div>
             ))}
           </div>
-
         </div>
       ))}
 
       {sortedGames.length === 0 && (
-        <p className="text-center text-gray-500 py-12">
-          {lang === 'cs' ? 'Žádné hry pro tento filtr.' : 'No games found for this filter.'}
+        <p className="text-center text-gray-500 py-16">
+          {lang === 'cs' ? 'Nebyly nalezeny žádné hry odpovídající vašemu filtru.' : 'No games matched your filters.'}
         </p>
       )}
 

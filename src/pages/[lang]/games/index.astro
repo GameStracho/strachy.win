@@ -11,5 +11,5 @@ const { lang } = Astro.params;
 ---
 
 <Base lang={lang} title={lang === 'cs' ? 'Dohrané hry' : 'Finished Games'} description="A log of games I have beaten, ranked, and completed." showDescription>
-  <GamesList client:load games={gamesData} lang={lang} />
+  <GamesList client:only="react" games={gamesData} lang={lang} />
 </Base>
