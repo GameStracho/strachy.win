@@ -1,6 +1,6 @@
 ---
-title: "Vlastní webové stránky 🌐"
-description: "Poznámky k vydání verze 1.0.0 projektu strachy.win"
+title: "🌐 Vlastní webové stránky"
+description: "strachy.win 1.0.0 - Poznámky k vydání"
 date: 2026-06-22
 ---
 

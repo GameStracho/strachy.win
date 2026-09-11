@@ -1,6 +1,6 @@
 ---
-title: "Personal Website 🌐"
-description: "Release notes for version 1.0.0 of the strachy.win project"
+title: "🌐 Personal Website"
+description: "strachy.win 1.0.0 - Release notes"
 date: 2026-06-22
 ---
 
