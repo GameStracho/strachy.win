@@ -1,4 +1,4 @@
-## [1.1.0] Web Must Grow - 2026-09-10
+## [1.1.0] Web Must Grow - 2026-09-11
 
 ### Added
 - `Empty` layout without header and description paragraph
