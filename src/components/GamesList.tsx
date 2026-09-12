@@ -2,16 +2,16 @@ import React, { useState, useEffect } from 'react';
 
 type Game = {
   title: string;
-  releaseDate: string;
+  releaseYear: number;
   developer: string;
   platforms: string[];
   coverUrl: string;
-  yearFirstFinished: number;
+  firstFinishedYear: number;
   lastPlayedYear: number;
   rank: number;
   hasAllAchievements: boolean;
   timesFinished: number;
-  additionalInfo?: string;
+  additionalInfo?: string[];
 };
 
 // Helper for colored platform badges
@@ -38,7 +38,7 @@ export default function GamesList({ games, lang }: { games: Game[], lang: string
   const [multipleTimesOnly, setMultipleTimesOnly] = useState(false);
 
   // Extract unique filters from data
-  const allYears = Array.from(new Set(games.map(g => g.yearFirstFinished))).sort((a, b) => b - a);
+  const allYears = Array.from(new Set(games.map(g => g.firstFinishedYear))).sort((a, b) => b - a);
   const allPlatforms = Array.from(new Set(games.flatMap(g => g.platforms))).sort();
 
   // --- URL SYNC LOGIC --- //
@@ -73,7 +73,7 @@ export default function GamesList({ games, lang }: { games: Game[], lang: string
   // --- FILTERING & SORTING LOGIC --- //
   const filteredGames = games.filter(game => {
     if (searchQuery && !game.title.toLowerCase().includes(searchQuery.toLowerCase())) return false;
-    if (selectedYears.length > 0 && !selectedYears.includes(game.yearFirstFinished.toString())) return false;
+    if (selectedYears.length > 0 && !selectedYears.includes(game.firstFinishedYear.toString())) return false;
     if (selectedPlatforms.length > 0 && !game.platforms.some(p => selectedPlatforms.includes(p))) return false;
     if (achievementsOnly && !game.hasAllAchievements) return false;
     if (multipleTimesOnly && game.timesFinished < 2) return false;
@@ -86,13 +86,13 @@ export default function GamesList({ games, lang }: { games: Game[], lang: string
   });
 
   const groupedByYear = sortedGames.reduce((acc, game) => {
-    const year = game.yearFirstFinished;
+    const year = game.firstFinishedYear;
     if (!acc[year]) acc[year] = [];
     acc[year].push(game);
     return acc;
   }, {} as Record<number, Game[]>);
 
-  const groupYears = Object.keys(groupedByYear).map(Number).sort((a, b) => sortOrder === 'asc' ? b - a : a - b);
+  const groupYears = Object.keys(groupedByYear).map(Number).sort((a, b) => sortOrder === 'asc' ? a - b : b - a);
 
   // Helper for multi-select arrays
   const toggleArrayItem = (item: string, current: string[], setter: React.Dispatch<React.SetStateAction<string[]>>) => {
@@ -255,7 +255,7 @@ export default function GamesList({ games, lang }: { games: Game[], lang: string
                       {game.title}
                     </h3>
                     <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
-                      {game.developer} • {game.releaseDate}
+                      {game.developer} • {game.releaseYear}
                     </p>
                   </div>
 
@@ -269,11 +269,12 @@ export default function GamesList({ games, lang }: { games: Game[], lang: string
                   </div>
 
                   <div className="mt-auto text-xs text-gray-700 dark:text-gray-300 space-y-1">
-                    <p><span className="font-semibold">{lang === 'cs' ? 'První dohrání:' : 'First Finished:'}</span> {game.yearFirstFinished}</p>
+                    <p><span className="font-semibold">{lang === 'cs' ? 'První dohrání:' : 'First Finished:'}</span> {game.firstFinishedYear}</p>
                     <p><span className="font-semibold">{lang === 'cs' ? 'Naposledy hrano:' : 'Last Played:'}</span> {game.lastPlayedYear}</p>
-                    {game.additionalInfo && (
+                    
+                    {game.additionalInfo && game.additionalInfo.map(info => 
                       <p className="italic text-gray-500 dark:text-gray-400 pt-2 mt-2 border-t border-gray-100 dark:border-gray-800 line-clamp-2">
-                        {game.additionalInfo}
+                        {info}
                       </p>
                     )}
                   </div>
