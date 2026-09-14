@@ -1,5 +1,3 @@
-## Finished games section
-
 ## Projects page update
 - upravit footer (přidat Bc. titul, odebrat viditelné označení verze)
 - změnit `WIP` badge karet na `active` a změnit barvu na zelenou
