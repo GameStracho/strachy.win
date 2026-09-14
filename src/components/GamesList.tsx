@@ -214,7 +214,7 @@ export default function GamesList({ games, lang }: { games: Game[], lang: string
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {groupedByYear[year].map((game) => (
               <div
-                key={game.title}
+                key={`${game.title} (${game.releaseYear})`}
                 className={`relative flex bg-white dark:bg-gray-900 rounded-xl overflow-hidden shadow-lg transition-all ${
                   game.hasAllAchievements 
                     ? 'ring-4 ring-outset ring-yellow-400 dark:ring-yellow-500 shadow-yellow-500/20' 
@@ -269,8 +269,8 @@ export default function GamesList({ games, lang }: { games: Game[], lang: string
                     { game.lastPlayedYear != game.firstFinishedYear &&
                       <p><span className="font-semibold">{lang === 'cs' ? 'Naposledy hrano:' : 'Last Played:'}</span> {game.lastPlayedYear}</p>
                     }
-                    {game.additionalInfo && game.additionalInfo.map(info => 
-                      <p className="italic text-gray-500 dark:text-gray-400 pt-2 mt-2 border-t border-gray-100 dark:border-gray-800 line-clamp-2">
+                    {game.additionalInfo && game.additionalInfo.map((info, index) => 
+                      <p key={`${game.title}-${game.releaseYear}-info-${index}`} className="italic text-gray-500 dark:text-gray-400 pt-2 mt-2 border-t border-gray-100 dark:border-gray-800 line-clamp-2">
                         {info}
                       </p>
                     )}
