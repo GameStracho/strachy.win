@@ -146,14 +146,14 @@ export default function GamesList({ games, lang }: { games: Game[], lang: string
               <div className="flex flex-wrap gap-2">
                 <select 
                   value={sortBy} onChange={(e) => setSortBy(e.target.value as any)}
-                  className="bg-white dark:bg-gray-900 border border-gray-300 dark:border-gray-700 rounded-lg text-sm px-3 py-2 outline-none"
+                  className="bg-white dark:bg-gray-900 text-gray-700 dark:text-gray-300 border border-gray-300 dark:border-gray-700 rounded-lg text-sm px-3 py-2 outline-none"
                 >
                   <option value="rank">{lang === 'cs' ? 'Pořadí (Rank)' : 'Order (Rank)'}</option>
                   <option value="timesFinished">{lang === 'cs' ? 'Počet dohrání' : 'Times Finished'}</option>
                 </select>
                 <select 
                   value={sortOrder} onChange={(e) => setSortOrder(e.target.value as any)}
-                  className="bg-white dark:bg-gray-900 border border-gray-300 dark:border-gray-700 rounded-lg text-sm px-3 py-2 outline-none"
+                  className="bg-white dark:bg-gray-900 text-gray-700 dark:text-gray-300 border border-gray-300 dark:border-gray-700 rounded-lg text-sm px-3 py-2 outline-none"
                 >
                   <option value="asc">{lang === 'cs' ? 'Vzestupně (↑)' : 'Ascending (↑)'}</option>
                   <option value="desc">{lang === 'cs' ? 'Sestupně (↓)' : 'Descending (↓)'}</option>
@@ -164,11 +164,11 @@ export default function GamesList({ games, lang }: { games: Game[], lang: string
             <div className="space-y-2">
               <span className="text-xs font-bold uppercase tracking-wider text-gray-500">{lang === 'cs' ? 'Vlastnosti' : 'Attributes'}</span>
               <div className="flex flex-col gap-2">
-                <label className="flex items-center gap-2 cursor-pointer text-sm font-medium">
+                <label className="flex items-center gap-2 text-gray-700 dark:text-gray-300 cursor-pointer text-sm font-medium">
                   <input type="checkbox" checked={achievementsOnly} onChange={(e) => setAchievementsOnly(e.target.checked)} className="rounded text-blue-600 focus:ring-blue-500 bg-gray-100 border-gray-300" />
                   {lang === 'cs' ? '🏆 Pouze 100% (Všechny achievementy)' : '🏆 100% Completion Only'}
                 </label>
-                <label className="flex items-center gap-2 cursor-pointer text-sm font-medium">
+                <label className="flex items-center gap-2 text-gray-700 dark:text-gray-300 cursor-pointer text-sm font-medium">
                   <input type="checkbox" checked={multipleTimesOnly} onChange={(e) => setMultipleTimesOnly(e.target.checked)} className="rounded text-blue-600 focus:ring-blue-500 bg-gray-100 border-gray-300" />
                   {lang === 'cs' ? '🔁 Dohráno vícekrát' : '🔁 Finished Multiple Times'}
                 </label>
@@ -215,25 +215,22 @@ export default function GamesList({ games, lang }: { games: Game[], lang: string
             {groupedByYear[year].map((game) => (
               <div
                 key={game.title}
-                // FIXED BUG: Added ring-inset to ensure the golden border is always perfectly visible inside the card
                 className={`relative flex bg-white dark:bg-gray-900 rounded-xl overflow-hidden shadow-lg transition-all ${
                   game.hasAllAchievements 
-                    ? 'ring-4 ring-inset ring-yellow-400 dark:ring-yellow-500 shadow-yellow-500/20' 
+                    ? 'ring-4 ring-outset ring-yellow-400 dark:ring-yellow-500 shadow-yellow-500/20' 
                     : 'border border-gray-200 dark:border-gray-800'
                 }`}
               >
-                
-                {/* FIXED BUG: Increased z-index (z-30) so cover art can never hide these tags */}
                 {/* Upper-Left Corner: Rank */}
                 <div className="absolute top-2 left-2 z-30 bg-black/90 text-white font-black text-xs px-2.5 py-1 rounded-md shadow-lg border border-white/10">
                   #{game.rank}
                 </div>
 
                 {/* Upper-Right Corner: Times Finished */}
-                <div className="absolute top-2 right-2 z-30 bg-black/90 text-gray-200 font-bold text-xs px-2.5 py-1 rounded-md shadow-lg border border-white/10">
+                {game.timesFinished > 1 && <div className="absolute top-2 right-2 z-30 bg-black/90 text-gray-200 font-bold text-xs px-2.5 py-1 rounded-md shadow-lg border border-white/10">
                   {game.timesFinished}x
                 </div>
-
+                }
                 {/* Lower-Left Corner: Fixed Achievement Trophy */}
                 {game.hasAllAchievements && (
                   <div className="absolute bottom-2 left-2 z-30 bg-yellow-400 text-yellow-950 p-2 rounded-full shadow-xl border-2 border-yellow-200 flex items-center justify-center" title="All Achievements Unlocked">
@@ -269,9 +266,9 @@ export default function GamesList({ games, lang }: { games: Game[], lang: string
                   </div>
 
                   <div className="mt-auto text-xs text-gray-700 dark:text-gray-300 space-y-1">
-                    <p><span className="font-semibold">{lang === 'cs' ? 'První dohrání:' : 'First Finished:'}</span> {game.firstFinishedYear}</p>
-                    <p><span className="font-semibold">{lang === 'cs' ? 'Naposledy hrano:' : 'Last Played:'}</span> {game.lastPlayedYear}</p>
-                    
+                    { game.lastPlayedYear != game.firstFinishedYear &&
+                      <p><span className="font-semibold">{lang === 'cs' ? 'Naposledy hrano:' : 'Last Played:'}</span> {game.lastPlayedYear}</p>
+                    }
                     {game.additionalInfo && game.additionalInfo.map(info => 
                       <p className="italic text-gray-500 dark:text-gray-400 pt-2 mt-2 border-t border-gray-100 dark:border-gray-800 line-clamp-2">
                         {info}
