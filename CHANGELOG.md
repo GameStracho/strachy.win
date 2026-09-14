@@ -1,8 +1,9 @@
-## [1.1.0] Web Must Grow - 2026-09-11
+## [1.1.0] Web Must Grow - 2026-09-14
 
 ### Added
 - `Empty` layout without header and description paragraph
 - Blog posts with an interactive search bar
+- Finished games showcase with interactive filters 
 
 ### Changed
 - Renamed CI/CD pipeline stages
