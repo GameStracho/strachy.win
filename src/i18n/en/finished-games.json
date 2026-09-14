@@ -1,3 +1,21 @@
 {
-    "title": "Finished Games"
+    "title": "Finished Games",
+    "description": "A log of games I have beaten and 100% completed.",
+    "search": "Search game",
+    "sort-by": "Sort by",
+    "rank": "Rank",
+    "times-finished": "Times finished",
+    "asc": "Ascending",
+    "desc": "Descending",
+    "attributes": "Attributes",
+    "completion-only": "100% completion only",
+    "multiple-finishes": "Finished multiple times",
+    "platforms": "Platforms",
+    "all": "All",
+    "years": "Years",
+    "game": "Game",
+    "games-2": "Games",
+    "games-5": "Games",
+    "last-played": "Last played",
+    "no-games-found": "No games found."
 }
