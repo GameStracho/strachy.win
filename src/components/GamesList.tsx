@@ -19,9 +19,13 @@ const getPlatformStyles = (platform: string) => {
   const p = platform.toLowerCase();
   if (p.includes('xbox')) return 'bg-green-600 text-white border-green-700';
   if (p.includes('ps ') || p.includes('playstation') || p.includes('vita')) return 'bg-blue-600 text-white border-blue-700';
-  if (p.includes('steam') || p.includes('pc')) return 'bg-gray-700 text-white border-gray-800';
+  if (p.includes('steam')) return 'bg-gray-700 text-white border-gray-800';
   if (p.includes('nintendo') || p.includes('switch')) return 'bg-red-600 text-white border-red-700';
-  return 'bg-indigo-600 text-white border-indigo-700'; // Default
+  if (p.includes('epic games')) return 'bg-black text-white border-gray-900'
+  if (p.includes('gog')) return 'bg-purple-800 text-white border-purple-900'
+  if (p.includes('origin')) return 'bg-orange-600 text-white border-orange-700'
+  if (p.includes('uplay') || p.includes('ubisoft')) return 'text-blue-600 border-blue-600'
+  return 'bg-white text-black border-black'; // Default
 };
 
 export default function GamesList({ games, lang }: { games: Game[], lang: string }) {
