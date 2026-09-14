@@ -28,6 +28,14 @@ const getPlatformStyles = (platform: string) => {
   return 'bg-white text-black border-black'; // Default
 };
 
+// Removes accents/diacritics and strips punctuation (hyphens, dots, commas, spaces, etc.)
+const normalizeText = (str: string) =>
+  str
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '') // Strips accents (e.g., 'á' -> 'a', 'č' -> 'c')
+    .replace(/[^a-zA-Z0-9]/g, '')     // Strips punctuation ('.', ',', '-', spaces, etc.)
+    .toLowerCase();
+
 export default function GamesList({ games, lang }: { games: Game[], lang: string }) {
   const [isInitialized, setIsInitialized] = useState(false);
   const [showFilters, setShowFilters] = useState(false);
@@ -76,11 +84,20 @@ export default function GamesList({ games, lang }: { games: Game[], lang: string
 
   // --- FILTERING & SORTING LOGIC --- //
   const filteredGames = games.filter(game => {
-    if (searchQuery && !game.title.toLowerCase().includes(searchQuery.toLowerCase())) return false;
+      if (searchQuery) {
+        const normalizedQuery = normalizeText(searchQuery);
+        const normalizedTitle = normalizeText(game.title);
+        const normalizedDev = normalizeText(game.developer);
+        
+        // Matches title or developer, ignoring accents, dashes, dots, and spaces
+        if (!normalizedTitle.includes(normalizedQuery) && !normalizedDev.includes(normalizedQuery)) return false;
+    }
+  
     if (selectedYears.length > 0 && !selectedYears.includes(game.firstFinishedYear.toString())) return false;
     if (selectedPlatforms.length > 0 && !game.platforms.some(p => selectedPlatforms.includes(p))) return false;
     if (achievementsOnly && !game.hasAllAchievements) return false;
     if (multipleTimesOnly && game.timesFinished < 2) return false;
+    
     return true;
   });
 
@@ -96,7 +113,7 @@ export default function GamesList({ games, lang }: { games: Game[], lang: string
     return acc;
   }, {} as Record<number, Game[]>);
 
-  const groupYears = Object.keys(groupedByYear).map(Number).sort((a, b) => sortOrder === 'asc' ? a - b : b - a);
+  const groupYears = Object.keys(groupedByYear).map(Number).sort((a, b) => sortOrder === 'asc' || sortBy == 'timesFinished' ? a - b : b - a);
 
   // Helper for multi-select arrays
   const toggleArrayItem = (item: string, current: string[], setter: React.Dispatch<React.SetStateAction<string[]>>) => {

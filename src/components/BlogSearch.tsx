@@ -8,12 +8,21 @@ type PostSummary = {
   url: string;
 };
 
+// Removes accents/diacritics and strips punctuation (hyphens, dots, commas, spaces, etc.)
+const normalizeText = (str: string) =>
+  str
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '') // Strips accents (e.g., 'á' -> 'a', 'č' -> 'c')
+    .replace(/[^a-zA-Z0-9]/g, '')     // Strips punctuation ('.', ',', '-', spaces, etc.)
+    .toLowerCase();
+
 export default function BlogSearch({ posts, lang }: { posts: PostSummary[], lang: string }) {
   const [query, setQuery] = useState('');
+  const normalizedQuery = normalizeText(query);
 
   const filteredPosts = posts.filter(post => 
-    post.title.toLowerCase().includes(query.toLowerCase()) || 
-    post.description.toLowerCase().includes(query.toLowerCase())
+    normalizeText(post.title).includes(normalizedQuery) || 
+    normalizeText(post.description).includes(normalizedQuery)
   );
 
   // Initialize translation function
