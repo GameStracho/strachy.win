@@ -70,10 +70,12 @@ const translate = useTranslations(lang as 'en' | 'cs');
     var isDark = document.documentElement.classList.toggle('dark');
     localStorage.setItem('theme', isDark ? 'dark' : 'light');
   }
-  (function () {
+  function updateLangLinks() {
     var buttonCS = document.getElementById('lang-cs');
     var buttonEN = document.getElementById('lang-en');
     if (buttonCS) buttonCS.href = '/cs' + window.location.pathname.replace(/^\/en/, '');
     if (buttonEN) buttonEN.href = '/en' + window.location.pathname.replace(/^\/cs/, '');
-  })();
+  }
+  updateLangLinks();
+  document.addEventListener('astro:after-swap', updateLangLinks);
 </script>
