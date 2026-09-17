@@ -1,5 +1,5 @@
 ---
-import Empty from '../../../layouts/Empty.astro';
+import Base from '../../../layouts/Base.astro';
 import { getCollection } from 'astro:content';
 import { useTranslations } from '../../../i18n/utils';
 
@@ -26,7 +26,7 @@ const translate = useTranslations(lang as 'en' | 'cs');
 const { Content } = await post.render();
 ---
 
-<Empty lang={lang} title={post.data.title} description={post.data.description}
+<Base lang={lang} title={post.data.title} description={post.data.description}
   backHref={`/${lang}/blog/`} backLabel={translate('blog.title')}>
   <header class="px-4 text-left">
     <h1 class="text-4xl font-bold text-gray-900 dark:text-gray-100 mb-3">{post.data.title}</h1>
@@ -37,4 +37,4 @@ const { Content } = await post.render();
     <!-- This renders the Markdown body -->
     <Content />
   </article>
-</Empty>
+</Base>

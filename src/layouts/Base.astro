@@ -8,7 +8,8 @@ interface Props {
   description: string;
   backHref?: string;
   backLabel?: string;
-  showDescription?: boolean;
+  includeTitle?: boolean;
+  includeDescription?: boolean;
 }
 
 const {
@@ -17,7 +18,8 @@ const {
   description,
   backHref,
   backLabel,
-  showDescription,
+  includeTitle,
+  includeDescription
 } = Astro.props;
 ---
 
@@ -50,12 +52,16 @@ const {
         </a>
       </div>
     )}
-    <header class="mb-12 text-center">
-      <h1 class="text-4xl font-bold text-gray-900 dark:text-gray-100 mb-3">{title}</h1>
-      {showDescription && (
-        <p class="text-gray-600 dark:text-gray-400 text-lg max-w-xl mx-auto">{description}</p>
-      )}
-    </header>
+    {(includeTitle || includeDescription) && (
+       <header class="mb-12 text-center">
+        {includeTitle && (
+          <h1 class="text-4xl font-bold text-gray-900 dark:text-gray-100 mb-3">{title}</h1>
+        )}
+        {includeDescription && (
+          <p class="text-gray-600 dark:text-gray-400 text-lg max-w-xl mx-auto">{description}</p>
+        )}
+      </header>
+    )}
     <slot />
   </main>
   <Footer lang={lang} />

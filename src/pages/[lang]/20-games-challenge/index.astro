@@ -22,7 +22,7 @@ const translate = useTranslations(lang as 'en' | 'cs');
 const games = (await getCollection('games')).sort((a: { data: { number: number; }; }, b: { data: { number: number; }; }) => a.data.number - b.data.number);
 ---
 <Base lang={lang} title={translate('20-games-challenge.title')} description={translate('20-games-challenge.description')}
-  backHref={`/${lang}/`} backLabel={translate('20-games-challenge.projects')}>
+  backHref={`/${lang}/`} backLabel={translate('20-games-challenge.projects')} includeTitle>
   <div class="text-center">
     <p class="text-gray-600 dark:text-gray-400 text-lg max-w-2xl mx-auto">{translate('20-games-challenge.about')}</p>
   </div>

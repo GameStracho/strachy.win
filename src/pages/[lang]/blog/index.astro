@@ -31,7 +31,7 @@ const postSummaries = sortedPosts.map(post => {
 });
 ---
 
-<Base lang={lang} title=`${translate('blog.title')}` description=`${translate('blog.description')}` showDescription>
+<Base lang={lang} title=`${translate('blog.title')}` description=`${translate('blog.description')}` includeTitle includeDescription>
   <!-- Render the React app on the client -->
   <BlogSearch client:load posts={postSummaries} lang={lang} />
 </Base>

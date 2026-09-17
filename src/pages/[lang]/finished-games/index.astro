@@ -14,6 +14,6 @@ const translate = useTranslations(lang as 'en' | 'cs');
 
 ---
 
-<Base lang={lang} title={translate('finished-games.title')} description={translate('finished-games.description')} showDescription>
+<Base lang={lang} title={translate('finished-games.title')} description={translate('finished-games.description')} includeTitle includeDescription>
   <GamesList client:only="react" games={gamesData} lang={lang} />
 </Base>
