@@ -37,4 +37,17 @@ const { Content } = await post.render();
     <!-- This renders the Markdown body -->
     <Content />
   </article>
+
+  <script>
+    import { initBlogGalleries, cleanupBlogGalleries } from '../../../components/BlogGallery';
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initBlogGalleries);
+    } else {
+      initBlogGalleries();
+    }
+
+    document.addEventListener('astro:page-load', initBlogGalleries);
+    document.addEventListener('astro:before-swap', cleanupBlogGalleries);
+  </script>
 </Base>

@@ -28,3 +28,8 @@ Kdybyste měli nápady, co bych mohl přidat nebo upravit, neváhejte mi napsat.
 ### Kvíz (Trivia)
 - Nová vědomostní hra s výběrem otázek z 25 různých kategorií *(např. zeměpis, historie, obecné znalosti, sport, filmy, atd.)* a 3 úrovní obtížnosti *(lehká, střední, těžká)*
 - Tato hra nahradila starou mini-hru `Quote Guess`, kde šlo o hádání hlášek z anime
+
+- ![Wordle Demo](/images/strachybot-v-1-3-0/wordle-demo.png)
+- ![Tic-Tac-Toe Demo](/images/strachybot-v-1-3-0/tic-tac-toe-demo.png)
+- ![Trivia Demo](/images/strachybot-v-1-3-0/trivia-demo.png)
+- ![Info Demo](/images/strachybot-v-1-3-0/info-demo.png)
