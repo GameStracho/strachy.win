@@ -74,6 +74,21 @@ export default function GamesList({ games, lang }: { games: Game[], lang: string
   }, []);
 
   useEffect(() => {
+    const handlePopState = () => {
+      const params = new URLSearchParams(window.location.search);
+      setSearchQuery(params.get('q') || '');
+      setSelectedYears(params.has('years') ? params.get('years')!.split(',') : []);
+      setSelectedPlatforms(params.has('platforms') ? params.get('platforms')!.split(',') : []);
+      setSortBy((params.get('sort') as 'rank' | 'timesFinished') || 'rank');
+      setSortOrder((params.get('order') as 'asc' | 'desc') || 'asc');
+      setAchievementsOnly(params.get('achievements') === 'true');
+      setMultipleTimesOnly(params.get('multiple') === 'true');
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
+  useEffect(() => {
     if (!isInitialized) return;
     const params = new URLSearchParams();
     if (searchQuery) params.set('q', searchQuery);
@@ -84,8 +99,11 @@ export default function GamesList({ games, lang }: { games: Game[], lang: string
     if (achievementsOnly) params.set('achievements', 'true');
     if (multipleTimesOnly) params.set('multiple', 'true');
 
-    const newUrl = window.location.pathname + (params.toString() ? `?${params.toString()}` : '');
-    window.history.replaceState(null, '', newUrl);
+    const newSearch = params.toString() ? `?${params.toString()}` : '';
+    if (window.location.search !== newSearch) {
+      const newUrl = window.location.pathname + newSearch;
+      window.history.replaceState(window.history.state, '', newUrl);
+    }
   }, [isInitialized, searchQuery, selectedYears, selectedPlatforms, sortBy, sortOrder, achievementsOnly, multipleTimesOnly]);
 
   // --- FILTERING & SORTING LOGIC --- //
