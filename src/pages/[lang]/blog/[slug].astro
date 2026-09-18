@@ -1,5 +1,6 @@
 ---
 import Base from '../../../layouts/Base.astro';
+import BlogGallery from '../../../components/BlogGallery.astro';
 import { getCollection } from 'astro:content';
 import { useTranslations } from '../../../i18n/utils';
 
@@ -38,16 +39,5 @@ const { Content } = await post.render();
     <Content />
   </article>
 
-  <script>
-    import { initBlogGalleries, cleanupBlogGalleries } from '../../../components/BlogGallery';
-
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', initBlogGalleries);
-    } else {
-      initBlogGalleries();
-    }
-
-    document.addEventListener('astro:page-load', initBlogGalleries);
-    document.addEventListener('astro:before-swap', cleanupBlogGalleries);
-  </script>
+  <BlogGallery lang={lang} />
 </Base>
