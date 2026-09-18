@@ -33,6 +33,7 @@ const {
   <title>{title == "strachy.win" ? title : `${title} | strachy.win`}</title>
   <!-- Dark mode: run before first paint to prevent flash and handle view transitions -->
   <script is:inline>
+    var lastPathname = document.referrer ? new URL(document.referrer).pathname : '';
     const applyTheme = () => {
       var t = localStorage.getItem('theme');
       if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
@@ -42,7 +43,42 @@ const {
       }
     };
     applyTheme();
+    document.addEventListener('astro:before-preparation', (event) => {
+      const link = event.sourceElement && event.sourceElement.closest ? event.sourceElement.closest('[data-direction="back"]') : null;
+      if (link) {
+        event.direction = 'back';
+      }
+      if (event.from) {
+        lastPathname = event.from.pathname;
+      }
+    });
     document.addEventListener('astro:after-swap', applyTheme);
+
+    document.addEventListener('astro:page-load', () => {
+      let stack = JSON.parse(sessionStorage.getItem('site_history') || '[]');
+      const currentPath = window.location.pathname;
+
+      // Avoid pushing the same page consecutively on reloads
+      if (stack[stack.length - 1] !== currentPath) {
+        stack.push(currentPath);
+        // Keep only the last 10 entries to stay light
+        if (stack.length > 10) stack.shift();
+        sessionStorage.setItem('site_history', JSON.stringify(stack));
+      }
+    });
+
+    function goBack(targetPath) {
+      const stack = JSON.parse(sessionStorage.getItem('site_history') || '[]');
+      
+      // The current page is at stack[length - 1], the previous page is at stack[length - 2]
+      const previousPage = stack[stack.length - 2];
+
+      if (previousPage && previousPage.includes(targetPath)) {
+        history.back();
+      } else {
+        window.location.href = targetPath;
+      }
+    }
   </script>
   <ClientRouter />
   <slot name="head" />
@@ -53,6 +89,8 @@ const {
     {backHref && (
       <div class="mb-8 -mt-6">
         <a href={backHref}
+          data-direction="back"
+          onclick={`goBack(${backHref})`}
           class="inline-flex items-center gap-1.5 text-sm text-gray-500 dark:text-gray-400 hover:text-sky-600 dark:hover:text-sky-400 transition-colors">
           ← {backLabel}
         </a>
