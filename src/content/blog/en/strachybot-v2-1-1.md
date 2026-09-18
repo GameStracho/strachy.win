@@ -1,6 +1,6 @@
 ---
 title: "🤖 Songless improved"
-description: "StrachyBot 2.2.1 - Patch notes"
+description: "StrachyBot 2.1.1 - Patch notes"
 date: 2026-09-11
 ---
 

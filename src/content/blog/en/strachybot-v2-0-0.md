@@ -24,3 +24,7 @@ I have finally managed to get the code to a state I’m happy with, allowing me 
 - `Trivia`: Long answers are now truncated to fit the maximum allowed button label length.
 
 I have also made the entire source code publicly available on [GitHub](https://github.com/GameStracho/StrachyBot).
+
+### Showcase
+- ![Updated Info command](/images/strachybot-v2-0-0/info-demo.png)
+- ![Updated warning message](/images/strachybot-v2-0-0/updated-warning.png)

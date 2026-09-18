@@ -29,7 +29,8 @@ If you have any ideas for additions or tweaks, don't hesitate to contact me. ðŸ˜
 - New trivia game with questions drawn from 25 different categories *(e.g., geography, history, general knowledge, sports, movies, etc.)* and 3 difficulty levels *(easy, medium, hard)*
 - This game replaced the old `Quote Guess` mini-game, which involved guessing quotes from anime.
 
-- ![Wordle Demo](/images/strachybot-v-1-3-0/wordle-demo.png)
-- ![Tic-Tac-Toe Demo](/images/strachybot-v-1-3-0/tic-tac-toe-demo.png)
-- ![Trivia Demo](/images/strachybot-v-1-3-0/trivia-demo.png)
-- ![Info Demo](/images/strachybot-v-1-3-0/info-demo.png)
+### Showcase
+- ![Updated Wordle game](/images/strachybot-v1-3-0/wordle-demo.png)
+- ![Updated Tic-Tac-Toe game](/images/strachybot-v1-3-0/tic-tac-toe-demo.png)
+- ![New Trivia game](/images/strachybot-v1-3-0/trivia-demo.png)
+- ![New Info command](/images/strachybot-v1-3-0/info-demo.png)

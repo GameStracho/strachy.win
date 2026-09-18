@@ -24,3 +24,7 @@ Konečně se mi podařilo dotáhnout kód do stavu, se kterým jsem spokojený a
 - `Trivia`: Zkracování dlouhých odpovědí na maximální povolenou délku štítku tlačítka
 
 Zároveň jsem celý zdrojový kód zveřejnil na [GitHubu](https://github.com/GameStracho/StrachyBot).
+
+### Ukázky
+- ![Aktualizovaný příkaz Info](/images/strachybot-v2-0-0/info-demo.png)
+- ![Vylepšená varovná zpráva](/images/strachybot-v2-0-0/updated-warning.png)

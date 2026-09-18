@@ -16,3 +16,7 @@ After spending a lot of time playing Terraria, I’ve finally added a new game t
 - 33 Deezer playlists are automatically scanned once a week, and any newly discovered songs are added to the list of available songs.
 
 If you have any ideas for improvements or find any bugs, please don't hesitate to reach out 😉.
+
+### Showcase
+- ![New Songless game](/images/strachybot-v2-1-0/songless-demo.png)
+- ![Guess selection](/images/strachybot-v2-1-0/songless-guess-demo.png)

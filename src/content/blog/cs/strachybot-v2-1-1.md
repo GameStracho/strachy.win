@@ -1,6 +1,6 @@
 ---
 title: "🤖 Vylepšení Songlessu"
-description: "StrachyBot 2.2.1 - Poznámky k aktualizaci"
+description: "StrachyBot 2.1.1 - Poznámky k aktualizaci"
 date: 2026-09-11
 ---
 
