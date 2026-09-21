@@ -1,5 +1,9 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useTranslations } from '../i18n/utils';
+import Select from './Select';
+import Checkbox from './Checkbox';
+import MultiSelect from './MultiSelect';
+
 
 type Game = {
   title: string;
@@ -38,7 +42,6 @@ const normalizeText = (str: string) =>
     .replace(/[\u0300-\u036f]/g, '') // Strips accents (e.g., 'á' -> 'a', 'č' -> 'c')
     .replace(/[^a-zA-Z0-9]/g, '')     // Strips punctuation ('.', ',', '-', spaces, etc.)
     .toLowerCase();
-
 
 export default function GamesList({ games, lang }: { games: Game[], lang: string }) {
   const translate = useTranslations(lang as 'en' | 'cs');
@@ -139,12 +142,6 @@ export default function GamesList({ games, lang }: { games: Game[], lang: string
 
   const groupYears = Object.keys(groupedByYear).map(Number).sort((a, b) => sortOrder === 'asc' || sortBy == 'timesFinished' ? a - b : b - a);
 
-  // Helper for multi-select arrays
-  const toggleArrayItem = (item: string, current: string[], setter: React.Dispatch<React.SetStateAction<string[]>>) => {
-    if (item === 'all') setter([]);
-    else setter(current.includes(item) ? current.filter(i => i !== item) : [...current, item]);
-  };
-
   if (!isInitialized) return null; // Prevent hydration flash
 
   return (
@@ -152,26 +149,27 @@ export default function GamesList({ games, lang }: { games: Game[], lang: string
       
       {/* Search & Filter Bar */}
       <div className="flex items-center gap-2 mb-4">
-        <div className="relative flex-1">
+        <div className="group relative flex-1">
           <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-            <svg className="h-5 w-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg className="h-5 w-5 text-brand-text-ternary group-hover:text-brand-text-accent group-focus-within:text-brand-text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
             </svg>
           </div>
           <input
             type="text"
+            name="search"
             placeholder={`${translate('finished-games.search')}...`}
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-10 pr-4 py-3 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none text-gray-900 dark:text-white"
+            className="w-full pl-10 pr-4 py-3 text-brand-text-primary bg-brand-bg-secondary hover:bg-brand-bg-ternary border border-brand-border-primary rounded-xl focus:ring-2 focus:ring-brand-border-accent outline-none"
           />
         </div>
         <button
           onClick={() => setShowFilters(!showFilters)}
           className={`p-3 rounded-xl border transition-colors flex items-center justify-center ${
             showFilters || selectedYears.length > 0 || selectedPlatforms.length > 0 || achievementsOnly || multipleTimesOnly || sortBy !== 'rank'
-              ? 'bg-blue-600 text-white border-blue-600'
-              : 'bg-white dark:bg-gray-900 border-gray-200 dark:border-gray-800 text-gray-700 dark:text-gray-300'
+              ? 'bg-brand-bg-accent hover:bg-brand-bg-accent-hover text-brand-text-primary border-brand-border-accent hover:border-brand-border-accent-hover'
+              : 'bg-brand-bg-secondary hover:bg-brand-bg-ternary border-brand-border-primary text-brand-text-secondary hover:text-brand-text-accent-hover'
           }`}
         >
           <svg className="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -182,67 +180,76 @@ export default function GamesList({ games, lang }: { games: Game[], lang: string
 
       {/* Expandable Filter Panel */}
       {showFilters && (
-        <div className="mb-10 bg-gray-50 dark:bg-gray-800/50 p-6 rounded-xl border border-gray-200 dark:border-gray-700 space-y-6">
-          
-          {/* Sorting & Toggles */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-            <div className="space-y-2">
-              <span className="text-xs font-bold uppercase tracking-wider text-gray-500">{translate('finished-games.sort-by')}</span>
-              <div className="flex flex-wrap gap-2">
-                <select 
-                  value={sortBy} onChange={(e) => setSortBy(e.target.value as any)}
-                  className="bg-white dark:bg-gray-900 text-gray-700 dark:text-gray-300 border border-gray-300 dark:border-gray-700 rounded-lg text-sm px-3 py-2 outline-none"
-                >
-                  <option value="rank">{translate('finished-games.rank')}</option>
-                  <option value="timesFinished">{translate('finished-games.times-finished')}</option>
-                </select>
-                <select 
-                  value={sortOrder} onChange={(e) => setSortOrder(e.target.value as any)}
-                  className="bg-white dark:bg-gray-900 text-gray-700 dark:text-gray-300 border border-gray-300 dark:border-gray-700 rounded-lg text-sm px-3 py-2 outline-none"
-                >
-                  <option value="asc">{`${translate('finished-games.asc')} (↑)`}</option>
-                  <option value="desc">{`${translate('finished-games.desc')} (↓)`}</option>
-                </select>
+        <div className="relative mb-10">
+          {/* Upward-pointing triangle pointing at the filter button */}
+          <div className="absolute right-[15px] -top-[11px] w-0 h-0 border-l-[10px] border-l-transparent border-r-[10px] border-r-transparent border-b-[11px] border-b-brand-border-primary" />
+          <div className="absolute right-[16px] -top-[9px] w-0 h-0 border-l-[9px] border-l-transparent border-r-[9px] border-r-transparent border-b-[10px] border-b-brand-bg-secondary z-10" />
+          <div className="bg-brand-bg-secondary p-6 rounded-xl border border-brand-border-primary space-y-6">
+            
+            {/* Sorting & Toggles */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <div className="space-y-2">
+                <span className="text-xs font-bold uppercase tracking-wider text-brand-text-ternary">{translate('finished-games.sort-by')}</span>
+                <div className="flex flex-wrap gap-2">
+                  <Select
+                    value={sortBy}
+                    onChange={(value) => setSortBy(value as 'rank' | 'timesFinished')}
+                    options={[
+                      { value: 'rank', label: translate('finished-games.rank') },
+                      { value: 'timesFinished', label: translate('finished-games.times-finished') },
+                    ]}
+                  />
+                  <Select
+                    value={sortOrder}
+                    onChange={(value) => setSortOrder(value as 'asc' | 'desc')}
+                    options={[
+                      { value: 'asc', label: `${translate('finished-games.asc')} (↑)` },
+                      { value: 'desc', label: `${translate('finished-games.desc')} (↓)` },
+                    ]}
+                  />
+                </div>
+              </div>
+
+              <div className="space-y-2">
+                <span className="text-xs font-bold uppercase tracking-wider text-brand-text-ternary">{translate('finished-games.attributes')}</span>
+                <div className="flex flex-col gap-2">
+                  <Checkbox
+                    checked={achievementsOnly}
+                    onChange={setAchievementsOnly}
+                    label={`🏆 ${translate('finished-games.completion-only')}`}
+                  />
+                  <Checkbox
+                    checked={multipleTimesOnly}
+                    onChange={setMultipleTimesOnly}
+                    label={`🔁 ${translate('finished-games.multiple-finishes')}`}
+                  />
+                </div>
               </div>
             </div>
 
+            {/* Platforms Filter */}
             <div className="space-y-2">
-              <span className="text-xs font-bold uppercase tracking-wider text-gray-500">{translate('finished-games.attributes')}</span>
-              <div className="flex flex-col gap-2">
-                <label className="flex items-center gap-2 text-gray-700 dark:text-gray-300 cursor-pointer text-sm font-medium">
-                  <input type="checkbox" checked={achievementsOnly} onChange={(e) => setAchievementsOnly(e.target.checked)} className="rounded text-blue-600 focus:ring-blue-500 bg-gray-100 border-gray-300" />
-                  {`🏆 ${translate('finished-games.completion-only')}`}
-                </label>
-                <label className="flex items-center gap-2 text-gray-700 dark:text-gray-300 cursor-pointer text-sm font-medium">
-                  <input type="checkbox" checked={multipleTimesOnly} onChange={(e) => setMultipleTimesOnly(e.target.checked)} className="rounded text-blue-600 focus:ring-blue-500 bg-gray-100 border-gray-300" />
-                  {`🔁 ${translate('finished-games.multiple-finishes')}`}
-                </label>
-              </div>
+              <span className="text-xs font-bold uppercase tracking-wider text-brand-text-ternary">{translate('finished-games.platforms')}</span>
+              <MultiSelect
+                options={allPlatforms}
+                selectedValues={selectedPlatforms}
+                onChange={setSelectedPlatforms}
+                allLabel={translate('finished-games.all')}
+              />
             </div>
-          </div>
 
-          {/* Platforms Filter */}
-          <div className="space-y-2">
-            <span className="text-xs font-bold uppercase tracking-wider text-gray-500">{translate('finished-games.platforms')}</span>
-            <div className="flex flex-wrap gap-2">
-              <button onClick={() => toggleArrayItem('all', selectedPlatforms, setSelectedPlatforms)} className={`px-3 py-1.5 rounded-lg text-xs font-bold border transition-colors ${selectedPlatforms.length === 0 ? 'bg-blue-600 text-white border-blue-600' : 'bg-white dark:bg-gray-900 text-gray-700 dark:text-gray-300 border-gray-300 dark:border-gray-700'}`}>{translate('finished-games.all')}</button>
-              {allPlatforms.map(p => (
-                <button key={p} onClick={() => toggleArrayItem(p, selectedPlatforms, setSelectedPlatforms)} className={`px-3 py-1.5 rounded-lg text-xs font-bold border transition-colors ${selectedPlatforms.includes(p) ? 'bg-blue-600 text-white border-blue-600' : 'bg-white dark:bg-gray-900 text-gray-700 dark:text-gray-300 border-gray-300 dark:border-gray-700'}`}>{p}</button>
-              ))}
+            {/* Years Filter */}
+            <div className="space-y-2">
+              <span className="text-xs font-bold uppercase tracking-wider text-brand-text-ternary">{translate('finished-games.years')}</span>
+              <MultiSelect
+                options={allYears.map(year => year.toString())}
+                selectedValues={selectedYears}
+                onChange={setSelectedYears}
+                allLabel={translate('finished-games.all')}
+              />
             </div>
-          </div>
 
-          {/* Years Filter */}
-          <div className="space-y-2">
-            <span className="text-xs font-bold uppercase tracking-wider text-gray-500">{translate('finished-games.years')}</span>
-            <div className="flex flex-wrap gap-2">
-              <button onClick={() => toggleArrayItem('all', selectedYears, setSelectedYears)} className={`px-3 py-1.5 rounded-lg text-xs font-bold border transition-colors ${selectedYears.length === 0 ? 'bg-blue-600 text-white border-blue-600' : 'bg-white dark:bg-gray-900 text-gray-700 dark:text-gray-300 border-gray-300 dark:border-gray-700'}`}>{translate('finished-games.all')}</button>
-              {allYears.map(y => (
-                <button key={y} onClick={() => toggleArrayItem(y.toString(), selectedYears, setSelectedYears)} className={`px-3 py-1.5 rounded-lg text-xs font-bold border transition-colors ${selectedYears.includes(y.toString()) ? 'bg-blue-600 text-white border-blue-600' : 'bg-white dark:bg-gray-900 text-gray-700 dark:text-gray-300 border-gray-300 dark:border-gray-700'}`}>{y}</button>
-              ))}
-            </div>
           </div>
-
         </div>
       )}
 
@@ -251,9 +258,9 @@ export default function GamesList({ games, lang }: { games: Game[], lang: string
         <div key={year} className="mb-12">
           
           <div className="flex items-center gap-4 mb-6">
-            <h2 className="text-2xl font-black text-gray-900 dark:text-white">{year}</h2>
-            <div className="flex-1 h-px bg-gray-200 dark:bg-gray-700"></div>
-            <span className="text-xs font-bold text-gray-400 uppercase tracking-widest">{groupedByYear[year].length} {translate(`finished-games.${groupedByYear[year].length === 1 ? 'game' : groupedByYear[year].length < 5 ? 'games-2' : 'games-5'}`)}</span>
+            <h2 className="text-2xl font-black text-brand-text-primary">{year}</h2>
+            <div className="flex-1 h-px bg-brand-bg-ternary"></div>
+            <span className="text-xs font-bold text-brand-text-ternary uppercase tracking-widest">{groupedByYear[year].length} {translate(`finished-games.${groupedByYear[year].length === 1 ? 'game' : groupedByYear[year].length < 5 ? 'games-2' : 'games-5'}`)}</span>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -264,19 +271,19 @@ export default function GamesList({ games, lang }: { games: Game[], lang: string
               return (
                 <div
                   key={`${title} (${game.releaseYear})`}
-                  className={`relative flex bg-gray-50 dark:bg-gray-900 rounded-xl overflow-hidden shadow-lg transition-all ${
+                  className={`relative flex bg-brand-bg-secondary rounded-xl overflow-hidden shadow-lg transition-all ${
                     game.hasAllAchievements 
                       ? 'ring-4 ring-outset ring-yellow-400 dark:ring-yellow-500 shadow-yellow-500/20' 
-                      : 'border border-gray-200 dark:border-gray-800'
+                      : 'border border-brand-border-primary'
                   }`}
                 >
                   {/* Upper-Left Corner: Rank */}
-                  <div className="absolute top-2 left-2 z-30 bg-black/90 text-white font-black text-xs px-2.5 py-1 rounded-md shadow-lg border border-white/10">
+                  <div className="absolute top-2 left-2 z-30 bg-black/90 text-white font-black text-xs px-2.5 py-1 rounded-md shadow-lg border border-gray-900/10">
                     #{game.rank}
                   </div>
 
                   {/* Upper-Right Corner: Times Finished */}
-                  {game.timesFinished > 1 && <div className="absolute top-2 right-2 z-30 bg-black/90 text-gray-200 font-bold text-xs px-2.5 py-1 rounded-md shadow-lg border border-white/10">
+                  {game.timesFinished > 1 && <div className="absolute top-2 right-2 z-30 bg-black/90 text-white font-bold text-xs px-2.5 py-1 rounded-md shadow-lg border border-gray-900/10">
                     {game.timesFinished}x
                   </div>
                   }
@@ -290,17 +297,17 @@ export default function GamesList({ games, lang }: { games: Game[], lang: string
                   )}
 
                   {/* Left Side: Cover Art */}
-                  <div className="relative w-1/3 min-h-[190px] bg-gray-800 flex-shrink-0">
+                  <div className="relative w-1/3 min-h-[190px] bg-brand-bg-ternary flex-shrink-0">
                     <img src={game.coverUrl} alt={title} crossOrigin='' className="w-full h-full object-cover" />
                   </div>
 
                   {/* Right Side: Information */}
                   <div className="w-2/3 p-4 flex flex-col">
                     <div className="mb-2">
-                      <h3 className="text-lg font-bold text-gray-900 dark:text-white leading-tight pr-8">
+                      <h3 className="text-lg font-bold text-brand-text-primary leading-tight pr-8">
                         {title}
                       </h3>
-                      <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
+                      <p className="text-xs text-brand-text-ternary mt-1">
                         {game.developer} • {game.releaseYear}
                       </p>
                     </div>
@@ -314,12 +321,12 @@ export default function GamesList({ games, lang }: { games: Game[], lang: string
                       ))}
                     </div>
 
-                    <div className="mt-auto text-xs text-gray-700 dark:text-gray-300 space-y-1">
+                    <div className="mt-auto text-xs text-brand-text-secondary space-y-1">
                       { game.lastPlayedYear != game.firstFinishedYear &&
                         <p><span className="font-semibold">{translate('finished-games.last-played')}</span> {game.lastPlayedYear}</p>
                       }
                       {additionalInfo && additionalInfo.map((info, index) => 
-                        <p key={`${title}-${game.releaseYear}-info-${index}`} className="italic text-gray-500 dark:text-gray-400 pt-2 mt-2 border-t border-gray-100 dark:border-gray-800 line-clamp-2">
+                        <p key={`${title}-${game.releaseYear}-info-${index}`} className="italic text-brand-text-secondary pt-2 mt-2 border-t border-brand-border-primary line-clamp-2">
                           {info}
                         </p>
                       )}
@@ -333,7 +340,7 @@ export default function GamesList({ games, lang }: { games: Game[], lang: string
       ))}
 
       {sortedGames.length === 0 && (
-        <p className="text-center text-gray-500 py-16">
+        <p className="text-center text-brand-text-ternary py-16">
           {translate('finished-games.no-games-found')}
         </p>
       )}

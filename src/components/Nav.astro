@@ -8,25 +8,28 @@ interface Props {
 const { lang } = Astro.props;
 
 const translate = useTranslations(lang as 'en' | 'cs');
+
+const navItems = [
+  { label: translate('blog.title'), href: 'blog' },
+  { label: translate('finished-games.title'), href: 'finished-games' }
+]
+
 ---
-<nav class="sticky top-0 z-50 bg-white/80 dark:bg-gray-950/80 backdrop-blur-md border-b border-gray-300 dark:border-gray-800">
+<nav class="sticky top-0 z-50 bg-brand-bg-secondary backdrop-blur-md border-b border-brand-border-primary">
   <div class="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
     <div class="flex items-center gap-4">
       <div class="flex items-center gap-1.5 text-sm font-medium">
         <a href=`/${lang}/`
-          class="text-lg font-semibold text-gray-900 dark:text-gray-100 hover:text-sky-600 dark:hover:text-sky-400 transition-colors">
-          strachy<span class="text-sky-500 dark:text-sky-400">.win</span>
+          class="text-lg font-semibold text-brand-text-primary hover:text-brand-text-accent-hover transition-colors">
+          strachy<span class="text-brand-text-accent-hover">.win</span>
         </a>
-        <span class="text-gray-300 dark:text-gray-700">|</span>
-        <a href=`/${lang}/blog/`
-          class="text-gray-500 dark:text-gray-400 hover:text-sky-600 dark:hover:text-sky-400 transition-colors">
-          {translate('blog.title')}
-        </a>
-        <span class="text-gray-300 dark:text-gray-700">|</span>
-        <a href=`/${lang}/finished-games/`
-          class="text-gray-500 dark:text-gray-400 hover:text-sky-600 dark:hover:text-sky-400 transition-colors">
-          {translate('finished-games.title')}
-        </a>
+        { navItems.map(item => (
+          <span class="text-brand-text-ternary">|</span>
+          <a href={`/${lang}/${item.href}`}
+            class="text-brand-text-ternary hover:text-brand-text-accent-hover transition-colors">
+            {item.label}
+          </a>
+        ))}
       </div>
     </div>
 
@@ -34,24 +37,24 @@ const translate = useTranslations(lang as 'en' | 'cs');
       <div class="flex items-center gap-1.5 text-sm font-medium">
         {lang === 'cs' && (
           <a id="lang-en" href="/en/"
-            class="text-gray-500 dark:text-gray-400 hover:text-sky-600 dark:hover:text-sky-400 transition-colors">EN</a>
+            class="text-brand-text-ternary hover:text-brand-text-accent-hover transition-colors">EN</a>
         )}
         {lang === 'en' && (
-          <span class="text-sky-600 dark:text-sky-400 font-semibold">EN</span>
+          <span class="text-brand-text-accent font-semibold">EN</span>
         )}
-        <span class="text-gray-300 dark:text-gray-700">|</span>
+        <span class="text-brand-text-ternary">|</span>
         {lang === 'en' && (
           <a id="lang-cs" href="/cs/"
-            class="text-gray-500 dark:text-gray-400 hover:text-sky-600 dark:hover:text-sky-400 transition-colors">CS</a>
+            class="text-brand-text-ternary hover:text-brand-text-accent-hover transition-colors">CS</a>
         )}
         {lang === 'cs' && (
-          <span class="text-sky-600 dark:text-sky-400 font-semibold">CS</span>
+          <span class="text-brand-text-accent font-semibold">CS</span>
         )}
       </div>
 
       <button id="theme-toggle" onclick="toggleTheme()"
         aria-label={translate('components.nav.toggle-dark-mode')}
-        class="p-2 rounded-lg text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
+        class="p-2 rounded-lg text-brand-text-ternary hover:text-brand-text-accent-hover transition-colors">
         <!-- Sun icon — shown in dark mode -->
         <svg xmlns="http://www.w3.org/2000/svg" class="hidden dark:block w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364-.707.707M6.343 17.657l-.707.707M17.657 17.657l-.707-.707M6.343 6.343l-.707-.707M12 7a5 5 0 100 10A5 5 0 0012 7z" />

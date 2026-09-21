@@ -29,14 +29,14 @@ const controls = translate(`games.${slug}.controls`) as string[] || [];
 <Base lang={lang} title={`${name}`} description={trivia.substring(0, 160)}
   backHref={`/${lang}/20-games-challenge/`} backLabel="20 Games Challenge" includeTitle>
   <section class="max-w-2xl mx-auto mb-10">
-    <h2 class="text-sm font-semibold uppercase tracking-widest text-gray-400 dark:text-gray-500 mb-3">
+    <h2 class="text-sm font-semibold uppercase tracking-widest text-brand-text-ternary mb-3">
       {translate('games.index.about')}
     </h2>
-    <p class="text-gray-600 dark:text-gray-400 leading-relaxed">{trivia}</p>
+    <p class="text-brand-text-secondary leading-relaxed">{trivia}</p>
   </section>
 
     <section class="mb-10 flex flex-col items-center">
-    <div id="game-wrapper" class="relative w-full rounded-2xl border border-gray-200 dark:border-gray-800 shadow-md bg-black overflow-hidden"
+    <div id="game-wrapper" class="relative w-full rounded-2xl border border-brand-border-primary shadow-md bg-black overflow-hidden"
          style={`max-width:${viewportWidth}px;`}>
       <canvas id="canvas" width={viewportWidth} height={viewportHeight} class="block w-full h-auto"></canvas>
       
@@ -50,10 +50,10 @@ const controls = translate(`games.${slug}.controls`) as string[] || [];
   </section>
 
   <section class="max-w-2xl mx-auto">
-    <h2 class="text-sm font-semibold uppercase tracking-widest text-gray-400 dark:text-gray-500 mb-3">
+    <h2 class="text-sm font-semibold uppercase tracking-widest text-brand-text-ternary mb-3">
       {translate('games.index.controls')}
     </h2>
-    <ul class="space-y-1 text-gray-600 dark:text-gray-400 leading-relaxed">
+    <ul class="space-y-1 text-brand-text-secondary leading-relaxed">
       {controls.map((item: string) => <li>{item}</li>)}
     </ul>
   </section>

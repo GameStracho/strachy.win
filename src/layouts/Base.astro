@@ -2,6 +2,7 @@
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import { ClientRouter, slide } from 'astro:transitions';
+import '../styles/global.css';
 
 interface Props {
   lang: string;
@@ -83,7 +84,7 @@ const {
   <ClientRouter />
   <slot name="head" />
 </head>
-<body class="min-h-screen bg-white dark:bg-gray-950 flex flex-col transition-colors duration-200">
+<body class="min-h-screen bg-brand-bg-primary flex flex-col transition-colors duration-200">
   <Nav lang={lang} />
   <main class="flex-1 max-w-5xl mx-auto px-4 sm:px-6 py-16 w-full" transition:animate={slide({duration: "0.5s"})}>
     {backHref && (
@@ -91,7 +92,7 @@ const {
         <a href={backHref}
           data-direction="back"
           onclick={`goBack(${backHref})`}
-          class="inline-flex items-center gap-1.5 text-sm text-gray-500 dark:text-gray-400 hover:text-sky-600 dark:hover:text-sky-400 transition-colors">
+          class="inline-flex items-center gap-1.5 text-sm text-brand-text-ternary hover:text-brand-text-accent-hover">
           ← {backLabel}
         </a>
       </div>
@@ -99,10 +100,10 @@ const {
     {(includeTitle || includeDescription) && (
        <header class="mb-12 text-center">
         {includeTitle && (
-          <h1 class="text-4xl font-bold text-gray-900 dark:text-gray-100 mb-3">{title}</h1>
+          <h1 class="text-4xl font-bold text-brand-text-accent mb-3">{title}</h1>
         )}
         {includeDescription && (
-          <p class="text-gray-600 dark:text-gray-400 text-lg max-w-xl mx-auto">{description}</p>
+          <p class="text-brand-text-secondary text-lg max-w-xl mx-auto">{description}</p>
         )}
       </header>
     )}

@@ -9,9 +9,9 @@ const { href, label, indicator = '→', blank = false } = Astro.props;
 ---
 
 <a href={href} target={blank ? "_blank" : "_self"}
-  class="flex items-center justify-between text-sm rounded-lg hover:bg-sky-100 dark:hover:bg-sky-950/30 -mx-2 px-2 py-1 transition-colors group/link">
-  <span class="text-gray-600 dark:text-gray-400 group-hover/link:text-sky-700 dark:group-hover/link:text-sky-300">
+  class="flex items-center justify-between text-sm rounded-lg hover:bg-brand-bg-ternary hover:border border-brand-bg-secondary hover:border-brand-border-primary -mx-2 px-2 py-1 transition-colors group/link">
+  <span class="text-brand-text-secondary group-hover/link:text-brand-text-accent-hover">
     {label}
   </span>
-  <span class="text-sky-500 dark:text-sky-400 text-xs font-mono">{indicator}</span>
+  <span class="text-brand-text-accent group-hover/link:text-brand-text-accent-hover text-xs font-mono">{indicator}</span>
 </a>
