@@ -1,16 +1,21 @@
-## [1.1.0] Web Must Grow - 2026-09-14
+## [1.1.0] Web Must Grow - 2026-09-21
 
 ### Added
-- `Empty` layout without header and description paragraph
-- Blog posts with an interactive search bar
+- Blog posts with an interactive search bar and image showcase
 - Finished games showcase with interactive filters 
+- Slide transition between pages
+- Blog gallery, select, checkbox and multi select components
 
 ### Changed
 - Renamed CI/CD pipeline stages
 - Added title header and optional description paragraph to `Base` layout
+- Unified colors across pages
 
 ### Removed
 - CI/CD pipeline restrictions to `main` branch
+
+### Fixed
+- `Finished Games` page not rendering when navigating via browser arrows
 
 ---
 
