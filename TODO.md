@@ -1,5 +1,4 @@
 ## Projects page update
-- upravit footer (přidat Bc. titul, odebrat viditelné označení verze)
 - přidat hamburger menu do navbaru
 - přidat animace (např. fade in/out při překlikávání mezi stránkami)
 - přidat automatické formátování kódu
