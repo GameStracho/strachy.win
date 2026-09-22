@@ -10,12 +10,10 @@
 - Renamed CI/CD pipeline stages
 - Added title header and optional description paragraph to `Base` layout
 - Unified colors across pages
+- Renamed *WIP* project badge to *Active*
 
 ### Removed
 - CI/CD pipeline restrictions to `main` branch
-
-### Fixed
-- `Finished Games` page not rendering when navigating via browser arrows
 
 ---
 

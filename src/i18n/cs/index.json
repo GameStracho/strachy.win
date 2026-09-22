@@ -1,6 +1,7 @@
 {
   "title": "strachy.win",
   "description": "Rozcestník osobních projektů",
+  "active": "Aktivní",
   "projects-header": "Moje projekty",
   "projects-description": "Sbírka mých osobních a akademických projektů.",
   "repository": "Repozitář",

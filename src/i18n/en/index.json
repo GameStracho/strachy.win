@@ -1,6 +1,7 @@
 {
   "title": "strachy.win",
   "description": "Personal project hub",
+  "active": "Active",
   "projects-header": "My Projects",
   "projects-description": "A collection of my personal and academic projects.",
   "repository": "Repository",
