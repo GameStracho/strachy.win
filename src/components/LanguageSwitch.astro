@@ -16,14 +16,14 @@ const isCzech = lang === 'cs';
   aria-checked={isCzech}
   aria-label={translate('components.nav.toggle-language')}
   onclick="toggleLanguage(event)"
-  class="relative flex h-7 w-14 items-center rounded-md border border-brand-border-primary bg-brand-bg-ternary p-0.5 text-[10px] font-semibold text-brand-text-ternary transition-colors hover:border-brand-border-accent-hover focus:outline-none focus:ring-2 focus:ring-brand-border-accent"
+  class="group relative flex h-7 w-14 items-center rounded-md border border-brand-border-primary bg-brand-bg-secondary p-0.5 text-[10px] font-semibold text-brand-text-ternary transition-colors hover:bg-brand-bg-ternary"
 >
   <span class="absolute inset-y-0.5 left-1 flex items-center">EN</span>
   <span class="absolute inset-y-0.5 right-1 flex items-center">CS</span>
   <span
     data-language-thumb
     class:list={[
-      'relative z-10 h-6 w-6 rounded-md bg-brand-bg-accent text-center leading-6 text-brand-text-primary shadow-sm transition-transform duration-200 will-change-transform',
+      'relative z-10 h-6 w-6 rounded-md bg-brand-bg-accent text-center leading-6 text-brand-text-primary shadow-sm transition-transform duration-200 will-change-transform group-hover:bg-brand-bg-accent-hover group-focus:bg-brand-bg-accent-hover',
       { 'translate-x-7': isCzech },
     ]}
     aria-hidden="true"

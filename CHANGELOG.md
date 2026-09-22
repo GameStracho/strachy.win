@@ -15,6 +15,7 @@
 - Unified colors across pages
 - Renamed `WIP` project badge to `Active`
 - Replaced language links with a switch button
+- Default focus border color of all elements
 
 ### Removed
 - CI/CD pipeline restrictions to `main` branch

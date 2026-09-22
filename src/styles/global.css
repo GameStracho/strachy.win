@@ -38,4 +38,10 @@
     --text-accent: #0ea5e9;         /* sky.500 */
     --text-accent-hover: #38bdf8;   /* sky.400 */
   }
+
+  :focus-visible {
+    outline: 2px solid var(--border-accent-hover);
+    outline-offset: 2px;
+    border-color: var(--border-accent-hover);
+  }
 }
