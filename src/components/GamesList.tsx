@@ -161,7 +161,7 @@ export default function GamesList({ games, lang }: { games: Game[], lang: string
             placeholder={`${translate('finished-games.search')}...`}
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-10 pr-4 py-3 text-brand-text-primary bg-brand-bg-secondary hover:bg-brand-bg-ternary border border-brand-border-primary rounded-xl focus:ring-2 focus:ring-brand-border-accent outline-none"
+            className="no-hover-scale w-full pl-10 pr-4 py-3 text-brand-text-primary bg-brand-bg-secondary hover:bg-brand-bg-ternary border border-brand-border-primary rounded-xl focus:ring-2 focus:ring-brand-border-accent outline-none"
           />
         </div>
         <button

@@ -94,7 +94,7 @@ const translate = useTranslations(lang as 'en' | 'cs');
       prevBtn = document.createElement('button');
       prevBtn.type = 'button';
       prevBtn.className =
-        'flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-bg-secondary text-brand-text-secondary hover:bg-brand-bg-ternary hover:text-brand-text-accent-hover border border-brand-border-primary shadow-sm transition-all cursor-pointer';
+        'flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-bg-secondary text-brand-text-secondary hover:bg-brand-bg-ternary hover:text-brand-text-accent-hover hover:scale-105 border border-brand-border-primary hover:border-brand-border-accent shadow-sm transition-all cursor-pointer';
       prevBtn.setAttribute('aria-label', t.prev);
       prevBtn.innerHTML =
         '<svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" /></svg>';
@@ -117,7 +117,7 @@ const translate = useTranslations(lang as 'en' | 'cs');
       nextBtn = document.createElement('button');
       nextBtn.type = 'button';
       nextBtn.className =
-        'flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-bg-secondary text-brand-text-secondary hover:bg-brand-bg-ternary hover:text-brand-text-accent-hover border border-brand-border-primary shadow-sm transition-all cursor-pointer';
+        'flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-bg-secondary text-brand-text-secondary hover:bg-brand-bg-ternary hover:text-brand-text-accent-hover hover:scale-105 border border-brand-border-primary hover:border-brand-border-accent shadow-sm transition-all cursor-pointer';
       nextBtn.setAttribute('aria-label', t.next);
       nextBtn.innerHTML =
         '<svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>';
@@ -168,14 +168,14 @@ const translate = useTranslations(lang as 'en' | 'cs');
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className =
-          'group relative aspect-video w-full overflow-hidden rounded-xl border border-brand-border-primary bg-brand-bg-ternary shadow-sm transition-all hover:scale-[1.03] hover:shadow-md hover:border-brand-border-accent cursor-pointer';
+          'group relative aspect-video w-full overflow-hidden rounded-xl border border-brand-border-primary bg-brand-bg-ternary shadow-sm transition-all hover:shadow-md hover:border-brand-border-accent cursor-pointer';
         btn.title = image.alt || t.clickToView;
 
         btn.innerHTML = `
           <img
             src="${escapeHtml(image.src)}"
             alt="${escapeHtml(image.alt)}"
-            class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+            class="h-full w-full object-cover transition-transform duration-300"
             loading="lazy"
           />
           <div class="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors flex items-center justify-center">
@@ -243,7 +243,7 @@ const translate = useTranslations(lang as 'en' | 'cs');
       const closeBtn = document.createElement('button');
       closeBtn.type = 'button';
       closeBtn.className =
-        'absolute top-4 right-4 sm:top-6 sm:right-6 z-50 flex items-center gap-2 px-4 py-2 rounded-full bg-brand-bg-secondary hover:bg-brand-bg-ternary text-brand-text-primary hover:text-brand-text-accent-hover text-sm font-medium border border-brand-border-primary hover:border-brand-border-accent transition-all shadow-lg hover:scale-105 cursor-pointer';
+        'absolute top-4 right-4 sm:top-6 sm:right-6 z-50 flex items-center gap-2 px-4 py-2 rounded-full bg-brand-bg-secondary hover:bg-brand-bg-ternary text-brand-text-primary hover:text-brand-text-accent-hover text-sm font-medium border border-brand-border-primary hover:border-brand-border-accent transition-all shadow-lg cursor-pointer';
       closeBtn.setAttribute('aria-label', t.close);
       closeBtn.innerHTML =
         `<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg><span>${escapeHtml(t.close)}</span>`;
@@ -255,7 +255,7 @@ const translate = useTranslations(lang as 'en' | 'cs');
         const modalPrevBtn = document.createElement('button');
         modalPrevBtn.type = 'button';
         modalPrevBtn.className =
-          'absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 z-50 flex h-12 w-12 items-center justify-center rounded-full bg-brand-bg-secondary hover:bg-brand-bg-ternary text-brand-text-primary hover:text-brand-text-accent-hover border border-brand-border-primary hover:border-brand-border-accent transition-all shadow-lg hover:scale-110 cursor-pointer';
+          'absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 z-50 flex h-12 w-12 items-center justify-center rounded-full bg-brand-bg-secondary hover:bg-brand-bg-ternary text-brand-text-primary hover:text-brand-text-accent-hover border border-brand-border-primary hover:border-brand-border-accent transition-all shadow-lg cursor-pointer';
         modalPrevBtn.setAttribute('aria-label', t.prev);
         modalPrevBtn.innerHTML =
           '<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" /></svg>';
@@ -278,7 +278,7 @@ const translate = useTranslations(lang as 'en' | 'cs');
         const modalNextBtn = document.createElement('button');
         modalNextBtn.type = 'button';
         modalNextBtn.className =
-          'absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 z-50 flex h-12 w-12 items-center justify-center rounded-full bg-brand-bg-secondary hover:bg-brand-bg-ternary text-brand-text-primary hover:text-brand-text-accent-hover border border-brand-border-primary hover:border-brand-border-accent transition-all shadow-lg hover:scale-110 cursor-pointer';
+          'absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 z-50 flex h-12 w-12 items-center justify-center rounded-full bg-brand-bg-secondary hover:bg-brand-bg-ternary text-brand-text-primary hover:text-brand-text-accent-hover border border-brand-border-primary hover:border-brand-border-accent transition-all shadow-lg cursor-pointer';
         modalNextBtn.setAttribute('aria-label', t.next);
         modalNextBtn.innerHTML =
           '<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>';

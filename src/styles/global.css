@@ -44,4 +44,10 @@
     outline-offset: 2px;
     border-color: var(--border-accent-hover);
   }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :where(a, button, input, select, textarea):not(:disabled):not(.no-hover-scale):hover {
+      scale: 1.03;
+    }
+  }
 }

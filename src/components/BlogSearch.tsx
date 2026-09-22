@@ -42,7 +42,7 @@ export default function BlogSearch({ posts, lang }: { posts: PostSummary[], lang
             placeholder={`${translate('blog.search')}...`}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            className="w-full pl-10 pr-4 py-3 text-brand-text-primary bg-brand-bg-secondary hover:bg-brand-bg-ternary border border-brand-border-primary rounded-xl focus:ring-2 focus:ring-brand-border-accent outline-none"
+            className="no-hover-scale w-full pl-10 pr-4 py-3 text-brand-text-primary bg-brand-bg-secondary hover:bg-brand-bg-ternary border border-brand-border-primary rounded-xl focus:ring-2 focus:ring-brand-border-accent outline-none"
           />
         </div>
       <div className="grid gap-6 sm:grid-cols-2">
