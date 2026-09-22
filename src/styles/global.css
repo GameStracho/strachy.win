@@ -5,8 +5,8 @@
 @layer base {
   :root {
     --bg-primary: #ffffff;          /* white */
-    --bg-secondary: #f9fafb;        /* gray.50 */
-    --bg-ternary: #f3f4f6;          /* gray.100 */
+    --bg-secondary: #f3f4f6;        /* gray.100 */
+    --bg-ternary: #e5e7eb;          /* gray.200 */
     --bg-accent: #38bdf8;           /* sky.400 */
     --bg-accent-hover: #7dd3fc;     /* sky.300 */
 
@@ -28,7 +28,7 @@
     --bg-accent: #0284c7;           /* sky.600 */
     --bg-accent-hover: #0ea5e9;     /* sky.500 */
 
-    --border-primary: #374151;      /* gray.700 */
+    --border-primary: #1f2937;      /* gray.800 */
     --border-accent: #38bdf8;       /* sky.400 */
     --border-accent-hover: #7dd3fc; /* sky.300 */
 
