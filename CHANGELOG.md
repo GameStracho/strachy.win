@@ -1,4 +1,4 @@
-## [1.1.0] Web Must Grow - 2026-09-21
+## [1.1.0] Web Must Grow - 2026-09-22
 
 ### Added
 - Blog posts with an interactive search bar and image showcase
@@ -14,6 +14,7 @@
 - Added title header and optional description paragraph to `Base` layout
 - Unified colors across pages
 - Renamed `WIP` project badge to `Active`
+- Replaced language links with a switch button
 
 ### Removed
 - CI/CD pipeline restrictions to `main` branch

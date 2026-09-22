@@ -19,8 +19,16 @@ Sticky top navigation bar.
 **Props:** `lang: 'en' | 'cs'`
 
 - Logo links to `/en/` or `/cs/` depending on `lang`.
-- Language switcher dynamically updates its `href` via an inline script to preserve the current path across locales.
+- Uses the reusable `LanguageSwitch.astro` component to preserve the current path across locales.
 - Dark-mode toggle calls `toggleTheme()` (also defined inline) and persists the preference in `localStorage`.
+
+### `LanguageSwitch.astro`
+
+Reusable language switch button with a sliding indicator.
+
+**Props:** `lang: 'en' | 'cs'`
+
+- Switches between English and Czech while preserving the current path, query, and hash.
 
 ---
 

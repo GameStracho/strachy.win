@@ -1,0 +1,46 @@
+---
+import { useTranslations } from '../i18n/utils';
+
+interface Props {
+  lang: 'en' | 'cs';
+}
+
+const { lang } = Astro.props;
+const translate = useTranslations(lang);
+const isCzech = lang === 'cs';
+---
+<button
+  id="language-switch"
+  type="button"
+  role="switch"
+  aria-checked={isCzech}
+  aria-label={translate('components.nav.toggle-language')}
+  onclick="toggleLanguage(event)"
+  class="relative flex h-7 w-14 items-center rounded-md border border-brand-border-primary bg-brand-bg-ternary p-0.5 text-[10px] font-semibold text-brand-text-ternary transition-colors hover:border-brand-border-accent-hover focus:outline-none focus:ring-2 focus:ring-brand-border-accent"
+>
+  <span class="absolute inset-y-0.5 left-1 flex items-center">EN</span>
+  <span class="absolute inset-y-0.5 right-1 flex items-center">CS</span>
+  <span
+    data-language-thumb
+    class:list={[
+      'relative z-10 h-6 w-6 rounded-md bg-brand-bg-accent text-center leading-6 text-brand-text-primary shadow-sm transition-transform duration-200 will-change-transform',
+      { 'translate-x-7': isCzech },
+    ]}
+    aria-hidden="true"
+  >{isCzech ? 'CS' : 'EN'}</span>
+</button>
+
+<script is:inline>
+  function toggleLanguage(event) {
+    var switchButton = event.currentTarget;
+    var currentLanguage = switchButton.getAttribute('aria-checked') === 'true' ? 'cs' : 'en';
+    var nextLanguage = currentLanguage === 'en' ? 'cs' : 'en';
+    var path = window.location.pathname.replace(/^\/(en|cs)(?=\/|$)/, '/' + nextLanguage);
+    var thumb = switchButton.querySelector('[data-language-thumb]');
+    switchButton.setAttribute('aria-checked', String(nextLanguage === 'cs'));
+    if (thumb) thumb.classList.toggle('translate-x-7', nextLanguage === 'cs');
+    window.setTimeout(function () {
+      window.location.assign(path + window.location.search + window.location.hash);
+    }, 200);
+  }
+</script>
