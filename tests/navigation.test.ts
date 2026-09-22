@@ -39,14 +39,14 @@ test('Games list → back to home via back link', async () => {
   expect(new URL(page.url()).pathname).toBe('/en/');
 });
 
-test('/en/ → switch to Czech via nav lang link', async () => {
-  await page.locator('#lang-cs').click();
+test('/en/ → switch to Czech via language switch', async () => {
+  await page.locator('#language-switch').click();
   await page.waitForURL('**/cs/');
   expect(new URL(page.url()).pathname).toBe('/cs/');
 });
 
-test('/cs/ → switch back to English via nav lang link', async () => {
-  await page.locator('#lang-en').click();
+test('/cs/ → switch back to English via language switch', async () => {
+  await page.locator('#language-switch').click();
   await page.waitForURL('**/en/');
   expect(new URL(page.url()).pathname).toBe('/en/');
 });

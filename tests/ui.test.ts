@@ -68,41 +68,28 @@ describe('Dark mode', () => {
   });
 });
 
-// ─── Language switcher (JS-patched hrefs) ────────────────────────────────────
+// ─── Language switcher ──────────────────────────────────────────────────────
 
 describe('Language switcher', () => {
-  async function assertLangHref(
-    path: string,
-    elementId: string,
-    expectedHref: string,
-  ): Promise<void> {
+  async function assertLanguageState(path: string, expectedChecked: string): Promise<void> {
     const page = await newPage();
     try {
       await page.goto(`${BASE_URL}${path}`);
-      const href = await page.locator(`#${elementId}`).getAttribute('href');
-      expect(href).toBe(expectedHref);
+      expect(await page.locator('#language-switch').getAttribute('aria-checked')).toBe(expectedChecked);
     } finally {
       await page.context().close();
     }
   }
 
-  test('/en/ → #lang-cs href is /cs/', () =>
-    assertLangHref('/en/', 'lang-cs', '/cs/'));
+  test('/en/ → switch is unchecked', () => assertLanguageState('/en/', 'false'));
 
-  test('/cs/ → #lang-en href is /en/', () =>
-    assertLangHref('/cs/', 'lang-en', '/en/'));
+  test('/cs/ → switch is checked', () => assertLanguageState('/cs/', 'true'));
 
-  test('/en/20-games-challenge/ → #lang-cs href is /cs/20-games-challenge/', () =>
-    assertLangHref('/en/20-games-challenge/', 'lang-cs', '/cs/20-games-challenge/'));
+  test('/en/20-games-challenge/ → switch starts unchecked', () =>
+    assertLanguageState('/en/20-games-challenge/', 'false'));
 
-  test('/cs/20-games-challenge/ → #lang-en href is /en/20-games-challenge/', () =>
-    assertLangHref('/cs/20-games-challenge/', 'lang-en', '/en/20-games-challenge/'));
-
-  test('/en/20-games-challenge/pong/ → #lang-cs href is /cs/20-games-challenge/pong/', () =>
-    assertLangHref('/en/20-games-challenge/pong/', 'lang-cs', '/cs/20-games-challenge/pong/'));
-
-  test('/cs/20-games-challenge/pong/ → #lang-en href is /en/20-games-challenge/pong/', () =>
-    assertLangHref('/cs/20-games-challenge/pong/', 'lang-en', '/en/20-games-challenge/pong/'));
+  test('/cs/20-games-challenge/ → switch starts checked', () =>
+    assertLanguageState('/cs/20-games-challenge/', 'true'));
 });
 
 // ─── Footer ──────────────────────────────────────────────────────────────────

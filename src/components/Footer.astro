@@ -12,6 +12,9 @@ const translate = useTranslations(lang as 'en' | 'cs');
 
 <footer class="bg-brand-bg-secondary border-t border-brand-border-primary mt-auto py-8">
   <div class="max-w-5xl mx-auto px-4 sm:px-6 text-center text-sm text-brand-text-secondary">
-    v1.1.0 &copy; 2026 Bc. Tomáš Strachoň. {translate('components.footer.copyright')}
+    v1.1.0 &copy; <span id="footer-year"></span> Bc. Tomáš Strachoň. {translate('components.footer.copyright')}
+    <script is:inline>
+      document.getElementById('footer-year').textContent = new Date().getFullYear();
+    </script>
   </div>
 </footer>
