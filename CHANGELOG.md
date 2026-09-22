@@ -5,6 +5,7 @@
 - Finished games showcase with interactive filters 
 - Slide transition between pages
 - Blog gallery, select, checkbox and multi select components
+- Emojis to projects
 
 ### Changed
 - Renamed CI/CD pipeline stages
