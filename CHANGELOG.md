@@ -7,6 +7,7 @@
 - Blog gallery, select, checkbox and multi select components
 - Emojis to projects
 - Project cards for `strachy.win` and `StrachyBot` projects
+- Hamburger menu to navbar
 
 ### Changed
 - Renamed CI/CD pipeline stages
