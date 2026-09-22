@@ -28,6 +28,26 @@ const translate = useTranslations(lang as 'en' | 'cs');
   <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
     <ProjectCard
       lang={lang}
+      title="🌐 strachy.win"
+      year="2026"
+      isActive={true}
+      description={translate('index.strachy-win.description')}
+    >
+      <CardLink href="https://github.com/GameStracho/strachy.win" label={translate('index.repository')} indicator="GitHub ↗" blank />
+    </ProjectCard>
+
+    <ProjectCard
+      lang={lang}
+      title="🤖 StrachyBot"
+      year="2023, 2026"
+      isActive={true}
+      description={translate('index.strachybot.description')}
+    >
+       <CardLink href="https://github.com/GameStracho/StrachyBot" label={translate('index.repository')} indicator="GitHub ↗" blank />
+    </ProjectCard>
+
+    <ProjectCard
+      lang={lang}
       title="🎮 20 Games Challenge"
       year="2026"
       isActive={true}
@@ -55,6 +75,7 @@ const translate = useTranslations(lang as 'en' | 'cs');
     >
       <CardLink href="https://svcomp.strachy.win" label={translate('index.website')} indicator="sv-comp ↗" blank />
       <CardLink href="https://gitlab.fi.muni.cz/xstrach/sv-comp" label={translate('index.repository')} indicator="GitLab ↗" blank />
+      <CardLink href=`https://is.muni.cz/th/spu7q/?lang=${lang}` label={translate('index.thesis-bc')} indicator="muni ↗" blank />
     </ProjectCard>
 
     <ProjectCard

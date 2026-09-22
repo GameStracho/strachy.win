@@ -6,12 +6,13 @@
 - Slide transition between pages
 - Blog gallery, select, checkbox and multi select components
 - Emojis to projects
+- Project cards for `strachy.win` and `StrachyBot` projects
 
 ### Changed
 - Renamed CI/CD pipeline stages
 - Added title header and optional description paragraph to `Base` layout
 - Unified colors across pages
-- Renamed *WIP* project badge to *Active*
+- Renamed `WIP` project badge to `Active`
 
 ### Removed
 - CI/CD pipeline restrictions to `main` branch
