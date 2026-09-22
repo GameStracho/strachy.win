@@ -15,7 +15,7 @@ export default function Checkbox({
     <div className="group">
       <label
         htmlFor={id}
-        className="flex cursor-pointer items-center gap-2 text-sm font-medium text-brand-text-secondary"
+        className="flex cursor-pointer items-center gap-2 text-sm font-medium text-brand-text-secondary group-hover:text-brand-text-accent-hover"
       >
         {/* Hidden native checkbox for accessibility */}
         <input
