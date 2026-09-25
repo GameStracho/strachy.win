@@ -7,11 +7,8 @@ isActive: true
 order: 5
 techStack:
   - name: "Godot"
-    icon: "Godot"
   - name: "GDScript"
-    icon: "GDScript"
   - name: "Aseprite"
-    icon: "Aseprite"
 links:
   - label: "Přehled"
     url: "/cs/20-games-challenge/"

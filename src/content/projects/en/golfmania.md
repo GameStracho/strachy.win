@@ -7,17 +7,11 @@ isActive: false
 order: 2
 techStack:
   - name: "C++"
-    icon: "CPlusPlus"
   - name: "OpenGL"
-    icon: "OpenGL"
   - name: "GLSL"
-    icon: "GLSL"
   - name: "CMake"
-    icon: "CMake"
   - name: "Aseprite"
-    icon: "Aseprite"
   - name: "Blender"
-    icon: "Blender"
 links:
   - label: "Repository"
     url: "https://gitlab.fi.muni.cz/xstrach/golfmania"

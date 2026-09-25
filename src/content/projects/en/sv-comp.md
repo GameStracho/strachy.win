@@ -7,17 +7,11 @@ isActive: false
 order: 3
 techStack:
   - name: "C#"
-    icon: "C#"
   - name: ".NET"
-    icon: ".NET"
   - name: "EF Core"
-    icon: "EF Core"
   - name: "MariaDB"
-    icon: "MariaDB"
   - name: "Blazor"
-    icon: "Blazor"
   - name: "Docker"
-    icon: "Docker"
 links:
   - label: "Website"
     url: "https://svcomp.strachy.win"

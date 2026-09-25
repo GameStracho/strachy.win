@@ -7,17 +7,11 @@ isActive: false
 order: 4
 techStack:
   - name: "React"
-    icon: "React"
   - name: "Tailwind CSS"
-    icon: "TailwindCSS"
   - name: "GraphQL"
-    icon: "GraphQL"
   - name: "Prisma"
-    icon: "Prisma"
   - name: "PostgresQL"
-    icon: "PostgresQL"
   - name: "Docker"
-    icon: "Docker"
 links:
   - label: "Studentský Portál"
     url: "https://pb138-app.strachy.win"

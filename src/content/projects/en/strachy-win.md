@@ -7,15 +7,11 @@ isActive: true
 order: 7
 techStack:
   - name: "Astro"
-    icon: "Astro"
-  - name: "Tailwind"
-    icon: "TailwindCSS"
+  - name: "React"
+  - name: "Tailwind CSS"
   - name: "Bun"
-    icon: "Bun"
   - name: "Nginx"
-    icon: "Nginx"
   - name: "Docker"
-    icon: "Docker"
 links:
   - label: "Release Notes"
     url: "/en/blog/web-v1-0-0/"

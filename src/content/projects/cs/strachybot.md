@@ -7,15 +7,10 @@ isActive: true
 order: 6
 techStack:
   - name: "Python"
-    icon: "Python"
   - name: "Discord"
-    icon: "Discord"
   - name: "SQLAlchemy"
-    icon: "SQLAlchemy"
   - name: "PostgreSQL"
-    icon: "PostgreSQL"
   - name: "Docker"
-    icon: "Docker"
 links:
   - label: "Novinky ve verzi 1.3"
     url: "/cs/blog/strachybot-v1-3-0/"

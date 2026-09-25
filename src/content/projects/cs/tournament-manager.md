@@ -7,17 +7,11 @@ isActive: false
 order: 1
 techStack:
   - name: "C#"
-    icon: "CSharp"
   - name: ".NET"
-    icon: ".NET"
   - name: "WPF"
-    icon: "WPF"
   - name: "Avalonia"
-    icon: "Avalonia"
   - name: "EF Core"
-    icon: "EF Core"
   - name: "SQLite"
-    icon: "SQLite"
 links:
   - label: "Repozitář"
     url: "https://gitlab.fi.muni.cz/xstrach/pv178-project"

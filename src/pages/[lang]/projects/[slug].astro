@@ -82,7 +82,7 @@ const { Content } = await project.render();
         </h2>
         <div class="flex flex-wrap gap-2">
           {project.data.techStack.map((tech: { name: string; icon?: string }) => (
-            <TechBadge name={tech.name} icon={tech.icon} />
+            <TechBadge name={tech.name} />
           ))}
         </div>
       </div>

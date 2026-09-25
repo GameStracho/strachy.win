@@ -3,17 +3,16 @@ import TechIcon from './TechIcon.tsx';
 
 interface Props {
   name: string;
-  icon?: string;
   class?: string;
 }
 
-const { name, icon, class: className = '' } = Astro.props;
+const { name, class: className = '' } = Astro.props;
 ---
 
 <span class:list={[
   "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium bg-brand-bg-ternary text-brand-text-secondary border border-brand-border-primary shrink-0 transition-colors shadow-xs",
   className
 ]}>
-  <TechIcon name={icon || name} size={14} className="shrink-0" />
+  <TechIcon name={name} size={14} className="shrink-0" />
   <span>{name}</span>
 </span>
