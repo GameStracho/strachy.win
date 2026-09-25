@@ -4,7 +4,7 @@ description: "Remaking 20 classic games to learn game development in Godot Engin
 longDescription: "A guided challenge to learn game development by remaking 20 classic games with increasing complexity using Godot Engine. Each remake focuses on specific game mechanics, physics, and state management, starting from simple arcade titles like Pong and progressing to complex 2D and 3D titles."
 year: "2026"
 isActive: true
-order: 1
+order: 5
 techStack:
   - name: "Godot"
     icon: "Godot"

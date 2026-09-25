@@ -15,7 +15,7 @@ const { lang } = Astro.params;
 const translate = useTranslations(lang as 'en' | 'cs');
 
 const allProjects = await getCollection('projects', (entry) => entry.slug.startsWith(`${lang}/`));
-const sortedProjects = allProjects.sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99));
+const sortedProjects = allProjects.sort((a, b) => (b.data.order ?? 99) - (a.data.order ?? 99));
 ---
 
 <Base lang={lang} title={translate('index.title')} description={translate('index.description')}>

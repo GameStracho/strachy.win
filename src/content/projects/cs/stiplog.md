@@ -4,7 +4,7 @@ description: "Systém pro správu grantů a stipendií vytvořený 4členným t�
 longDescription: "Komplexní systém pro správu univerzitních grantů a stipendií vyvinutý v rámci 4členného týmového projektu pro předmět PB138. Nabízí automatizované procesy podávání žádostí pro studenty, vyhodnocovací rozhraní pro administrátory a integrovanou poštovní službu."
 year: "2026"
 isActive: false
-order: 2
+order: 4
 techStack:
   - name: "React"
     icon: "React"

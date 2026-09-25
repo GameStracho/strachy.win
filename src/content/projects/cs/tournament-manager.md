@@ -4,7 +4,7 @@ description: "Desktopová aplikace pro správu hokejových turnajů a generován
 longDescription: "Desktopová aplikace pro předmět PV178 vyvinutá v C# s WPF a Avalonií pro správu hokejových turnajů s automatickým generováním zápasů a rozpisu, statistikami týmů a sledováním tabulek."
 year: "2025"
 isActive: false
-order: 5
+order: 1
 techStack:
   - name: "C#"
     icon: "CSharp"

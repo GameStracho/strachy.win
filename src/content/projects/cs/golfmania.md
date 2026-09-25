@@ -4,7 +4,7 @@ description: "3D mini-golf s fyzikou míčku, dynamickým osvětlením a post-pr
 longDescription: "3D hra mini-golfu s fyzikou míčku, dynamickým osvětlením, mlhou a vlastními post-processing efekty, napsaná v C++ s využitím OpenGL 4.5."
 year: "2025–2026"
 isActive: false
-order: 4
+order: 2
 techStack:
   - name: "C++"
     icon: "CPlusPlus"

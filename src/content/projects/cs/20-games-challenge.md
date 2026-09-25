@@ -4,7 +4,7 @@ description: "Tvorba 20 klasických videoher v herním enginu Godot pro zvládnu
 longDescription: "Výzva k učení vývoje her vytvořením 20 klasických videoher se zvyšující se složitostí v herním enginu Godot. Každá hra se zaměřuje na specifické herní mechaniky, fyziku a stavovou správu, počínaje jednoduchými arkádami jako Pong a konče komplexními 2D a 3D hrami."
 year: "2026"
 isActive: true
-order: 1
+order: 5
 techStack:
   - name: "Godot"
     icon: "Godot"
