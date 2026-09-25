@@ -10,6 +10,10 @@ techStack:
     icon: "Python"
   - name: "Discord"
     icon: "Discord"
+  - name: "SQLAlchemy"
+    icon: "SQLAlchemy"
+  - name: "PostgreSQL"
+    icon: "PostgreSQL"
   - name: "Docker"
     icon: "Docker"
 links:

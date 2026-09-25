@@ -8,12 +8,10 @@ order: 5
 techStack:
   - name: "Godot"
     icon: "Godot"
-  - name: "C++"
-    icon: "CPlusPlus"
-  - name: "C#"
-    icon: "CSharp"
-  - name: "WebAssembly"
-    icon: "WebAssembly"
+  - name: "GDScript"
+    icon: "GDScript"
+  - name: "Aseprite"
+    icon: "Aseprite"
 links:
   - label: "Přehled"
     url: "/cs/20-games-challenge/"

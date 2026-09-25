@@ -8,10 +8,14 @@ order: 4
 techStack:
   - name: "React"
     icon: "React"
-  - name: "TypeScript"
-    icon: "TypeScript"
   - name: "Tailwind CSS"
     icon: "TailwindCSS"
+  - name: "GraphQL"
+    icon: "GraphQL"
+  - name: "Prisma"
+    icon: "Prisma"
+  - name: "PostgresQL"
+    icon: "PostgresQL"
   - name: "Docker"
     icon: "Docker"
 links:
