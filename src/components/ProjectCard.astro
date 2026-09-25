@@ -37,7 +37,7 @@ const translate = useTranslations(lang as 'en' | 'cs');
     {techStack.length > 0 && (
       <div class="border-t border-brand-border-primary pt-4 flex flex-wrap gap-2 items-center">
         {techStack.map((tech) => (
-          <TechBadge name={tech.name} size={18} />
+          <TechBadge name={tech.name} size={18} class="bg-brand-bg-secondary text-xs" />
         ))}
       </div>
     )}
