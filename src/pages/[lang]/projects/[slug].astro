@@ -1,0 +1,110 @@
+---
+import Base from '../../../layouts/Base.astro';
+import TechBadge from '../../../components/TechBadge.astro';
+import BlogGallery from '../../../components/BlogGallery.astro';
+import { getCollection } from 'astro:content';
+import { useTranslations } from '../../../i18n/utils';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+
+  return projects.map((project) => {
+    const [lang, ...slugParts] = project.slug.split('/');
+    const slug = slugParts.join('/');
+
+    return {
+      params: { lang, slug },
+      props: { project },
+    };
+  });
+}
+
+const { project } = Astro.props;
+const { lang } = Astro.params;
+const translate = useTranslations(lang as 'en' | 'cs');
+
+const { Content } = await project.render();
+---
+
+<Base
+  lang={lang}
+  title={project.data.title}
+  description={project.data.description}
+  backHref={`/${lang}/`}
+  backLabel={translate('index.projects-header')}
+>
+  <header class="px-4 text-left max-w-3xl mx-auto mb-8">
+    <div class="flex items-center justify-between gap-4 mb-4 flex-wrap">
+      <h1 class="text-4xl font-bold text-brand-text-primary">{project.data.title}</h1>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <span class="inline-flex items-center text-sm font-medium px-2.5 py-0.5 rounded-full bg-brand-bg-ternary text-brand-text-secondary">
+          {project.data.year}
+        </span>
+        {project.data.isActive && (
+          <span class="inline-flex items-center text-sm font-medium px-2.5 py-0.5 rounded-full bg-brand-bg-accent text-brand-text-primary">
+            {translate('index.active')}
+          </span>
+        )}
+      </div>
+    </div>
+
+    {project.data.longDescription && (
+      <p class="text-brand-text-secondary text-lg mb-6 leading-relaxed">
+        {project.data.longDescription}
+      </p>
+    )}
+
+    {project.data.links && project.data.links.length > 0 && (
+      <div class="mb-6">
+        <h2 class="text-xs font-semibold uppercase tracking-wider text-brand-text-ternary mb-2">
+          {translate('projects.links')}
+        </h2>
+        <div class="flex flex-wrap gap-2.5">
+          {project.data.links.map((link: { url: string; blank?: boolean; label: string; indicator?: string }) => (
+            <a
+              href={link.url}
+              target={link.blank ? "_blank" : "_self"}
+              rel={link.blank ? "noopener noreferrer" : undefined}
+              class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-brand-bg-secondary hover:bg-brand-bg-ternary border border-brand-border-primary hover:border-brand-border-accent text-sm font-medium text-brand-text-secondary hover:text-brand-text-accent-hover hover:scale-[1.02] transition-all shadow-xs"
+            >
+              <span>{link.label}</span>
+              <span class="text-xs font-mono text-brand-text-accent">{link.indicator || '↗'}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    )}
+
+    {project.data.techStack && project.data.techStack.length > 0 && (
+      <div class="mb-6">
+        <h2 class="text-xs font-semibold uppercase tracking-wider text-brand-text-ternary mb-2">
+          {translate('projects.tech-stack')}
+        </h2>
+        <div class="flex flex-wrap gap-2">
+          {project.data.techStack.map((tech: { name: string; icon?: string }) => (
+            <TechBadge name={tech.name} icon={tech.icon} />
+          ))}
+        </div>
+      </div>
+    )}
+  </header>
+
+  <article class="max-w-3xl mx-auto py-6 px-4 prose dark:prose-invert lg:prose-lg max-w-none prose-a:text-brand-text-accent hover:prose-a:text-brand-text-accent-hover prose-code:bg-brand-bg-secondary prose-code:text-brand-text-accent">
+    <Content />
+
+    {project.data.screenshots && project.data.screenshots.length > 0 && (
+      <div>
+        <h3>{translate('projects.gallery')}</h3>
+        <ul>
+          {project.data.screenshots.map((img: { src: string; alt?: string }) => (
+            <li>
+              <img src={img.src} alt={img.alt || project.data.title} />
+            </li>
+          ))}
+        </ul>
+      </div>
+    )}
+  </article>
+
+  <BlogGallery lang={lang} />
+</Base>

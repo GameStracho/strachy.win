@@ -9,6 +9,8 @@ See [`../README.md`](../README.md) for the overall `src/` overview, and [SPEC.md
 | Collection | Type | Location |
 |---|---|---|
 | `games` | `data` | [`games/`](games/README.md) |
+| `blog` | `content` | `blog/` |
+| `projects` | `content` | `projects/` |
 
 ## Schema — `config.ts`
 

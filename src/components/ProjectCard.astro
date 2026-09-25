@@ -1,36 +1,45 @@
 ---
 import { useTranslations } from '../i18n/utils';
+import TechBadge from './TechBadge.astro';
 
 interface Props {
   lang: string;
+  href: string;
   title: string;
   year: string;
   isActive?: boolean;
   description: string;
+  techStack?: Array<{ name: string; icon?: string }>;
 }
 
-const { lang, title, year, isActive: isActive = false, description } = Astro.props;
+const { lang, href, title, year, isActive = false, description, techStack = [] } = Astro.props;
 
 const translate = useTranslations(lang as 'en' | 'cs');
 ---
-<article class="group flex flex-col bg-brand-bg-secondary rounded-2xl border border-brand-border-primary p-6 shadow-sm hover:shadow-md hover:border-brand-border-accent transition-all duration-200">
-  <div class="flex items-start justify-between gap-2 mb-2">
-    <h2 class="text-xl font-semibold text-brand-text-primary group-hover:text-brand-text-accent-hover transition-colors">
-      {title}
-    </h2>
-    <div class="flex items-center gap-1.5 shrink-0">
-      <span class="inline-flex items-center text-xs font-medium px-2 py-0.5 rounded-full bg-brand-bg-ternary text-brand-text-secondary">
-        {year}
-      </span>
-      {isActive && (
-        <span class="inline-flex items-center text-xs font-medium px-2 py-0.5 rounded-full bg-brand-bg-accent text-brand-text-primary">
-          {translate('index.active')}
+<a href={href} class="group block h-full focus:outline-none">
+  <article class="flex flex-col h-full bg-brand-bg-secondary rounded-2xl border border-brand-border-primary p-6 shadow-sm hover:shadow-md hover:border-brand-border-accent hover:scale-[1.02] transition-all duration-200">
+    <div class="flex items-start justify-between gap-2 mb-2">
+      <h2 class="text-xl font-semibold text-brand-text-primary group-hover:text-brand-text-accent-hover transition-colors">
+        {title}
+      </h2>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <span class="inline-flex items-center text-xs font-medium px-2 py-0.5 rounded-full bg-brand-bg-ternary text-brand-text-secondary">
+          {year}
         </span>
-      )}
+        {isActive && (
+          <span class="inline-flex items-center text-xs font-medium px-2 py-0.5 rounded-full bg-brand-bg-accent text-brand-text-primary">
+            {translate('index.active')}
+          </span>
+        )}
+      </div>
     </div>
-  </div>
-  <p class="text-sm text-brand-text-secondary mb-4 flex-1">{description}</p>
-  <div class="border-t border-brand-border-primary pt-4 space-y-2">
-    <slot />
-  </div>
-</article>
+    <p class="text-sm text-brand-text-secondary mb-4 flex-1">{description}</p>
+    {techStack.length > 0 && (
+      <div class="border-t border-brand-border-primary pt-4 flex flex-wrap gap-2 items-center">
+        {techStack.map((tech) => (
+          <TechBadge name={tech.name} icon={tech.icon} />
+        ))}
+      </div>
+    )}
+  </article>
+</a>

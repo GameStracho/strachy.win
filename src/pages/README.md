@@ -11,10 +11,14 @@ pages/
 ├── index.astro                            # / (root)
 └── [lang]/
     ├── index.astro                        # /{lang}/ (en, cs, etc.)
+    ├── projects/
+    │   └── [slug].astro                   # /{lang}/projects/{slug}/
+    ├── blog/
+    │   ├── index.astro                    # /{lang}/blog/
+    │   └── [slug].astro                   # /{lang}/blog/{slug}/
     └── 20-games-challenge/
         ├── index.astro                    # /{lang}/20-games-challenge/
-        └── [slug]/
-            └── index.astro               # /{lang}/20-games-challenge/{slug}/
+        └── [slug].astro                   # /{lang}/20-games-challenge/{slug}/
 ```
 
 The `[lang]` folder is a dynamic segment that handles multiple languages. Content is differentiated by language based on the `lang` parameter.

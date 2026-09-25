@@ -45,18 +45,34 @@ Minimal copyright footer.
 
 ### `ProjectCard.astro`
 
-Card article used on the landing pages to showcase a project.
+Card link article used on the landing pages to showcase a project.
 
 **Props:**
 
 | Prop | Type | Required | Description |
 |---|---|---|---|
-| `title` | `string` | ✓ | Card heading |
+| `href` | `string` | ✓ | Target URL for the project page |
+| `title` | `string` | ✓ | Card heading (includes emoji) |
 | `year` | `string` | ✓ | Badge shown next to the title |
 | `description` | `string` | ✓ | Short paragraph describing the project |
-| `wip` | `boolean` | — | Shows a "WIP" badge when `true` |
+| `isActive` | `boolean` | — | Shows an "Active" badge when `true` |
+| `techStack` | `Array<{ name: string; icon?: string }>` | — | Array of tech items rendered as badge icons |
 
-Accepts a `<slot/>` for any number of `<CardLink>` rows below the description.
+---
+
+### `TechBadge.astro`
+
+A pill badge displaying a technology icon and name.
+
+**Props:** `name: string`, `icon?: string`, `class?: string`
+
+---
+
+### `TechIcon.tsx`
+
+React component rendering SVGs from `developer-icons` and custom built-in SVGs (Godot, OpenGL, .NET).
+
+**Props:** `name?: string`, `size?: number`, `className?: string`
 
 ---
 

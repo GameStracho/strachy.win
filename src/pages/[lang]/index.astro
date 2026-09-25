@@ -1,10 +1,9 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
-import CardLink from '../../components/CardLink.astro';
 import { useTranslations } from '../../i18n/utils';
+import { getCollection } from 'astro:content';
 
-// Tell Astro which languages to generate for this page template
 export function getStaticPaths() {
   return [
     { params: { lang: 'en' } },
@@ -12,11 +11,11 @@ export function getStaticPaths() {
   ];
 }
 
-// Get the current language from the URL path
 const { lang } = Astro.params;
-
-// Initialize translation function
 const translate = useTranslations(lang as 'en' | 'cs');
+
+const allProjects = await getCollection('projects', (entry) => entry.slug.startsWith(`${lang}/`));
+const sortedProjects = allProjects.sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99));
 ---
 
 <Base lang={lang} title={translate('index.title')} description={translate('index.description')}>
@@ -26,75 +25,21 @@ const translate = useTranslations(lang as 'en' | 'cs');
   </header>
 
   <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-    <ProjectCard
-      lang={lang}
-      title="🌐 strachy.win"
-      year="2026"
-      isActive={true}
-      description={translate('index.strachy-win.description')}
-    >
-      <CardLink href="https://github.com/GameStracho/strachy.win" label={translate('index.repository')} indicator="GitHub ↗" blank />
-    </ProjectCard>
+    {sortedProjects.map((project) => {
+      const [, ...slugParts] = project.slug.split('/');
+      const cleanSlug = slugParts.join('/');
 
-    <ProjectCard
-      lang={lang}
-      title="🤖 StrachyBot"
-      year="2023, 2026"
-      isActive={true}
-      description={translate('index.strachybot.description')}
-    >
-       <CardLink href="https://github.com/GameStracho/StrachyBot" label={translate('index.repository')} indicator="GitHub ↗" blank />
-    </ProjectCard>
-
-    <ProjectCard
-      lang={lang}
-      title="🎮 20 Games Challenge"
-      year="2026"
-      isActive={true}
-      description={translate('index.20-games-challenge.description')}
-    >
-      <CardLink href={`/${lang}/20-games-challenge/`} label={translate('index.20-games-challenge.overview')} />
-    </ProjectCard>
-
-    <ProjectCard
-      lang={lang}
-      title="🎓 StipLog"
-      year="2026"
-      description={translate('index.stiplog.description')}
-    >
-      <CardLink href="https://pb138-app.strachy.win" label={translate('index.stiplog.student')} indicator="student ↗" blank />
-      <CardLink href="https://pb138-admin.strachy.win" label={translate('index.stiplog.admin')} indicator="admin ↗" blank />
-      <CardLink href="https://pb138-mail.strachy.win" label={translate('index.stiplog.mail')} indicator="mail ↗" blank />
-    </ProjectCard>
-
-    <ProjectCard
-      lang={lang}
-      title="🧪 SV-COMP Evaluation Scripts"
-      year="2025–2026"
-      description={translate('index.sv-comp.description')}
-    >
-      <CardLink href="https://svcomp.strachy.win" label={translate('index.website')} indicator="sv-comp ↗" blank />
-      <CardLink href="https://gitlab.fi.muni.cz/xstrach/sv-comp" label={translate('index.repository')} indicator="GitLab ↗" blank />
-      <CardLink href=`https://is.muni.cz/th/spu7q/?lang=${lang}` label={translate('index.thesis-bc')} indicator="muni ↗" blank />
-    </ProjectCard>
-
-    <ProjectCard
-      lang={lang}
-      title="⛳ GolfMania"
-      year="2025–2026"
-      description={translate('index.golfmania.description')}
-    >
-      <CardLink href="https://gitlab.fi.muni.cz/xstrach/golfmania" label={translate('index.repository')} indicator="GitLab ↗" blank />
-    </ProjectCard>
-
-    <ProjectCard
-      lang={lang}
-      title="🏆 Tournament Manager"
-      year="2025"
-      description={translate('index.tournament-manager.description')}
-    >
-      <CardLink href="https://gitlab.fi.muni.cz/xstrach/pv178-project" label={translate('index.repository')} indicator="GitLab ↗" blank />
-    </ProjectCard>
+      return (
+        <ProjectCard
+          lang={lang}
+          href={`/${lang}/projects/${cleanSlug}/`}
+          title={project.data.title}
+          year={project.data.year}
+          isActive={project.data.isActive}
+          description={project.data.description}
+          techStack={project.data.techStack}
+        />
+      );
+    })}
   </div>
-
 </Base>

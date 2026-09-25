@@ -16,6 +16,9 @@ afterAll(async () => {
 
 test('Home → 20 Games Challenge via card link', async () => {
   await page.goto(`${BASE_URL}/en/`);
+  await page.locator('a[href="/en/projects/20-games-challenge/"]').click();
+  await page.waitForURL('**/en/projects/20-games-challenge/');
+  expect(new URL(page.url()).pathname).toBe('/en/projects/20-games-challenge/');
   await page.locator('a[href="/en/20-games-challenge/"]').click();
   await page.waitForURL('**/en/20-games-challenge/');
   expect(new URL(page.url()).pathname).toBe('/en/20-games-challenge/');
