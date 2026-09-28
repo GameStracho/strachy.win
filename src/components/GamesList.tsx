@@ -273,7 +273,7 @@ export default function GamesList({ games, lang }: { games: Game[], lang: string
                   key={`${title} (${game.releaseYear})`}
                   className={`relative flex bg-brand-bg-secondary rounded-xl overflow-hidden shadow-lg transition-all ${
                     game.hasAllAchievements 
-                      ? 'ring-4 ring-outset ring-yellow-400 dark:ring-yellow-500 shadow-yellow-500/20' 
+                      ? 'ring-4 ring-outset ring-yellow-400 shadow-yellow-400/20' 
                       : 'border border-brand-border-primary'
                   }`}
                 >
