@@ -76,7 +76,7 @@ const translate = useTranslations(lang as 'en' | 'cs');
   // createGallery
   // ═══════════════════════════════════════════════════════════════════════════
   function createGallery(images: GalleryImage[], t: Translations): HTMLElement {
-    const WIN = 3; // max thumbnails visible at once
+    const WIN = 4; // max thumbnails visible at once
     const numWins = Math.ceil(images.length / WIN);
     const hasThumbs = images.length > 1;
     const hasNav = images.length > WIN;
@@ -96,16 +96,16 @@ const translate = useTranslations(lang as 'en' | 'cs');
     // ══════════════════════════════════════════════════════════════════════
     const mainBox = document.createElement('div');
     mainBox.className =
-      'relative w-full h-64 sm:h-80 overflow-hidden group cursor-pointer ' +
+      'relative mx-auto aspect-video overflow-hidden group cursor-pointer ' +
       (hasThumbs ? 'rounded-t-xl' : 'rounded-xl') +
-      ' border border-brand-border-primary bg-brand-bg-ternary';
+      ' border border-brand-border-primary bg-brand-bg-primary';
     wrap.appendChild(mainBox);
 
     // Two image layers for cross-fade; we alternate which is "front"
     function makeLayer(src: string, alt: string, opacity: number): HTMLImageElement {
       const el = document.createElement('img');
       el.className =
-        'absolute inset-0 w-full h-full object-cover transition-opacity duration-300';
+        'absolute left-1/2 top-1/2 h-auto w-auto max-h-full max-w-full -translate-x-1/2 -translate-y-1/2 object-contain transition-opacity duration-300';
       el.style.opacity = String(opacity);
       el.loading = 'lazy';
       el.src = src;
@@ -157,13 +157,15 @@ const translate = useTranslations(lang as 'en' | 'cs');
 
     if (hasThumbs) {
       const strip = document.createElement('div');
-      strip.className = 'flex items-center gap-2 mt-2';
+      strip.className = 'flex items-center gap-1 mt-2 mx-auto';
       wrap.appendChild(strip);
 
       if (hasNav) strip.appendChild(makeArrowBtn('left',  t.prev, () => shiftWindow('prev')));
 
       thumbClip = document.createElement('div');
-      thumbClip.className = 'relative flex-1 overflow-hidden h-20';
+      thumbClip.className = 'relative flex-1 overflow-hidden';
+      // Keep the clip's height stable while both animated rows are absolutely positioned.
+      thumbClip.style.aspectRatio = '64 / 9';
       strip.appendChild(thumbClip);
 
       if (hasNav) strip.appendChild(makeArrowBtn('right', t.next, () => shiftWindow('next')));
@@ -208,7 +210,7 @@ const translate = useTranslations(lang as 'en' | 'cs');
       btn.type = 'button';
       btn.setAttribute('aria-label', label);
       btn.className =
-        'no-hover-scale flex-shrink-0 flex h-10 w-10 items-center justify-center rounded-full ' +
+        'flex-shrink-0 flex h-10 w-10 items-center justify-center rounded-full ' +
         'bg-brand-bg-secondary text-brand-text-secondary border border-brand-border-primary shadow-sm ' +
         'hover:bg-brand-bg-ternary hover:text-brand-text-accent-hover hover:border-brand-border-accent ' +
         'transition-all cursor-pointer';
@@ -234,7 +236,7 @@ const translate = useTranslations(lang as 'en' | 'cs');
 
     function dotCls(active: boolean): string {
       return (
-        'no-hover-scale h-1.5 rounded-full cursor-pointer transition-all duration-300 ' +
+        'h-1.5 rounded-full cursor-pointer transition-all duration-300 ' +
         (active
           ? 'w-6 bg-brand-bg-accent'
           : 'w-1.5 bg-brand-bg-secondary hover:bg-brand-bg-accent')
@@ -258,7 +260,7 @@ const translate = useTranslations(lang as 'en' | 'cs');
       if (slideLocked && dir !== 'none') return;
 
       const row = document.createElement('div');
-      row.className = 'flex gap-2 w-full h-full';
+      row.className = 'grid grid-cols-4 gap-1 w-full';
 
       images.slice(winStart, winStart + WIN).forEach((img, i) => {
         const idx = winStart + i;
@@ -268,12 +270,12 @@ const translate = useTranslations(lang as 'en' | 'cs');
         btn.type = 'button';
         btn.setAttribute('data-tidx', String(idx));
         btn.className =
-          'no-hover-scale relative flex-1 min-w-0 h-full overflow-hidden rounded-lg border-2 ' +
+          'relative min-w-0 scale-90 aspect-video overflow-hidden rounded-lg border-2 ' +
           'transition-colors duration-200 cursor-pointer bg-brand-bg-ternary ' +
           (sel ? 'border-brand-border-accent-hover' : 'border-brand-border-primary');
 
         const imgEl = document.createElement('img');
-        imgEl.className = 'w-full h-full object-cover';
+        imgEl.className = 'absolute inset-0 w-full h-full object-cover';
         imgEl.src = img.src;
         imgEl.alt = img.alt;
         imgEl.loading = 'lazy';
@@ -319,7 +321,7 @@ const translate = useTranslations(lang as 'en' | 'cs');
             leaving.remove();
             // Restore incoming row to normal flow
             row.style.cssText  = '';
-            row.className = 'flex gap-2 w-full h-full';
+            row.className = 'grid grid-cols-4 gap-1 w-full';
             slideLocked = false;
           }, 320);
         })
@@ -394,6 +396,7 @@ const translate = useTranslations(lang as 'en' | 'cs');
       function close() {
         overlay.style.backgroundColor = 'rgba(0,0,0,0)';
         overlay.style.backdropFilter  = 'blur(0px)';
+        imgBox.style.transform = 'translateY(100%)';
         setTimeout(() => {
           document.body.style.overflow = savedOverflow;
           window.removeEventListener('keydown', onKey);
@@ -435,13 +438,15 @@ const translate = useTranslations(lang as 'en' | 'cs');
       // ── Image + meta ───────────────────────────────────────────────────
       const imgBox = document.createElement('div');
       imgBox.className = 'flex flex-col items-center max-w-full max-h-full';
+      imgBox.style.cssText =
+        'transform:translateY(100%);transition:transform 0.3s ease;';
       imgBox.addEventListener('click', e => e.stopPropagation());
       overlay.appendChild(imgBox);
 
       const mImg = document.createElement('img');
       mImg.className =
         'max-h-[80vh] max-w-[85vw] w-auto h-auto object-contain rounded-lg shadow-2xl ' +
-        'transition-opacity duration-200';
+        'transition-transform duration-300 ease-out';
       mImg.src = images[mIdx].src;
       mImg.alt = images[mIdx].alt;
       imgBox.appendChild(mImg);
@@ -455,6 +460,10 @@ const translate = useTranslations(lang as 'en' | 'cs');
       mCtr.className = 'mt-1 text-white/50 text-xs text-center';
       imgBox.appendChild(mCtr);
 
+      requestAnimationFrame(() => {
+        imgBox.style.transform = 'translateY(0)';
+      });
+
       function syncModalMeta() {
         const img = images[mIdx];
         mCap.textContent   = img.alt || '';
@@ -464,20 +473,30 @@ const translate = useTranslations(lang as 'en' | 'cs');
       }
       syncModalMeta();
 
-      /** Cross-fade to another image inside the modal */
+      /** Slide to another image inside the modal */
       function gotoModal(newIdx: number) {
         if (mTransitioning) return;
+        if (newIdx === mIdx) return;
         mTransitioning = true;
-        mImg.style.opacity = '0';
+        const direction = newIdx > mIdx ? 1 : -1;
+        mImg.style.transform = `translateX(${direction * -100}%)`;
         setTimeout(() => {
           mIdx = newIdx;
           mImg.src = images[mIdx].src;
           mImg.alt = images[mIdx].alt;
-          mImg.style.opacity = '1';
+          mImg.style.transition = 'none';
+          mImg.style.transform = `translateX(${direction * 100}%)`;
+          void mImg.offsetWidth;
+          mImg.style.transition = '';
+          requestAnimationFrame(() => {
+            mImg.style.transform = 'translateX(0)';
+          });
           syncModalMeta();
           selectImage(mIdx, true); // also updates gallery + thumbnails
-          mTransitioning = false;
-        }, 200);
+          setTimeout(() => {
+            mTransitioning = false;
+          }, 300);
+        }, 300);
       }
 
       function onKey(e: KeyboardEvent) {
