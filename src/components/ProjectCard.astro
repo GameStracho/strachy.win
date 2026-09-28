@@ -17,7 +17,7 @@ const { lang, href, title, year, isActive = false, description, techStack = [] }
 const translate = useTranslations(lang as 'en' | 'cs');
 ---
 <a href={href} class="group block h-full focus:outline-none">
-  <article class="flex flex-col h-full bg-brand-bg-secondary rounded-2xl border border-brand-border-primary p-6 shadow-sm hover:shadow-md hover:border-brand-border-accent hover:scale-[1.02] transition-all duration-200">
+  <article class="flex flex-col h-full bg-brand-bg-secondary rounded-2xl border border-brand-border-primary p-6 shadow-sm hover:shadow-md hover:border-brand-border-accent">
     <div class="flex items-start justify-between gap-2 mb-2">
       <h2 class="text-xl font-semibold text-brand-text-primary group-hover:text-brand-text-accent-hover transition-colors">
         {title}

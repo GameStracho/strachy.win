@@ -46,8 +46,12 @@
   }
 
   @media (prefers-reduced-motion: no-preference) {
+    :where(a, button, input, select, textarea):not(:disabled):not(.no-hover-scale) {
+      transition: all 200ms;
+    }
+
     :where(a, button, input, select, textarea):not(:disabled):not(.no-hover-scale):hover {
-      scale: 1.03;
+      scale: 1.02;
     }
   }
 }

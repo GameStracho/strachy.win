@@ -98,7 +98,7 @@ const translate = useTranslations(lang as 'en' | 'cs');
     mainBox.className =
       'relative mx-auto aspect-video overflow-hidden group cursor-pointer ' +
       (hasThumbs ? 'rounded-t-xl' : 'rounded-xl') +
-      ' border border-brand-border-primary bg-brand-bg-primary';
+      ' border border-brand-border-primary bg-brand-bg-primary hover:border-brand-border-accent hover:scale-[1.02] transition-all duration-200';
     wrap.appendChild(mainBox);
 
     // Two image layers for cross-fade; we alternate which is "front"
@@ -124,7 +124,7 @@ const translate = useTranslations(lang as 'en' | 'cs');
       'pointer-events-none absolute inset-0 bg-black/0 group-hover:bg-black/20 ' +
       'transition-colors flex items-center justify-center';
     hoverOvr.innerHTML =
-      '<svg class="h-8 w-8 text-white opacity-0 group-hover:opacity-100 transition-opacity drop-shadow-lg"' +
+      '<svg class="h-8 w-8 text-brand-text-accent-hover opacity-0 group-hover:opacity-100 transition-opacity drop-shadow-lg"' +
       ' fill="none" stroke="currentColor" viewBox="0 0 24 24">' +
       '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"' +
       ' d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7" /></svg>';
@@ -271,7 +271,7 @@ const translate = useTranslations(lang as 'en' | 'cs');
         btn.setAttribute('data-tidx', String(idx));
         btn.className =
           'relative min-w-0 scale-90 aspect-video overflow-hidden rounded-lg border-2 ' +
-          'transition-colors duration-200 cursor-pointer bg-brand-bg-ternary ' +
+          'transition-colors cursor-pointer bg-brand-bg-ternary hover:border-brand-border-accent-hover ' +
           (sel ? 'border-brand-border-accent-hover' : 'border-brand-border-primary');
 
         const imgEl = document.createElement('img');
@@ -426,8 +426,8 @@ const translate = useTranslations(lang as 'en' | 'cs');
       closeBtn.setAttribute('aria-label', t.close);
       closeBtn.className =
         'absolute top-4 right-4 sm:top-6 sm:right-6 z-10 flex items-center gap-2 ' +
-        'px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 text-white text-sm font-medium ' +
-        'border border-white/20 transition-all shadow-lg cursor-pointer';
+        'px-4 py-2 rounded-full bg-white/10 text-white text-sm font-medium ' +
+        'border border-white/20 transition-all shadow-lg cursor-pointer hover:border-brand-border-accent-hover hover:text-brand-text-accent-hover hover:bg-brand-bg-ternary ';
       closeBtn.innerHTML =
         '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">' +
         '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>' +
@@ -515,7 +515,7 @@ const translate = useTranslations(lang as 'en' | 'cs');
           btn.className =
             'absolute top-1/2 -translate-y-1/2 z-10 flex h-12 w-12 items-center justify-center ' +
             'rounded-full bg-white/10 hover:bg-white/20 text-white border border-white/20 ' +
-            'transition-all shadow-lg cursor-pointer ' +
+            'transition-all shadow-lg cursor-pointer hover:bg-brand-bg-ternary hover:text-brand-text-accent-hover hover:border-brand-border-accent ' +
             (left ? 'left-3 sm:left-6' : 'right-3 sm:right-6');
           btn.innerHTML = left
             ? '<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" /></svg>'
