@@ -1,6 +1,6 @@
 ---
 import Base from '../../../layouts/Base.astro';
-import BlogGallery from '../../../components/BlogGallery.astro';
+import Gallery from '../../../components/Gallery.astro';
 import { getCollection } from 'astro:content';
 import { useTranslations } from '../../../i18n/utils';
 
@@ -39,5 +39,5 @@ const { Content } = await post.render();
     <Content />
   </article>
 
-  <BlogGallery lang={lang} />
+  <Gallery lang={lang} />
 </Base>
