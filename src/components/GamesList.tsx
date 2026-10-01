@@ -72,7 +72,7 @@ export default function GamesList({ games, lang }: { games: Game[], lang: string
     if (params.has('order')) setSortOrder(params.get('order') as 'asc' | 'desc');
     if (params.has('achievements')) setAchievementsOnly(params.get('achievements') === 'true');
     if (params.has('multiple')) setMultipleTimesOnly(params.get('multiple') === 'true');
-    if (Array.from(params.keys()).length > 0) setShowFilters(true); // Auto-open if filters exist
+    if (params.has('filter')) setShowFilters(params.get('filter') === 'true');
     setIsInitialized(true);
   }, []);
 
@@ -86,6 +86,7 @@ export default function GamesList({ games, lang }: { games: Game[], lang: string
       setSortOrder((params.get('order') as 'asc' | 'desc') || 'asc');
       setAchievementsOnly(params.get('achievements') === 'true');
       setMultipleTimesOnly(params.get('multiple') === 'true');
+      setShowFilters(params.has('filter') ? params.get('filter') === 'true' : false);
     };
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
@@ -101,13 +102,14 @@ export default function GamesList({ games, lang }: { games: Game[], lang: string
     if (sortOrder !== 'asc') params.set('order', sortOrder);
     if (achievementsOnly) params.set('achievements', 'true');
     if (multipleTimesOnly) params.set('multiple', 'true');
+    if (showFilters) params.set('filter', 'true');
 
     const newSearch = params.toString() ? `?${params.toString()}` : '';
     if (window.location.search !== newSearch) {
       const newUrl = window.location.pathname + newSearch;
       window.history.replaceState(window.history.state, '', newUrl);
     }
-  }, [isInitialized, searchQuery, selectedYears, selectedPlatforms, sortBy, sortOrder, achievementsOnly, multipleTimesOnly]);
+  }, [isInitialized, searchQuery, selectedYears, selectedPlatforms, sortBy, sortOrder, achievementsOnly, multipleTimesOnly, showFilters]);
 
   // --- FILTERING & SORTING LOGIC --- //
   const filteredGames = games.filter(game => {
