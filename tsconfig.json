@@ -2,6 +2,6 @@
   "extends": "astro/tsconfigs/strict",
   "compilerOptions": {
     "moduleResolution": "bundler",
-    "types": ["astro/client"]
+    "types": ["astro/client", "bun-types"]
   }
 }

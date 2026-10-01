@@ -4,23 +4,14 @@ import Gallery from '../../../components/Gallery.astro';
 import { getCollection } from 'astro:content';
 import { useTranslations } from '../../../i18n/utils';
 
-export async function getStaticPaths() {
-  const posts = await getCollection('blog');
-  
-  return posts.map(post => {
-    // Astro slugs look like "en/v1-update". We split it to get the lang and the slug.
-    const [lang, ...slugParts] = post.slug.split('/');
-    const slug = slugParts.join('/');
-    
-    return {
-      params: { lang, slug },
-      props: { post },
-    };
-  });
+const { lang = 'en', slug } = Astro.params;
+const post = (await getCollection('blog')).find((entry) => entry.slug === `${lang}/${slug}`);
+
+if (!post) {
+  const response = await Astro.rewrite(`/${lang}/404/`);
+  return new Response(response.body, { status: 404, statusText: 'Not Found', headers: response.headers });
 }
 
-const { post } = Astro.props;
-const { lang } = Astro.params;
 const translate = useTranslations(lang as 'en' | 'cs');
 
 // This magically compiles your Markdown into HTML

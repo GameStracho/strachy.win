@@ -5,16 +5,8 @@ import Base from '../../../layouts/Base.astro';
 import GameListRow from '../../../components/games/GameList.astro';
 import { useTranslations } from '../../../i18n/utils';
 
-// Tell Astro which languages to generate for this page template
-export function getStaticPaths() {
-  return [
-    { params: { lang: 'en' } },
-    { params: { lang: 'cs' } },
-  ];
-}
-
 // Get the current language from the URL path
-const { lang } = Astro.params;
+const { lang = 'en' } = Astro.params;
 
 // Initialize translation function
 const translate = useTranslations(lang as 'en' | 'cs');

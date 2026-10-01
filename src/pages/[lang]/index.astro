@@ -4,14 +4,7 @@ import ProjectCard from '../../components/projects/Card.astro';
 import { useTranslations } from '../../i18n/utils';
 import { getCollection } from 'astro:content';
 
-export function getStaticPaths() {
-  return [
-    { params: { lang: 'en' } },
-    { params: { lang: 'cs' } },
-  ];
-}
-
-const { lang } = Astro.params;
+const { lang = 'en' } = Astro.params;
 const translate = useTranslations(lang as 'en' | 'cs');
 
 const allProjects = await getCollection('projects', (entry) => entry.slug.startsWith(`${lang}/`));

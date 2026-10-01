@@ -1,14 +1,10 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import { useTranslations } from '../../../i18n/utils';
-import BlogSearch from '../../../components/blog/Search.tsx';
+import BlogSearch from '../../../components/blog/BlogSearch.tsx';
 import { getCollection } from 'astro:content';
 
-export async function getStaticPaths() {
-  return ['en', 'cs'].map((lang) => ({ params: { lang } }));
-}
-
-const { lang } = Astro.params;
+const { lang = 'en' } = Astro.params;
 const translate = useTranslations(lang as 'en' | 'cs');
 
 // Fetch all posts and filter by the folder name (en or cs)

@@ -1,6 +1,6 @@
 # src/components/
 
-Shared Astro components used across all pages. All components are server-rendered at build time — there is no client-side framework (React islands are reserved for future use).
+Shared Astro components used across all pages. Components are server-rendered — there is no client-side framework (React islands are reserved for future use).
 
 See the [component documentation in SPEC.md](../../SPEC.md#components) for prop tables and design details.
 

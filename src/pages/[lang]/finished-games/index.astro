@@ -4,11 +4,7 @@ import GamesList from '../../../components/finished-games/GameList.tsx';
 import gamesData from '../../../data/finished-games.json';
 import { useTranslations } from '../../../i18n/utils';
 
-export async function getStaticPaths() {
-  return ['en', 'cs'].map((lang) => ({ params: { lang } }));
-}
-
-const { lang } = Astro.params;
+const { lang = 'en' } = Astro.params;
 
 const translate = useTranslations(lang as 'en' | 'cs');
 

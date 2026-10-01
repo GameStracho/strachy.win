@@ -3,20 +3,14 @@ import { getCollection } from 'astro:content';
 import Base from '../../..//layouts/Base.astro';
 import { useTranslations } from '../../../i18n/utils';
 
-export async function getStaticPaths() {
-  const games = await getCollection('games');
-  const locales = ['en', 'cs'];
+const { lang = 'en', slug } = Astro.params;
+const entry = (await getCollection('games')).find((game) => game.id === slug);
 
-  return games.flatMap((entry) => {
-    return locales.map((lang) => ({
-      params: { lang, slug: entry.id },
-      props: { entry }, // Astro passes the inferred type down automatically
-    }));
-  });
+if (!entry) {
+  const response = await Astro.rewrite(`/${lang}/404/`);
+  return new Response(response.body, { status: 404, statusText: 'Not Found', headers: response.headers });
 }
 
-const { entry } = Astro.props;
-const { lang, slug } = Astro.params;
 const { name, engineJs, viewportWidth, viewportHeight } = entry.data;
 
 const translate = useTranslations(lang as 'en' | 'cs');

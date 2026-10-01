@@ -6,22 +6,14 @@ import Link from '../../../components/Link.astro'
 import { getCollection } from 'astro:content';
 import { useTranslations } from '../../../i18n/utils';
 
-export async function getStaticPaths() {
-  const projects = await getCollection('projects');
+const { lang = 'en', slug } = Astro.params;
+const project = (await getCollection('projects')).find((entry) => entry.slug === `${lang}/${slug}`);
 
-  return projects.map((project) => {
-    const [lang, ...slugParts] = project.slug.split('/');
-    const slug = slugParts.join('/');
-
-    return {
-      params: { lang, slug },
-      props: { project },
-    };
-  });
+if (!project) {
+  const response = await Astro.rewrite(`/${lang}/404/`);
+  return new Response(response.body, { status: 404, statusText: 'Not Found', headers: response.headers });
 }
 
-const { project } = Astro.props;
-const { lang } = Astro.params;
 const translate = useTranslations(lang as 'en' | 'cs');
 
 const { Content } = await project.render();

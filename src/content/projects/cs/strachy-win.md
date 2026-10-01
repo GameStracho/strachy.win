@@ -10,7 +10,6 @@ techStack:
   - name: "React"
   - name: "Tailwind CSS"
   - name: "Bun"
-  - name: "Nginx"
   - name: "Docker"
 links:
   - label: "Poznámky k vydání"

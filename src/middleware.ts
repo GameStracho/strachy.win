@@ -1,5 +1,11 @@
 import { defineMiddleware } from "astro:middleware";
 
+const withIsolationHeaders = (response: Response) => {
+  response.headers.set('Cross-Origin-Opener-Policy', 'same-origin');
+  response.headers.set('Cross-Origin-Embedder-Policy', 'require-corp');
+  return response;
+};
+
 export const onRequest = defineMiddleware(async (context, next) => {
   const { pathname } = context.url;
 
@@ -11,14 +17,8 @@ export const onRequest = defineMiddleware(async (context, next) => {
     (locale: string) => pathname === `/${locale}` || pathname.startsWith(`/${locale}/`)
   );
 
-  // 1. If it doesn't have a prefix and it isn't an internal asset, handle root redirections normally
-  if (!hasLocalePrefix && !pathname.startsWith('/_astro') && !pathname.startsWith('/games/')) {
-    const targetPath = pathname === '/' ? `/${defaultLocale}/` : `/${defaultLocale}${pathname}`;
-    return context.redirect(targetPath, 302);
-  }
-
   // 2. Intercept 404s inside localized requests to make sure they resolve to the correct page
-  const response = await next();
+  let response = await next();
   
   if (response.status === 404) {
     // Extract the language code from the start of the path (e.g., "en" out of "/en/missing-page")
@@ -26,8 +26,13 @@ export const onRequest = defineMiddleware(async (context, next) => {
     const validatedLang = locales.includes(currentLang) ? currentLang : defaultLocale;
     
     // Transparently rewrite the request to point directly to that language's dedicated error page
-    return context.rewrite(`/${validatedLang}/404/`);
+    const rewrittenResponse = await context.rewrite(`/${validatedLang}/404/`);
+    response = new Response(rewrittenResponse.body, {
+      status: 404,
+      statusText: 'Not Found',
+      headers: rewrittenResponse.headers,
+    });
   }
 
-  return response;
+  return withIsolationHeaders(response);
 });

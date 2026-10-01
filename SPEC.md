@@ -1,8 +1,8 @@
 # strachy.win — Project Specification
 
 Personal project portfolio hub, served at **strachy.win**.  
-Static site with bilingual support (English / Czech), dark mode, and embedded Godot games.  
-Built with Astro (SSG) and Tailwind CSS.
+Server-rendered site with bilingual support (English / Czech), dark mode, and embedded Godot games.
+Built with Astro SSR and Tailwind CSS, running on Bun.
 
 ---
 
@@ -10,12 +10,12 @@ Built with Astro (SSG) and Tailwind CSS.
 
 | Layer | Tool | Version |
 |---|---|---|
-| Framework | Astro (SSG) | v5.x |
+| Framework | Astro (SSR) | v5.x |
 | React integration | @astrojs/react | v4.x |
 | Tailwind integration | @astrojs/tailwind | v5.x |
 | Styling | Tailwind CSS | v3.4.x |
 | Package manager / build runner | Bun | v1.3.x |
-| Web server | nginx | alpine (latest) |
+| Web server | Astro standalone adapter on Bun | v1.3.x |
 | Containerisation | Docker + Docker Compose | v2 |
 | Public tunnel | Cloudflare Tunnel (`cloudflared`) | latest |
 | Game engine (games) | Godot Engine | 4.x (HTML5 export) |
@@ -34,9 +34,8 @@ React (`@astrojs/react`) is registered as an integration and reserved for future
 ```
 StrachyDotWin/
 ├── astro.config.mjs         # Astro configuration (integrations, dev server headers)
-├── Dockerfile               # Multi-stage: Bun+Astro builder → nginx
+├── Dockerfile               # Multi-stage: Bun+Astro builder → Bun SSR runtime
 ├── docker-compose.yml       # develop and public profiles
-├── nginx.conf               # nginx server block (COOP/COEP headers)
 ├── package.json             # Scripts: dev, build, preview
 ├── bunfig.toml              # Bun configuration (test timeout, preload)
 ├── tailwind.config.js       # Tailwind config (darkMode: class, content: src/**/*.{astro,html,ts,tsx})
@@ -108,9 +107,9 @@ docker compose up --build
 
 | Service | Image | Purpose |
 |---|---|---|
-| `nginx-dev` | Built from `Dockerfile` | Serves the fully built static site on a configurable host port |
+| `astro-dev` | Built from `Dockerfile` | Runs the built Astro SSR app on a configurable host port |
 
-The static site is compiled during `docker build` (Astro runs in the Dockerfile builder stage). There is no live-reload mechanism inside Docker. Any change requires `docker compose up --build` to rebuild the image.
+The Astro server is built during `docker build` and runs directly with Bun. There is no live-reload mechanism inside Docker. Any change requires `docker compose up --build` to rebuild the image.
 
 ### `public` profile
 
@@ -120,14 +119,14 @@ docker compose --profile public up --build
 
 | Service | Image | Purpose |
 |---|---|---|
-| `nginx` | Built from `Dockerfile` | Production nginx; CSS baked into image at build time |
-| `cloudflared` | `cloudflare/cloudflared:latest` | Cloudflare Tunnel — exposes `nginx` to strachy.win without opening firewall ports |
+| `astro` | Built from `Dockerfile` | Production Astro SSR server running with Bun |
+| `cloudflared` | `cloudflare/cloudflared:latest` | Cloudflare Tunnel — exposes `astro` to strachy.win without opening firewall ports |
 
 ### Environment variables (`.env`)
 
 | Variable | Default | Description |
 |---|---|---|
-| `PORT` | `80` | Host port for `nginx-dev` |
+| `PORT` | `80` | Host port for `astro-dev` |
 | `COMPOSE_PROFILES` | `public` | Active Docker Compose profile |
 | `CF_TUNNEL_TOKEN` | — | Cloudflare Tunnel token (required for `public` profile) |
 
@@ -140,17 +139,12 @@ src/styles/global.css
       │  Astro + @astrojs/tailwind wires Tailwind into the build
       │  Tailwind scans src/**/*.{astro,html,ts,tsx} for used class names
       ▼
-astro build  (Bun as runner)
+astro build  (Bun as runner; output: server)
       │
       ▼
-dist/            ──(Dockerfile Stage 2)──►  /usr/share/nginx/html/
-  en/index.html
-  en/20-games-challenge/index.html
-  en/20-games-challenge/{slug}/index.html
-  cs/index.html
-  cs/20-games-challenge/index.html
-  cs/20-games-challenge/{slug}/index.html
-  _astro/          (hashed JS/CSS bundles)
+dist/            ──(Dockerfile Stage 2)──►  /app/dist/
+  client/          (static assets)
+  server/entry.mjs (SSR server entrypoint, run with Bun)
 ```
 
 Scripts in `package.json`:
@@ -158,17 +152,17 @@ Scripts in `package.json`:
 | Script | Command | Use |
 |---|---|---|
 | `bun run dev` | `astro dev` | Local development server with hot-reload and COOP/COEP headers |
-| `bun run build` | `astro build` | Production static build; invoked automatically by the Dockerfile |
-| `bun run preview` | `astro preview` | Preview the `dist/` output locally |
+| `bun run build` | `astro build` | Production SSR build; invoked automatically by the Dockerfile |
+| `bun run preview` | `astro preview` | Preview the build locally |
 | `bun test` | `bun test` | Run the full test suite (requires `dist/` — run `bun run build` first) |
 
-`bun run dev` starts Astro's built-in dev server (default port 4321) with COOP/COEP headers configured in `astro.config.mjs`. The static output in `dist/` does not need to be committed.
+`bun run dev` starts Astro's built-in dev server (default port 4321). COOP/COEP headers are added by Astro middleware for the Godot game pages. The build output in `dist/` does not need to be committed.
 
 ---
 
 ## Routing & URL Structure
 
-Astro's file-based routing under `src/pages/` directly produces the desired URL structure. No nginx rewriting is required.
+Astro's file-based routing under `src/pages/` directly produces the desired URL structure. No separate web server rewriting is required.
 
 | URL | Source file |
 |---|---|
@@ -395,7 +389,7 @@ bun install
 # Local development server with hot-reload (http://localhost:4321)
 bun run dev
 
-# Build the static site locally (output in dist/)
+# Build the SSR app locally (output in dist/)
 bun run build
 
 # Preview the dist/ build locally

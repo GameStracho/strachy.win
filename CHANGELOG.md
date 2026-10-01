@@ -23,6 +23,7 @@
 
 ### Removed
 - CI/CD pipeline restrictions to `main` branch
+- Nginx web server
 
 ---
 

@@ -6,7 +6,6 @@ Personal project hub and portfolio landing page — a clean, card-based site lin
 ![Astro](https://img.shields.io/badge/Astro-FF5D01?logo=astro&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?logo=tailwindcss&logoColor=white)
 ![Bun](https://img.shields.io/badge/Bun-000000?logo=bun&logoColor=white)
-![nginx](https://img.shields.io/badge/nginx-009639?logo=nginx&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](./LICENSE)
 
@@ -15,7 +14,7 @@ Personal project hub and portfolio landing page — a clean, card-based site lin
 - Available in **English** (`/en/`) and **Czech** (`/cs/`)
 - **Light / dark mode** — follows system preference, toggleable with localStorage persistence
 - **Astro components** — shared nav, footer, and layout shell across all pages
-- Served by **nginx** in a minimal **Docker** Alpine container via a pre-built static site
+- Server-rendered by **Astro** with **Bun** in a minimal **Docker** Alpine container
 - Optional **Cloudflare Tunnel** integration via Docker Compose profile
 - CI/CD via **GitHub Actions** — validates build on every push and pull request
 - Automated **E2E and unit testing** with Playwright + bun:test
@@ -24,10 +23,10 @@ Personal project hub and portfolio landing page — a clean, card-based site lin
 
 | Layer | Technology |
 |---|---|
-| Framework | Astro v5 (SSG) |
+| Framework | Astro v5 (SSR) |
 | Styling | Tailwind CSS v3 |
 | Runtime / package manager | Bun |
-| Web server | nginx (Alpine) |
+| Web server | Astro standalone server on Bun |
 | Containerisation | Docker + Docker Compose |
 | Tunnel | Cloudflare Tunnel (`cloudflared`) |
 | CI/CD | GitHub Actions |
@@ -123,7 +122,7 @@ All runtime settings are controlled through `.env` (copy from `.env.example`):
 
 | Variable | Default | Description |
 |---|---|---|
-| `PORT` | `80` | Host port exposed by the nginx container |
+| `PORT` | `80` | Host port exposed by the Astro container |
 | `COMPOSE_PROFILES` | `develop` | Active Docker Compose profile (`develop` or `public`) |
 | `CF_TUNNEL_TOKEN` | — | Cloudflare Tunnel token (required for the `public` profile) |
 
@@ -131,8 +130,8 @@ All runtime settings are controlled through `.env` (copy from `.env.example`):
 
 | Profile | Services | Use case |
 |---|---|---|
-| `develop` | `nginx-dev` | Local development — serves the built image on a configurable port |
-| `public` | `nginx` + `cloudflared` | Production deployment via Cloudflare Tunnel |
+| `develop` | `astro-dev` | Local development — serves the built image on a configurable port |
+| `public` | `astro` + `cloudflared` | Production deployment via Cloudflare Tunnel |
 
 ### Switching to the `public` profile
 
