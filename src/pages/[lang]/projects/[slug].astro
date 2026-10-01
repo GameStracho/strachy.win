@@ -1,7 +1,8 @@
 ---
 import Base from '../../../layouts/Base.astro';
-import TechBadge from '../../../components/TechBadge.astro';
+import TechBadge from '../../../components/tech-stack/Badge.astro';
 import Gallery from '../../../components/Gallery.astro';
+import Link from '../../../components/Link.astro'
 import { getCollection } from 'astro:content';
 import { useTranslations } from '../../../i18n/utils';
 
@@ -31,7 +32,7 @@ const { Content } = await project.render();
   title={project.data.title}
   description={project.data.description}
   backHref={`/${lang}/`}
-  backLabel={translate('index.projects-header')}
+  backLabel={translate('projects.header')}
 >
   <header class="px-4 text-left mb-8">
     <div class="flex gap-4 mb-4 flex-wrap">
@@ -42,7 +43,7 @@ const { Content } = await project.render();
         </span>
         {project.data.isActive && (
           <span class="inline-flex items-center text-sm font-medium px-2.5 py-0.5 rounded-full bg-brand-bg-accent text-brand-text-primary">
-            {translate('index.active')}
+            {translate('projects.active')}
           </span>
         )}
       </div>
@@ -61,15 +62,7 @@ const { Content } = await project.render();
         </h2>
         <div class="flex flex-wrap gap-2.5">
           {project.data.links.map((link: { url: string; blank?: boolean; label: string; indicator?: string }) => (
-            <a
-              href={link.url}
-              target={link.blank ? "_blank" : "_self"}
-              rel={link.blank ? "noopener noreferrer" : undefined}
-              class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-brand-bg-secondary hover:bg-brand-bg-ternary border border-brand-border-primary hover:border-brand-border-accent text-sm font-medium text-brand-text-secondary hover:text-brand-text-accent-hover hover:scale-[1.02] transition-all shadow-xs"
-            >
-              <span>{link.label}</span>
-              <span class="text-xs font-mono text-brand-text-accent">{link.indicator || '↗'}</span>
-            </a>
+            <Link url={link.url} blank={link.blank} label={link.label} indicator={link.indicator} />
           ))}
         </div>
       </div>

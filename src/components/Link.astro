@@ -1,0 +1,18 @@
+---
+interface Props {
+  url: string;
+  blank?: boolean;
+  label: string;
+  indicator?: string
+}
+const { url, label, indicator = '↗', blank = false } = Astro.props;
+---
+<a
+  href={url}
+  target={blank ? "_blank" : "_self"}
+  rel={blank ? "noopener noreferrer" : undefined}
+  class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-brand-bg-secondary hover:bg-brand-bg-ternary border border-brand-border-primary hover:border-brand-border-accent text-sm font-medium text-brand-text-secondary hover:text-brand-text-accent-hover hover:scale-[1.02] transition-all shadow-xs"
+>
+  <span>{label}</span>
+  <span class="text-xs font-mono text-brand-text-accent">{indicator}</span>
+</a>

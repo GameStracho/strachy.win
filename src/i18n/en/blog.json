@@ -3,10 +3,5 @@
     "description": "Important announcements about project updates",
     "search": "Search posts",
     "not-found": "No posts found.",
-    "published": "Published on",
-    "gallery.prev": "Previous image",
-    "gallery.next": "Next image",
-    "gallery.go-to-slide": "Go to slide",
-    "gallery.click-to-view": "Click to view",
-    "gallery.close": "Close"
+    "published": "Published on"
 }

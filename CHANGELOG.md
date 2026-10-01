@@ -19,6 +19,7 @@
   - Replaced individual links with tech stack badges
   - Added emojis to project cards
   - Added links to detailed project pages with features, gallery, links and tech stack
+- Restructured components
 
 ### Removed
 - CI/CD pipeline restrictions to `main` branch

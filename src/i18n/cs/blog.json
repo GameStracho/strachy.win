@@ -3,10 +3,5 @@
     "description": "Důležitá upozornění o aktualizacích projektů",
     "search": "Hledat články",
     "not-found": "Nebyly nalezeny žádné příspěvky.",
-    "published": "Zveřejněno dne",
-    "gallery.prev": "Předchozí obrázek",
-    "gallery.next": "Další obrázek",
-    "gallery.go-to-slide": "Přejít na snímek",
-    "gallery.click-to-view": "Kliknutím zobrazíte",
-    "gallery.close": "Zavřít"
+    "published": "Zveřejněno dne"
 }

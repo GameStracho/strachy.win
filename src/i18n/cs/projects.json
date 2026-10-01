@@ -1,5 +1,5 @@
 {
-  "links": "Odkazy",
-  "tech-stack": "Technologie",
-  "gallery": "Galerie"
+    "active": "Aktivní",
+    "header": "Moje projekty",
+    "description": "Sbírka mých osobních a akademických projektů."
 }

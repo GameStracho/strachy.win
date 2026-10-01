@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import ProjectCard from '../../components/ProjectCard.astro';
+import ProjectCard from '../../components/projects/Card.astro';
 import { useTranslations } from '../../i18n/utils';
 import { getCollection } from 'astro:content';
 
@@ -20,8 +20,8 @@ const sortedProjects = allProjects.sort((a, b) => (b.data.order ?? 99) - (a.data
 
 <Base lang={lang} title={translate('index.title')} description={translate('index.description')}>
   <header class="mb-12 text-center">
-    <h1 class="text-4xl font-bold text-brand-text-accent mb-3">{translate('index.projects-header')}</h1>
-    <p class="text-brand-text-secondary text-lg max-w-xl mx-auto">{translate('index.projects-description')}</p>
+    <h1 class="text-4xl font-bold text-brand-text-accent mb-3">{translate('projects.header')}</h1>
+    <p class="text-brand-text-secondary text-lg max-w-xl mx-auto">{translate('projects.description')}</p>
   </header>
 
   <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

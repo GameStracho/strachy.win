@@ -1,5 +1,5 @@
 {
-  "links": "Links",
-  "tech-stack": "Tech Stack",
-  "gallery": "Gallery"
+  "active": "Active",
+  "header": "My Projects",
+  "description": "A collection of my personal and academic projects."
 }

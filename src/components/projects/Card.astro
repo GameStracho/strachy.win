@@ -1,6 +1,6 @@
 ---
-import { useTranslations } from '../i18n/utils';
-import TechBadge from './TechBadge.astro';
+import { useTranslations } from '../../i18n/utils';
+import TechBadge from '../tech-stack/Badge.astro';
 
 interface Props {
   lang: string;
@@ -28,7 +28,7 @@ const translate = useTranslations(lang as 'en' | 'cs');
         </span>
         {isActive && (
           <span class="inline-flex items-center text-xs font-medium px-2 py-0.5 rounded-full bg-brand-bg-accent text-brand-text-primary">
-            {translate('index.active')}
+            {translate('projects.active')}
           </span>
         )}
       </div>

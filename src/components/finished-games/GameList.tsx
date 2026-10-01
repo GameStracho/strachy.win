@@ -1,8 +1,8 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { useTranslations } from '../i18n/utils';
-import Select from './Select';
-import Checkbox from './Checkbox';
-import MultiSelect from './MultiSelect';
+import React, { useState, useEffect } from 'react';
+import { useTranslations } from '../../i18n/utils';
+import Select from '../Select';
+import Checkbox from '../Checkbox';
+import MultiSelect from '../MultiSelect';
 
 
 type Game = {

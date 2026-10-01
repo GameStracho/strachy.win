@@ -1,5 +1,5 @@
 ---
-import { useTranslations } from '../i18n/utils';
+import { useTranslations } from '../../i18n/utils';
 
 interface Props {
   lang: 'en' | 'cs';
@@ -14,7 +14,7 @@ const isCzech = lang === 'cs';
   type="button"
   role="switch"
   aria-checked={isCzech}
-  aria-label={translate('components.nav.toggle-language')}
+  aria-label={translate('components.navbar.toggle-language')}
   onclick="toggleLanguage(event)"
   class="group relative flex h-7 w-14 items-center rounded-md border border-brand-border-primary bg-brand-bg-secondary p-0.5 text-[10px] font-semibold text-brand-text-ternary transition-colors hover:bg-brand-bg-ternary"
 >
