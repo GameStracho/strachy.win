@@ -6,7 +6,7 @@
 - Slide transition between pages
 - Blog gallery, select, checkbox and multi select components
 - Project cards for `strachy.win` and `StrachyBot` projects
-- Hamburger menu to navbar
+- Hamburger menu to navbar for small screens
 
 ### Changed
 - Renamed CI/CD pipeline stages

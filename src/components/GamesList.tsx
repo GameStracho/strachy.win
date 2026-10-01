@@ -271,65 +271,97 @@ export default function GamesList({ games, lang }: { games: Game[], lang: string
               return (
                 <div
                   key={`${title} (${game.releaseYear})`}
-                  className={`relative flex bg-brand-bg-secondary rounded-xl overflow-hidden shadow-lg transition-all ${
-                    game.hasAllAchievements 
-                      ? 'ring-4 ring-outset ring-yellow-400 shadow-yellow-400/20' 
-                      : 'border border-brand-border-primary'
-                  }`}
+                  className="relative"
                 >
-                  {/* Upper-Left Corner: Rank */}
-                  <div className="absolute top-2 left-2 z-30 bg-black/90 text-white font-black text-xs px-2.5 py-1 rounded-md shadow-lg border border-gray-900/10">
-                    #{game.rank}
-                  </div>
-
-                  {/* Upper-Right Corner: Times Finished */}
-                  {game.timesFinished > 1 && <div className="absolute top-2 right-2 z-30 bg-black/90 text-white font-bold text-xs px-2.5 py-1 rounded-md shadow-lg border border-gray-900/10">
-                    {game.timesFinished}x
-                  </div>
-                  }
-                  {/* Lower-Left Corner: Fixed Achievement Trophy */}
+                  {/* Diagonal shine line border — sweeps from top-right to bottom-left */}
                   {game.hasAllAchievements && (
-                    <div className="absolute bottom-2 left-2 z-30 bg-yellow-400 text-yellow-950 p-2 rounded-full shadow-xl border-2 border-yellow-200 flex items-center justify-center" title="All Achievements Unlocked">
-                      <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24">
-                        <path d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94A5.01 5.01 0 0011 15.9V19H7v2h10v-2h-4v-3.1a5.01 5.01 0 003.61-2.96C19.08 10.63 21 8.55 21 6V7c0-1.1-.9-2-2-2zM5 8V7h2v3.82C5.84 10.4 5 9.3 5 8zm14 0c0 1.3-.84 2.4-2 2.82V7h2v1z"/>
-                      </svg>
+                    <div
+                      className="pointer-events-none absolute overflow-hidden rounded-xl z-40"
+                      style={{
+                        inset: '-4px',
+                        padding: '4px',
+                        mask: 'radial-gradient(circle 20px at 28px calc(100% - 28px), transparent 0, transparent 20px, #fff 20.5px) content-box, linear-gradient(#fff 0 0)',
+                        WebkitMask: 'radial-gradient(circle 20px at 28px calc(100% - 28px), transparent 0, transparent 20px, #fff 20.5px) content-box, linear-gradient(#fff 0 0)',
+                        WebkitMaskComposite: 'destination-out',
+                        maskComposite: 'exclude',
+                      } as React.CSSProperties}
+                      aria-hidden="true"
+                    >
+                      <div
+                        className="animate-shine-sweep absolute"
+                        style={{
+                          width: '300%',
+                          height: '300%',
+                          top: '-100%',
+                          left: '-100%',
+                          background: 'linear-gradient(45deg, transparent calc(50% - 140px), rgba(254, 240, 138, 0.2) calc(50% - 88px), rgba(253, 224, 71, 0.8) calc(50% - 32px), rgba(254, 240, 138, 0.8) calc(50% - 8px), rgba(254, 240, 138, 0.8) calc(50% + 8px), rgba(253, 224, 71, 0.8) calc(50% + 32px), rgba(254, 240, 138, 0.2) calc(50% + 88px), transparent calc(50% + 140px))',
+                        } as React.CSSProperties}
+                      />
                     </div>
                   )}
 
-                  {/* Left Side: Cover Art */}
-                  <div className="relative w-1/3 min-h-[190px] bg-brand-bg-ternary flex-shrink-0">
-                    <img src={game.coverUrl} alt={title} crossOrigin='' className="w-full h-full object-cover" />
-                  </div>
+                  <div
+                    className={`relative flex bg-brand-bg-secondary rounded-xl overflow-hidden shadow-lg transition-all ${
+                      game.hasAllAchievements 
+                        ? 'ring-4 ring-outset ring-yellow-400 shadow-yellow-400/20' 
+                        : 'border border-brand-border-primary'
+                    }`}
+                  >
 
-                  {/* Right Side: Information */}
-                  <div className="w-2/3 p-4 flex flex-col">
-                    <div className="mb-2">
-                      <h3 className="text-lg font-bold text-brand-text-primary leading-tight pr-8">
-                        {title}
-                      </h3>
-                      <p className="text-xs text-brand-text-ternary mt-1">
-                        {game.developer} • {game.releaseYear}
-                      </p>
+                    {/* Upper-Left Corner: Rank */}
+                    <div className="absolute top-2 left-2 z-30 bg-black/70 text-white font-black text-xs px-2.5 py-1 rounded-md shadow-lg border border-gray-900/10">
+                      #{game.rank}
                     </div>
 
-                    {/* Dynamic Platform Badges */}
-                    <div className="flex flex-wrap gap-1 mb-4">
-                      {game.platforms.map(platform => (
-                        <span key={platform} className={`text-[10px] font-bold px-1.5 py-0.5 rounded border ${getPlatformStyles(platform)}`}>
-                          {platform}
-                        </span>
-                      ))}
+                    {/* Upper-Right Corner: Times Finished */}
+                    {game.timesFinished > 1 && <div className="absolute top-2 right-2 z-30 bg-brand-bg-ternary text-brand-text-primary font-bold text-xs px-2.5 py-1 rounded-md shadow-lg border border-gray-900/10">
+                      {game.timesFinished}x
+                    </div>
+                    }
+                    {/* Lower-Left Corner: Fixed Achievement Trophy */}
+                    {game.hasAllAchievements && (
+                      <div className="absolute bottom-2 left-2 z-30 bg-yellow-400 text-yellow-950 p-2 rounded-full shadow-xl border-2 border-yellow-300 flex items-center justify-center" title="All Achievements Unlocked">
+                        <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                          <path d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94A5.01 5.01 0 0011 15.9V19H7v2h10v-2h-4v-3.1a5.01 5.01 0 003.61-2.96C19.08 10.63 21 8.55 21 6V7c0-1.1-.9-2-2-2zM5 8V7h2v3.82C5.84 10.4 5 9.3 5 8zm14 0c0 1.3-.84 2.4-2 2.82V7h2v1z"/>
+                        </svg>
+                      </div>
+                    )}
+
+                    {/* Left Side: Cover Art */}
+                    <div className="relative w-1/3 min-h-[190px] bg-brand-bg-ternary flex-shrink-0">
+                      <img src={game.coverUrl} alt={title} crossOrigin='' className="w-full h-full object-cover" />
                     </div>
 
-                    <div className="mt-auto text-xs text-brand-text-secondary space-y-1">
-                      { game.lastPlayedYear != game.firstFinishedYear &&
-                        <p><span className="font-semibold">{translate('finished-games.last-played')}</span> {game.lastPlayedYear}</p>
-                      }
-                      {additionalInfo && additionalInfo.map((info, index) => 
-                        <p key={`${title}-${game.releaseYear}-info-${index}`} className="italic text-brand-text-secondary pt-2 mt-2 border-t border-brand-border-primary line-clamp-2">
-                          {info}
+                    {/* Right Side: Information */}
+                    <div className="w-2/3 p-4 flex flex-col">
+                      <div className="mb-2">
+                        <h3 className="text-lg font-bold text-brand-text-primary leading-tight pr-8">
+                          {title}
+                        </h3>
+                        <p className="text-xs text-brand-text-ternary mt-1">
+                          {game.developer} • {game.releaseYear}
                         </p>
-                      )}
+                      </div>
+
+                      {/* Dynamic Platform Badges */}
+                      <div className="flex flex-wrap gap-1 mb-4">
+                        {game.platforms.map(platform => (
+                          <span key={platform} className={`text-[10px] font-bold px-1.5 py-0.5 rounded border ${getPlatformStyles(platform)}`}>
+                            {platform}
+                          </span>
+                        ))}
+                      </div>
+
+                      <div className="mt-auto text-xs text-brand-text-secondary space-y-1">
+                        { game.lastPlayedYear != game.firstFinishedYear &&
+                          <p><span className="font-semibold">{translate('finished-games.last-played')}</span> {game.lastPlayedYear}</p>
+                        }
+                        {additionalInfo && additionalInfo.map((info, index) => 
+                          <p key={`${title}-${game.releaseYear}-info-${index}`} className="italic text-brand-text-secondary pt-2 mt-2 border-t border-brand-border-primary line-clamp-2">
+                            {info}
+                          </p>
+                        )}
+                      </div>
                     </div>
                   </div>
                 </div>

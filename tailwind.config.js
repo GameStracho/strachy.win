@@ -4,6 +4,17 @@ module.exports = {
   content: ['./src/**/*.{astro,html,md,mdx,ts,tsx}'],
   theme: {
     extend: {
+      keyframes: {
+        'shine-sweep': {
+          '0%':      { transform: 'translate(50%, -50%)' },
+          '90.91%':  { transform: 'translate(-50%, 50%)' },
+          '100%':    { transform: 'translate(-50%, 50%)' },
+        },
+      },
+      animation: {
+        'shine-sweep': 'shine-sweep 11s linear infinite',
+      },
+
       colors: {
         brand: {
           bg: {
