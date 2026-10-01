@@ -18,13 +18,13 @@ const isCzech = lang === 'cs';
   onclick="toggleLanguage(event)"
   class="group relative flex h-7 w-14 items-center rounded-md border border-brand-border-primary bg-brand-bg-secondary p-0.5 text-[10px] font-semibold text-brand-text-ternary transition-colors hover:bg-brand-bg-ternary"
 >
-  <span class="absolute inset-y-0.5 left-1 flex items-center group-hover:text-brand-text-accent group-focus:text-brand-text-accent">EN</span>
-  <span class="absolute inset-y-0.5 right-1 flex items-center group-hover:text-brand-text-accent group-focus:text-brand-text-accent">CS</span>
+  <span class="absolute inset-y-0.5 left-0.5 flex w-6 items-center justify-center group-hover:text-brand-text-accent group-focus:text-brand-text-accent">EN</span>
+  <span class="absolute inset-y-0.5 right-0.5 flex w-6 items-center justify-center group-hover:text-brand-text-accent group-focus:text-brand-text-accent">CS</span>
   <span
     data-language-thumb
     class:list={[
       'relative z-10 h-6 w-6 rounded-md bg-brand-bg-accent text-center leading-6 text-brand-text-primary shadow-sm transition-transform duration-200 will-change-transform group-hover:bg-brand-bg-accent-hover group-focus:bg-brand-bg-accent-hover',
-      { 'translate-x-7': isCzech },
+      { 'translate-x-[26px]': isCzech },
     ]}
     aria-hidden="true"
   >{isCzech ? 'CS' : 'EN'}</span>
@@ -38,7 +38,7 @@ const isCzech = lang === 'cs';
     var path = window.location.pathname.replace(/^\/(en|cs)(?=\/|$)/, '/' + nextLanguage);
     var thumb = switchButton.querySelector('[data-language-thumb]');
     switchButton.setAttribute('aria-checked', String(nextLanguage === 'cs'));
-    if (thumb) thumb.classList.toggle('translate-x-7', nextLanguage === 'cs');
+    if (thumb) thumb.classList.toggle('translate-x-[26px]', nextLanguage === 'cs');
     window.setTimeout(function () {
       window.location.assign(path + window.location.search + window.location.hash);
     }, 200);
