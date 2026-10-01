@@ -47,7 +47,7 @@ export default function BlogSearch({ posts, lang }: { posts: PostSummary[], lang
         </div>
       <div className="grid gap-6 sm:grid-cols-2">
         {filteredPosts.map((post) => (
-          <a key={post.url} href={post.url} className="group block p-6 bg-brand-bg-secondary hover:bg-brand-bg-ternary border border-brand-border-primary rounded-xl hover:border-brand-border-accent">
+          <a key={post.url} href={post.url} className="group block p-6 bg-brand-bg-secondary hover:bg-brand-bg-ternary border border-brand-border-primary rounded-xl shadow-lg hover:border-brand-border-accent">
             <h2 className="text-xl font-bold text-brand-text-primary mb-2 group-hover:text-brand-text-accent-hover">{post.title}</h2>
             <p className="text-sm text-brand-text-ternary mb-4">{post.date}</p>
             <p className="text-brand-text-secondary line-clamp-3">{post.description}</p>
