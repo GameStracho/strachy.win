@@ -1,5 +1,4 @@
 ## Projects page update
-- přidat animace (např. fade in/out při překlikávání mezi stránkami)
 - přidat automatické formátování kódu
 
 ## Finalize Pong

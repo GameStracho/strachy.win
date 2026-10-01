@@ -1,11 +1,10 @@
-## [1.1.0] Web Must Grow - 2026-09-22
+## [1.1.0] Web Must Grow - 2026-10-01
 
 ### Added
 - Blog posts with an interactive search bar and image showcase
 - Finished games showcase with interactive filters 
 - Slide transition between pages
 - Blog gallery, select, checkbox and multi select components
-- Emojis to projects
 - Project cards for `strachy.win` and `StrachyBot` projects
 - Hamburger menu to navbar
 
@@ -16,6 +15,10 @@
 - Renamed `WIP` project badge to `Active`
 - Replaced language links with a switch button
 - Default focus border color of all elements
+- Overhauled project page
+  - Replaced individual links with tech stack badges
+  - Added emojis to project cards
+  - Added links to detailed project pages with features, gallery, links and tech stack
 
 ### Removed
 - CI/CD pipeline restrictions to `main` branch
