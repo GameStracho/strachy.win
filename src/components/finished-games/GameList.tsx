@@ -296,7 +296,7 @@ export default function GamesList({ games, lang }: { games: Game[], lang: string
                           height: '300%',
                           top: '-100%',
                           left: '-100%',
-                          background: 'linear-gradient(45deg, transparent calc(50% - 140px), rgba(254, 240, 138, 0.2) calc(50% - 88px), rgba(253, 224, 71, 0.8) calc(50% - 32px), rgba(254, 240, 138, 0.8) calc(50% - 8px), rgba(254, 240, 138, 0.8) calc(50% + 8px), rgba(253, 224, 71, 0.8) calc(50% + 32px), rgba(254, 240, 138, 0.2) calc(50% + 88px), transparent calc(50% + 140px))',
+                          background: 'linear-gradient(45deg, transparent calc(50% - 140px), rgba(254, 240, 138, 0.2) calc(50% - 88px), rgba(253, 224, 71, 0.8) calc(50% - 32px), #ffff calc(50% - 8px), #ffff calc(50% + 8px), rgba(253, 224, 71, 0.8) calc(50% + 32px), rgba(254, 240, 138, 0.2) calc(50% + 88px), transparent calc(50% + 140px))',
                         } as React.CSSProperties}
                       />
                     </div>
