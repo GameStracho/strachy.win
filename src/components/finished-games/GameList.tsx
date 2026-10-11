@@ -3,6 +3,8 @@ import { useTranslations } from '../../i18n/utils';
 import Select from '../Select';
 import Checkbox from '../Checkbox';
 import MultiSelect from '../MultiSelect';
+import SearchBar from '../SearchBar';
+import FilterButton from '../FilterButton';
 
 
 type Game = {
@@ -151,34 +153,17 @@ export default function GamesList({ games, lang }: { games: Game[], lang: string
       
       {/* Search & Filter Bar */}
       <div className="flex items-center gap-2 mb-4">
-        <div className="group relative flex-1">
-          <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-            <svg className="h-5 w-5 text-brand-text-ternary group-hover:text-brand-text-accent-hover group-focus-within:text-brand-text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-            </svg>
-          </div>
-          <input
-            type="text"
-            name="search"
-            placeholder={`${translate('finished-games.search')}...`}
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            className="no-hover-scale w-full pl-10 pr-4 py-3 text-brand-text-primary bg-brand-bg-secondary hover:bg-brand-bg-ternary border border-brand-border-primary rounded-xl focus:ring-2 focus:ring-brand-border-accent outline-none"
-          />
-        </div>
-        <button
+        <SearchBar
+          value={searchQuery}
+          onChange={setSearchQuery}
+          placeholder={`${translate('finished-games.search')}...`}
+        />
+        <FilterButton
+          isActive={showFilters || selectedYears.length > 0 || selectedPlatforms.length > 0 || achievementsOnly || multipleTimesOnly || sortBy !== 'rank'}
           onClick={() => setShowFilters(!showFilters)}
-          className={`p-3 rounded-xl border transition-colors flex items-center justify-center ${
-            showFilters || selectedYears.length > 0 || selectedPlatforms.length > 0 || achievementsOnly || multipleTimesOnly || sortBy !== 'rank'
-              ? 'bg-brand-bg-accent hover:bg-brand-bg-accent-hover text-brand-text-primary border-brand-border-accent hover:border-brand-border-accent-hover'
-              : 'bg-brand-bg-secondary hover:bg-brand-bg-ternary border-brand-border-primary text-brand-text-secondary hover:text-brand-text-accent-hover'
-          }`}
-        >
-          <svg className="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" />
-          </svg>
-        </button>
+        />
       </div>
+
 
       {/* Expandable Filter Panel */}
       {showFilters && (
