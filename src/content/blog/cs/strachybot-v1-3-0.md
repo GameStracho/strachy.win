@@ -1,7 +1,10 @@
 ---
 title: "🤖 StrachyBot se vrací"
-description: "StrachyBot 1.3.0 - Poznámky k aktualizaci"
+description: "Po 3,5 letech se StrachyBot vrací s kompletním přepsáním kódu, vylepšenými hrami hrami (Wordle a Piškvorky) a novou hrou Kvíz."
 date: 2026-08-10
+project: "StrachyBot"
+postType: "Patch Notes"
+tags: ["v1.3.0"]
 ---
 
 Po neuvěřitelných třech a půl letech se StrachyBot opět vrací, tentokrát mnohem lepší, spolehlivější a hlavně zábavnější.

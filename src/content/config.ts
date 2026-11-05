@@ -21,6 +21,9 @@ const blogCollection = defineCollection({
     title: z.string(),
     description: z.string(),
     date: z.date(),
+    project: z.string(),
+    postType: z.string(),
+    tags: z.array(z.string()).default([]),
   })
 });
 

@@ -1,7 +1,10 @@
 ---
 title: "🤖 Songless improved"
-description: "StrachyBot 2.1.1 - Patch notes"
+description: "Songless gets two new categories (Pop, CZ_SK Rap), an expanded Gaming category, smarter guess suggestions, and several bug fixes."
 date: 2026-09-11
+project: "StrachyBot"
+postType: "Patch Notes"
+tags: ["v2.1.1"]
 ---
 
 Thank you so much for your feedback on the game **Songless** ❤️. I have implemented all your great ideas and released them over time. You may have already noticed some of the tweaks, but here is the full list of changes.

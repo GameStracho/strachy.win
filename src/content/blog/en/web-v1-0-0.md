@@ -1,7 +1,10 @@
 ---
 title: "🌐 Personal Website"
-description: "strachy.win 1.0.0 - Release notes"
+description: "strachy.win launches — a personal portfolio with project showcases, a Pong demo, dark/light mode, and bilingual (EN/CS) support."
 date: 2026-06-22
+project: "strachy.win"
+postType: "Release"
+tags: ["v1.0.0"]
 ---
 
 I have just launched my own website at [strachy.win](https://strachy.win), primarily to showcase my projects and games.

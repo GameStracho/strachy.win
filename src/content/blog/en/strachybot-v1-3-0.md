@@ -1,7 +1,10 @@
 ---
 title: "🤖 StrachyBot is back"
-description: "StrachyBot 1.3.0 - Patch notes"
+description: "After 3.5 years, StrachyBot is back with a full rewrite, revised games (Wordle and Tic-Tac-Toe) and a new Trivia game."
 date: 2026-08-10
+project: "StrachyBot"
+postType: "Patch Notes"
+tags: ["v1.3.0"]
 ---
 
 After an incredible three and a half years, StrachyBot is back—this time much better, more reliable, and, above all, more fun.

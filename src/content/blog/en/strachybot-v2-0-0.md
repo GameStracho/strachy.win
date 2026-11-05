@@ -1,7 +1,10 @@
 ---
 title: "🤖 StrachyBot 2.0 is here!"
-description: "StrachyBot 2.0.0 - Patch notes"
+description: "StrachyBot 2.0 brings command logging, improved Tic-Tac-Toe modes, and the source code is now open on GitHub."
 date: 2026-08-18
+project: "StrachyBot"
+postType: "Release"
+tags: ["v2.0.0"]
 ---
 
 I have finally managed to get the code to a state I’m happy with, allowing me to fully focus on creating new mini-games. Not much has changed on the surface in this version; it served primarily as preparation for future expansions.

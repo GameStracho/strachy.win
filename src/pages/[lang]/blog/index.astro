@@ -1,7 +1,7 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import { useTranslations } from '../../../i18n/utils';
-import BlogSearch from '../../../components/blog/BlogSearch.tsx';
+import BlogList from '../../../components/blog/BlogList.tsx';
 import { getCollection } from 'astro:content';
 
 const { lang = 'en' } = Astro.params;
@@ -22,12 +22,16 @@ const postSummaries = sortedPosts.map(post => {
     title: post.data.title,
     description: post.data.description,
     date: post.data.date.toLocaleDateString(lang),
-    url: `/${lang}/blog/${cleanSlug}`
+    dateRaw: post.data.date.toISOString(),
+    url: `/${lang}/blog/${cleanSlug}`,
+    project: post.data.project,
+    postType: post.data.postType,
+    tags: post.data.tags,
   };
 });
 ---
 
 <Base lang={lang} title=`${translate('blog.title')}` description=`${translate('blog.description')}` includeTitle includeDescription>
   <!-- Render the React app on the client -->
-  <BlogSearch client:load posts={postSummaries} lang={lang} />
+  <BlogList client:load posts={postSummaries} lang={lang} />
 </Base>

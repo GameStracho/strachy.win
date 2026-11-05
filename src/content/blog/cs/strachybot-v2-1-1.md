@@ -1,7 +1,10 @@
 ---
 title: "🤖 Vylepšení Songlessu"
-description: "StrachyBot 2.1.1 - Poznámky k aktualizaci"
+description: "Songless získává dvě nové kategorie (Pop, CZ_SK Rap), rozšířenou kategorii Gaming, chytřejší našeptávání tipů a několik oprav chyb."
 date: 2026-09-11
+project: "StrachyBot"
+postType: "Patch Notes"
+tags: ["v2.1.1"]
 ---
 
 Mockrát vám děkuji za vaší zpětnou vazbu ke hře **Songless** ❤️. Všechny vaše skvělé nápady jsem implementoval a průběžně vydával. Některých úprav jste si už nejspíše všimli, nicméně tady máte seznam všech změn.

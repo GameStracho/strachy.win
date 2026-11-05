@@ -1,7 +1,10 @@
 ---
 title: "🤖 StrachyBot 2.0 je tady!"
-description: "StrachyBot 2.0.0 - Poznámky k aktualizaci"
+description: "StrachyBot 2.0 přináší logování příkazů, vylepšené Piškvorky a zdrojový kód je nyní veřejně dostupný na GitHubu."
 date: 2026-08-18
+project: "StrachyBot"
+postType: "Release"
+tags: ["v2.0.0"]
 ---
 
 Konečně se mi podařilo dotáhnout kód do stavu, se kterým jsem spokojený a můžu se plně věnovat tvorbě nových miniher. V této verzi se navenek moc věcí nezměnilo a spíš sloužila jako příprava na pozdější rozšiřování.
