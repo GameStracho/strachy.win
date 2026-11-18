@@ -7,6 +7,7 @@
 - Blog gallery, select, checkbox and multi select components
 - Project cards for `strachy.win` and `StrachyBot` projects
 - Hamburger menu to navbar for small screens
+- Automatic redirect from `/` to `/en` or `/cs` pages based on browser's `Accept-Language` header
 
 ### Changed
 - Renamed CI/CD pipeline stages
