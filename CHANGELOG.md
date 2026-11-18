@@ -8,6 +8,7 @@
 - Project cards for `strachy.win` and `StrachyBot` projects
 - Hamburger menu to navbar for small screens
 - Automatic redirect from `/` to `/en` or `/cs` pages based on browser's `Accept-Language` header
+- Current year indicator to the footer
 
 ### Changed
 - Renamed CI/CD pipeline stages
@@ -21,6 +22,7 @@
   - Added emojis to project cards
   - Added links to detailed project pages with features, gallery, links and tech stack
 - Restructured components
+- Moved version indicator to a comment in the `Base` layout
 
 ### Removed
 - CI/CD pipeline restrictions to `main` branch
