@@ -21,7 +21,7 @@ const { Content } = await project.render();
 
 <Base
   lang={lang}
-  title={project.data.title}
+  title={project.data.title.substring(project.data.title.indexOf(' '))}
   description={project.data.description}
   backHref={`/${lang}/`}
   backLabel={translate('projects.header')}
