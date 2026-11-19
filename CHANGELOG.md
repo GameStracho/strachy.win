@@ -24,6 +24,7 @@
   - Added links to detailed project pages with features, gallery, links and tech stack
 - Restructured components
 - Moved version indicator to a comment in the `Base` layout
+- Moved config files to `config` and documentation to `docs`
 
 ### Removed
 - CI/CD pipeline restrictions to `main` branch

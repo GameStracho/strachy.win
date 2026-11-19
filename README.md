@@ -58,6 +58,7 @@ tests/                           # Test suite — run with `bun test`
 ├── navigation.test.ts           # E2E click-through flows
 └── pages/                       # Per-page browser tests (en/cs × home/games-list/pong)
 bunfig.toml                      # Bun test configuration (timeout, preload)
+config/                          # Astro, Biome, Tailwind, Playwright, and Docker configuration
 ```
 
 Directory-level documentation:
@@ -97,7 +98,7 @@ Edit `.env` as needed (see [Configuration](#configuration) below).
 ### 2. Start the server
 
 ```bash
-docker compose up --build
+docker compose --project-directory . -f config/docker-compose.yml up --build
 ```
 
 The site is available at `http://localhost` (or the port you configured).
@@ -113,7 +114,7 @@ bun run dev
 ```
 
 > **Any change** to pages, components, or layout is picked up instantly by `bun run dev`.  
-> For Docker: `docker compose up --build` to rebuild the image.
+> For Docker: `docker compose --project-directory . -f config/docker-compose.yml up --build` to rebuild the image.
 
 
 ## Configuration
@@ -143,7 +144,7 @@ All runtime settings are controlled through `.env` (copy from `.env.example`):
    ```
 3. Run:
    ```bash
-   docker compose up --build
+   docker compose --project-directory . -f config/docker-compose.yml up --build
    ```
 
 ## License
