@@ -1,7 +1,7 @@
-import { defineMiddleware } from "astro:middleware";
+import { defineMiddleware } from 'astro:middleware';
 
 const SUPPORTED_LOCALES = ['en', 'cs'] as const;
-type Locale = typeof SUPPORTED_LOCALES[number];
+type Locale = (typeof SUPPORTED_LOCALES)[number];
 
 const DEFAULT_LOCALE: Locale = 'en';
 
@@ -28,8 +28,8 @@ function detectLocale(request: Request): Locale {
  */
 function isStaticAsset(pathname: string): boolean {
   return (
-    pathname.startsWith('/_') ||         // Astro internals: /_astro/, /_image, etc.
-    /\.[a-zA-Z0-9]+$/.test(pathname)     // Any path ending in a file extension
+    pathname.startsWith('/_') || // Astro internals: /_astro/, /_image, etc.
+    /\.[a-zA-Z0-9]+$/.test(pathname) // Any path ending in a file extension
   );
 }
 

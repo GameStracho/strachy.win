@@ -1,8 +1,8 @@
 ---
-import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
 import ProjectCard from '../../components/projects/Card.astro';
 import { useTranslations } from '../../i18n/utils';
-import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
 
 const { lang = 'en' } = Astro.params;
 const translate = useTranslations(lang as 'en' | 'cs');

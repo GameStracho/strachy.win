@@ -1,14 +1,18 @@
 ---
 import { getCollection } from 'astro:content';
-import Base from '../../..//layouts/Base.astro';
 import { useTranslations } from '../../../i18n/utils';
+import Base from '../../..//layouts/Base.astro';
 
 const { lang = 'en', slug } = Astro.params;
 const entry = (await getCollection('games')).find((game) => game.id === slug);
 
 if (!entry) {
   const response = await Astro.rewrite(`/${lang}/404/`);
-  return new Response(response.body, { status: 404, statusText: 'Not Found', headers: response.headers });
+  return new Response(response.body, {
+    status: 404,
+    statusText: 'Not Found',
+    headers: response.headers,
+  });
 }
 
 const { name, engineJs, viewportWidth, viewportHeight } = entry.data;
@@ -17,7 +21,7 @@ const translate = useTranslations(lang as 'en' | 'cs');
 
 // Fetch the game specific copies from the global translation dictionaries
 const trivia = translate(`games.${slug}.trivia`) as string;
-const controls = translate(`games.${slug}.controls`) as string[] || [];
+const controls = (translate(`games.${slug}.controls`) as string[]) || [];
 ---
 
 <Base lang={lang} title={`${name}`} description={trivia.substring(0, 160)}

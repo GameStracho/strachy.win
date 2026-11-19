@@ -1,7 +1,7 @@
 {
-    "title": "20 Games Challenge",
-    "description": "Vývoj her předěláním 20 klasických her pomocí Godot Engine.",
-    "about": "The 20 Games Challenge je o učení vývoje her přetvořením klasických videoher se zvyšující se složitostí. Účastním se této výzvy, abych zlepšil své dovednosti v tvorbě videoher a získal pevný základ znalostí pro budoucí projekty. Zvolil jsem Godot Engine pro jeho všestrannost a dostupnost online zdrojů, jako je oficiální dokumentace.",
-    "games": "Hry",
-    "projects": "Projekty"
+  "title": "20 Games Challenge",
+  "description": "Vývoj her předěláním 20 klasických her pomocí Godot Engine.",
+  "about": "The 20 Games Challenge je o učení vývoje her přetvořením klasických videoher se zvyšující se složitostí. Účastním se této výzvy, abych zlepšil své dovednosti v tvorbě videoher a získal pevný základ znalostí pro budoucí projekty. Zvolil jsem Godot Engine pro jeho všestrannost a dostupnost online zdrojů, jako je oficiální dokumentace.",
+  "games": "Hry",
+  "projects": "Projekty"
 }

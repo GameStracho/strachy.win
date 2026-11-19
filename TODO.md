@@ -1,6 +1,4 @@
 ## Projects page update
-- přidat automatické formátování kódu
-- opravit spouštění public profilu na RPI
 - přepsat detaily projektů a doplnit screenshoty
 
 ## Finalize Pong

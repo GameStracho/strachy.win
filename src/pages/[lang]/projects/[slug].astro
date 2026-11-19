@@ -1,17 +1,23 @@
 ---
-import Base from '../../../layouts/Base.astro';
-import TechBadge from '../../../components/tech-stack/Badge.astro';
-import Gallery from '../../../components/Gallery.astro';
-import Link from '../../../components/Link.astro'
 import { getCollection } from 'astro:content';
+import Gallery from '../../../components/Gallery.astro';
+import Link from '../../../components/Link.astro';
+import TechBadge from '../../../components/tech-stack/Badge.astro';
 import { useTranslations } from '../../../i18n/utils';
+import Base from '../../../layouts/Base.astro';
 
 const { lang = 'en', slug } = Astro.params;
-const project = (await getCollection('projects')).find((entry: { slug: string; }) => entry.slug === `${lang}/${slug}`);
+const project = (await getCollection('projects')).find(
+  (entry: { slug: string }) => entry.slug === `${lang}/${slug}`
+);
 
 if (!project) {
   const response = await Astro.rewrite(`/${lang}/404/`);
-  return new Response(response.body, { status: 404, statusText: 'Not Found', headers: response.headers });
+  return new Response(response.body, {
+    status: 404,
+    statusText: 'Not Found',
+    headers: response.headers,
+  });
 }
 
 const translate = useTranslations(lang as 'en' | 'cs');

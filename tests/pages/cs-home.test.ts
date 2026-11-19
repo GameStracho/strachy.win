@@ -1,6 +1,6 @@
-import { test, expect, beforeAll, afterAll } from 'bun:test';
-import { newPage, BASE_URL } from '../helpers';
+import { afterAll, beforeAll, expect, test } from 'bun:test';
 import type { Page } from 'playwright';
+import { BASE_URL, newPage } from '../helpers';
 
 let page: Page;
 

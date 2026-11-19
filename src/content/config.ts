@@ -24,7 +24,7 @@ const blogCollection = defineCollection({
     project: z.string(),
     postType: z.string(),
     tags: z.array(z.string()).default([]),
-  })
+  }),
 });
 
 const projectsCollection = defineCollection({
@@ -36,25 +36,37 @@ const projectsCollection = defineCollection({
     year: z.string(),
     isActive: z.boolean().default(false),
     order: z.number().int().default(0),
-    techStack: z.array(z.object({
-      name: z.string(),
-      icon: z.string().optional(),
-    })).default([]),
-    links: z.array(z.object({
-      label: z.string(),
-      url: z.string(),
-      indicator: z.string().optional(),
-      blank: z.boolean().default(false),
-    })).default([]),
-    screenshots: z.array(z.object({
-      src: z.string(),
-      alt: z.string().optional(),
-    })).default([]),
+    techStack: z
+      .array(
+        z.object({
+          name: z.string(),
+          icon: z.string().optional(),
+        })
+      )
+      .default([]),
+    links: z
+      .array(
+        z.object({
+          label: z.string(),
+          url: z.string(),
+          indicator: z.string().optional(),
+          blank: z.boolean().default(false),
+        })
+      )
+      .default([]),
+    screenshots: z
+      .array(
+        z.object({
+          src: z.string(),
+          alt: z.string().optional(),
+        })
+      )
+      .default([]),
   }),
 });
 
 export const collections = {
-  'games': gamesCollection,
-  'blog': blogCollection,
-  'projects': projectsCollection,
+  games: gamesCollection,
+  blog: blogCollection,
+  projects: projectsCollection,
 };

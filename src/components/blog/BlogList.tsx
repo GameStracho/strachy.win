@@ -1,8 +1,8 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useTranslations } from '../../i18n/utils';
-import SearchBar from '../SearchBar';
 import FilterButton from '../FilterButton';
 import MultiSelect from '../MultiSelect';
+import SearchBar from '../SearchBar';
 import Select from '../Select';
 
 type PostSummary = {
@@ -20,9 +20,9 @@ type PostSummary = {
 // Colored badge styles per post type — only post type gets color treatment
 const getPostTypeStyles = (postType: string) => {
   const type = postType.toLowerCase();
-  if (type === 'release')      return 'bg-green-600/15 text-green-400 border-green-500/40';
-  if (type === 'patch notes')  return 'bg-blue-500/15 text-blue-400 border-blue-500/40';
-  if (type === 'devlog')       return 'bg-purple-500/15 text-purple-400 border-purple-500/40';
+  if (type === 'release') return 'bg-green-600/15 text-green-400 border-green-500/40';
+  if (type === 'patch notes') return 'bg-blue-500/15 text-blue-400 border-blue-500/40';
+  if (type === 'devlog') return 'bg-purple-500/15 text-purple-400 border-purple-500/40';
   if (type === 'announcement') return 'bg-yellow-500/15 text-yellow-400 border-yellow-500/40';
   return 'bg-brand-bg-ternary text-brand-text-secondary border-transparent';
 };
@@ -48,7 +48,9 @@ export default function BlogList({ posts, lang }: { posts: PostSummary[]; lang: 
   const [sortOrder, setSortOrder] = useState<'newest' | 'oldest'>('newest');
 
   // Derive unique filter values from data
-  const allYears = Array.from(new Set(posts.map((p) => new Date(p.dateRaw).getFullYear().toString()))).sort((a, b) => Number(b) - Number(a));
+  const allYears = Array.from(
+    new Set(posts.map((p) => new Date(p.dateRaw).getFullYear().toString()))
+  ).sort((a, b) => Number(b) - Number(a));
   const allProjects = Array.from(new Set(posts.map((p) => p.project))).sort();
   const allPostTypes = Array.from(new Set(posts.map((p) => p.postType))).sort();
 
@@ -92,7 +94,15 @@ export default function BlogList({ posts, lang }: { posts: PostSummary[]; lang: 
     if (window.location.search !== newSearch) {
       window.history.replaceState(window.history.state, '', window.location.pathname + newSearch);
     }
-  }, [isInitialized, searchQuery, selectedYears, selectedProjects, selectedPostTypes, sortOrder, showFilters]);
+  }, [
+    isInitialized,
+    searchQuery,
+    selectedYears,
+    selectedProjects,
+    selectedPostTypes,
+    sortOrder,
+    showFilters,
+  ]);
 
   // --- FILTERING & SORTING --- //
   const filteredPosts = posts.filter((post) => {
@@ -123,7 +133,6 @@ export default function BlogList({ posts, lang }: { posts: PostSummary[]; lang: 
 
   return (
     <div className="max-w-4xl mx-auto py-8 px-4">
-
       {/* Search & Filter Bar */}
       <div className="flex items-center gap-2 mb-4">
         <SearchBar
@@ -144,10 +153,11 @@ export default function BlogList({ posts, lang }: { posts: PostSummary[]; lang: 
           <div className="absolute right-[15px] -top-[11px] w-0 h-0 border-l-[10px] border-l-transparent border-r-[10px] border-r-transparent border-b-[11px] border-b-brand-border-primary" />
           <div className="absolute right-[16px] -top-[9px] w-0 h-0 border-l-[9px] border-l-transparent border-r-[9px] border-r-transparent border-b-[10px] border-b-brand-bg-secondary z-10" />
           <div className="bg-brand-bg-secondary p-6 rounded-xl border border-brand-border-primary space-y-6">
-
             {/* Sort by date */}
             <div className="space-y-2">
-              <span className="text-xs font-bold uppercase tracking-wider text-brand-text-ternary">{translate('blog.filter-sort')}</span>
+              <span className="text-xs font-bold uppercase tracking-wider text-brand-text-ternary">
+                {translate('blog.filter-sort')}
+              </span>
               <div>
                 <Select
                   value={sortOrder}
@@ -162,7 +172,9 @@ export default function BlogList({ posts, lang }: { posts: PostSummary[]; lang: 
 
             {/* Projects Filter */}
             <div className="space-y-2">
-              <span className="text-xs font-bold uppercase tracking-wider text-brand-text-ternary">{translate('blog.filter-project')}</span>
+              <span className="text-xs font-bold uppercase tracking-wider text-brand-text-ternary">
+                {translate('blog.filter-project')}
+              </span>
               <MultiSelect
                 options={allProjects}
                 selectedValues={selectedProjects}
@@ -173,7 +185,9 @@ export default function BlogList({ posts, lang }: { posts: PostSummary[]; lang: 
 
             {/* Post Type Filter */}
             <div className="space-y-2">
-              <span className="text-xs font-bold uppercase tracking-wider text-brand-text-ternary">{translate('blog.filter-type')}</span>
+              <span className="text-xs font-bold uppercase tracking-wider text-brand-text-ternary">
+                {translate('blog.filter-type')}
+              </span>
               <MultiSelect
                 options={allPostTypes}
                 selectedValues={selectedPostTypes}
@@ -184,7 +198,9 @@ export default function BlogList({ posts, lang }: { posts: PostSummary[]; lang: 
 
             {/* Year Filter */}
             <div className="space-y-2">
-              <span className="text-xs font-bold uppercase tracking-wider text-brand-text-ternary">{translate('blog.filter-year')}</span>
+              <span className="text-xs font-bold uppercase tracking-wider text-brand-text-ternary">
+                {translate('blog.filter-year')}
+              </span>
               <MultiSelect
                 options={allYears}
                 selectedValues={selectedYears}
@@ -192,7 +208,6 @@ export default function BlogList({ posts, lang }: { posts: PostSummary[]; lang: 
                 allLabel={translate('blog.filter-all')}
               />
             </div>
-
           </div>
         </div>
       )}
@@ -209,7 +224,9 @@ export default function BlogList({ posts, lang }: { posts: PostSummary[]; lang: 
               {post.title}
             </h2>
             <p className="text-xs text-brand-text-ternary mb-3">{post.date}</p>
-            <p className="text-sm text-brand-text-secondary line-clamp-3 flex-1">{post.description}</p>
+            <p className="text-sm text-brand-text-secondary line-clamp-3 flex-1">
+              {post.description}
+            </p>
 
             {/* Tag badges — border-t separator like project card tech stack */}
             <div className="border-t border-brand-border-primary pt-4 mt-4 flex flex-wrap gap-1.5">
@@ -218,7 +235,9 @@ export default function BlogList({ posts, lang }: { posts: PostSummary[]; lang: 
                 {post.project}
               </span>
               {/* Post type badge — colored, same pill shape */}
-              <span className={`inline-flex items-center text-xs font-medium px-2 py-0.5 rounded-full border ${getPostTypeStyles(post.postType)}`}>
+              <span
+                className={`inline-flex items-center text-xs font-medium px-2 py-0.5 rounded-full border ${getPostTypeStyles(post.postType)}`}
+              >
                 {post.postType}
               </span>
               {/* Additional tags — same neutral pill as project */}

@@ -1,6 +1,6 @@
 ---
-import Base from '../../layouts/Base.astro';
 import { useTranslations } from '../../i18n/utils';
+import Base from '../../layouts/Base.astro';
 
 const { lang = 'en' } = Astro.params;
 const translate = useTranslations(lang as 'en' | 'cs');

@@ -1,5 +1,5 @@
-import { test, expect } from 'bun:test';
-import { newPage, BASE_URL } from './helpers';
+import { expect, test } from 'bun:test';
+import { BASE_URL, newPage } from './helpers';
 
 // Playwright is used for all redirect tests because it handles both
 // HTTP-level redirects (astro.config.mjs redirects) and meta-refresh

@@ -1,7 +1,7 @@
 ---
-import Nav from '../components/navbar/Nav.astro';
-import Footer from '../components/Footer.astro';
 import { ClientRouter, slide } from 'astro:transitions';
+import Footer from '../components/Footer.astro';
+import Nav from '../components/navbar/Nav.astro';
 import '../styles/global.css';
 
 interface Props {
@@ -14,15 +14,8 @@ interface Props {
   includeDescription?: boolean;
 }
 
-const {
-  lang,
-  title,
-  description,
-  backHref,
-  backLabel,
-  includeTitle,
-  includeDescription
-} = Astro.props;
+const { lang, title, description, backHref, backLabel, includeTitle, includeDescription } =
+  Astro.props;
 ---
 
 <!DOCTYPE html>

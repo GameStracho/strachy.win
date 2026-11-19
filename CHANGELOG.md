@@ -9,6 +9,7 @@
 - Hamburger menu to navbar for small screens
 - Automatic redirect from `/` to `/en` or `/cs` pages based on browser's `Accept-Language` header
 - Current year indicator to the footer
+- Linter and type checks to CI
 
 ### Changed
 - Renamed CI/CD pipeline stages

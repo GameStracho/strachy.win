@@ -1,5 +1,5 @@
-import { test, expect, describe } from 'bun:test';
-import { newPage, BASE_URL } from './helpers';
+import { describe, expect, test } from 'bun:test';
+import { BASE_URL, newPage } from './helpers';
 
 // ─── Dark mode ───────────────────────────────────────────────────────────────
 
@@ -9,7 +9,7 @@ describe('Dark mode', () => {
     try {
       await page.goto(`${BASE_URL}/en/`);
       const hasDark = await page.evaluate(() =>
-        document.documentElement.classList.contains('dark'),
+        document.documentElement.classList.contains('dark')
       );
       expect(hasDark).toBe(false);
     } finally {
@@ -23,7 +23,7 @@ describe('Dark mode', () => {
       await page.goto(`${BASE_URL}/en/`);
       await page.click('#theme-toggle');
       const hasDark = await page.evaluate(() =>
-        document.documentElement.classList.contains('dark'),
+        document.documentElement.classList.contains('dark')
       );
       const theme = await page.evaluate(() => localStorage.getItem('theme'));
       expect(hasDark).toBe(true);
@@ -40,7 +40,7 @@ describe('Dark mode', () => {
       await page.click('#theme-toggle');
       await page.click('#theme-toggle');
       const hasDark = await page.evaluate(() =>
-        document.documentElement.classList.contains('dark'),
+        document.documentElement.classList.contains('dark')
       );
       const theme = await page.evaluate(() => localStorage.getItem('theme'));
       expect(hasDark).toBe(false);
@@ -59,7 +59,7 @@ describe('Dark mode', () => {
       // Navigate to a different page; the inline init script must restore dark mode
       await page.goto(`${BASE_URL}/en/20-games-challenge/`);
       const hasDark = await page.evaluate(() =>
-        document.documentElement.classList.contains('dark'),
+        document.documentElement.classList.contains('dark')
       );
       expect(hasDark).toBe(true);
     } finally {
@@ -75,7 +75,9 @@ describe('Language switcher', () => {
     const page = await newPage();
     try {
       await page.goto(`${BASE_URL}${path}`);
-      expect(await page.locator('#language-switch').getAttribute('aria-checked')).toBe(expectedChecked);
+      expect(await page.locator('#language-switch').getAttribute('aria-checked')).toBe(
+        expectedChecked
+      );
     } finally {
       await page.context().close();
     }
@@ -115,7 +117,7 @@ describe('Dark mode toggle aria-label', () => {
     try {
       await page.goto(`${BASE_URL}/en/`);
       expect(await page.locator('#theme-toggle').getAttribute('aria-label')).toBe(
-        'Toggle dark mode',
+        'Toggle dark mode'
       );
     } finally {
       await page.context().close();
@@ -127,7 +129,7 @@ describe('Dark mode toggle aria-label', () => {
     try {
       await page.goto(`${BASE_URL}/cs/`);
       expect(await page.locator('#theme-toggle').getAttribute('aria-label')).toBe(
-        'Přepnout tmavý režim',
+        'Přepnout tmavý režim'
       );
     } finally {
       await page.context().close();

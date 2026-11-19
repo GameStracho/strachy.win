@@ -1,4 +1,4 @@
-import { test, expect, describe } from 'bun:test';
+import { describe, expect, test } from 'bun:test';
 import pong from '../src/content/games/pong.json';
 
 describe('pong.json schema', () => {

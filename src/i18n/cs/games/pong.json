@@ -1,6 +1,4 @@
 {
   "trivia": "Pong je jednou z prvních arkádových videoher, ve které hráči ovládají pálky na protilehlých stranách obrazovky v dvourozměrném stolním tenisu. Vydal ji Atari v roce 1972 a stala se první komerčně úspěšnou videohrou.",
-  "controls": ["W / S — pohyb hráče 1",
-    "↑ / ↓ — pohyb hráče 2"
-  ]
+  "controls": ["W / S — pohyb hráče 1", "↑ / ↓ — pohyb hráče 2"]
 }

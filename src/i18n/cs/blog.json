@@ -1,14 +1,14 @@
 {
-    "title": "Blog",
-    "description": "Důležitá upozornění o aktualizacích projektů",
-    "search": "Hledat články",
-    "not-found": "Nebyly nalezeny žádné příspěvky.",
-    "published": "Zveřejněno dne",
-    "filter-project": "Projekt",
-    "filter-type": "Typ příspěvku",
-    "filter-year": "Rok",
-    "filter-all": "Vše",
-    "filter-sort": "Řazení podle data",
-    "filter-sort-newest": "Nejnovější",
-    "filter-sort-oldest": "Nejstarší"
+  "title": "Blog",
+  "description": "Důležitá upozornění o aktualizacích projektů",
+  "search": "Hledat články",
+  "not-found": "Nebyly nalezeny žádné příspěvky.",
+  "published": "Zveřejněno dne",
+  "filter-project": "Projekt",
+  "filter-type": "Typ příspěvku",
+  "filter-year": "Rok",
+  "filter-all": "Vše",
+  "filter-sort": "Řazení podle data",
+  "filter-sort-newest": "Nejnovější",
+  "filter-sort-oldest": "Nejstarší"
 }

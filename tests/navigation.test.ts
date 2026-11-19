@@ -1,6 +1,6 @@
-import { test, expect, beforeAll, afterAll } from 'bun:test';
-import { newPage, BASE_URL } from './helpers';
+import { afterAll, beforeAll, expect, test } from 'bun:test';
 import type { Page } from 'playwright';
+import { BASE_URL, newPage } from './helpers';
 
 // A single shared page is used for the entire navigation suite.
 // Each test picks up where the previous left off, simulating a real user session.

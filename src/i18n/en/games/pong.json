@@ -1,7 +1,4 @@
 {
   "trivia": "Pong is one of the earliest arcade video games, featuring two-dimensional table tennis where players control paddles on opposing sides of the screen. It was released by Atari in 1972 and became the first commercially successful video game.",
-  "controls": [
-    "W / S — player 1 movement", 
-    "↑ / ↓ — player 2 movement"
-  ]
+  "controls": ["W / S — player 1 movement", "↑ / ↓ — player 2 movement"]
 }

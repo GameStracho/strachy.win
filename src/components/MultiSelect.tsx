@@ -1,4 +1,4 @@
-import React from 'react';
+import type React from 'react';
 
 type MultiSelectProps = {
   options: string[];
@@ -21,7 +21,7 @@ export default function MultiSelect({
 
     onChange(
       selectedValues.includes(value)
-        ? selectedValues.filter(selectedValue => selectedValue !== value)
+        ? selectedValues.filter((selectedValue) => selectedValue !== value)
         : [...selectedValues, value]
     );
   };
@@ -42,7 +42,7 @@ export default function MultiSelect({
       >
         {allLabel}
       </button>
-      {options.map(option => (
+      {options.map((option) => (
         <button
           key={option}
           type="button"

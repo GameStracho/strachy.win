@@ -1,13 +1,12 @@
 ---
-import Base from '../../../layouts/Base.astro';
 import GamesList from '../../../components/finished-games/GameList.tsx';
 import gamesData from '../../../data/finished-games.json';
 import { useTranslations } from '../../../i18n/utils';
+import Base from '../../../layouts/Base.astro';
 
 const { lang = 'en' } = Astro.params;
 
 const translate = useTranslations(lang as 'en' | 'cs');
-
 ---
 
 <Base lang={lang} title={translate('finished-games.title')} description={translate('finished-games.description')} includeTitle includeDescription>

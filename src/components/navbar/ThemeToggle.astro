@@ -5,7 +5,7 @@ interface Props {
   lang: 'en' | 'cs';
 }
 
-const { lang} = Astro.props;
+const { lang } = Astro.props;
 const translate = useTranslations(lang);
 ---
 <button id="theme-toggle" onclick="toggleTheme()"

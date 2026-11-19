@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { expect, test } from '@playwright/test';
 
 // ---------------------------------------------------------------------------
 // Helper: fetch a URL without following redirects and return the response.
@@ -40,7 +40,9 @@ test.describe('Language auto-redirect from /', () => {
     await context.close();
   });
 
-  test('redirects to /cs/ when Accept-Language prefers cs over en (bare locale)', async ({ browser }) => {
+  test('redirects to /cs/ when Accept-Language prefers cs over en (bare locale)', async ({
+    browser,
+  }) => {
     const context = await browser.newContext({ locale: 'cs' });
     const page = await context.newPage();
     await page.goto('/');
