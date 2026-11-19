@@ -1,33 +1,28 @@
 ---
-import { getCollection } from 'astro:content';
 import type { CollectionEntry } from 'astro:content';
-import Base from '../../../layouts/Base.astro';
-import GameListRow from '../../../components/GameListRow.astro';
+import { getCollection } from 'astro:content';
+import GameListRow from '../../../components/games/GameList.astro';
 import { useTranslations } from '../../../i18n/utils';
-
-// Tell Astro which languages to generate for this page template
-export function getStaticPaths() {
-  return [
-    { params: { lang: 'en' } },
-    { params: { lang: 'cs' } },
-  ];
-}
+import Base from '../../../layouts/Base.astro';
 
 // Get the current language from the URL path
-const { lang } = Astro.params;
+const { lang = 'en' } = Astro.params;
 
 // Initialize translation function
 const translate = useTranslations(lang as 'en' | 'cs');
 
-const games = (await getCollection('games')).sort((a: { data: { number: number; }; }, b: { data: { number: number; }; }) => a.data.number - b.data.number);
+const games = (await getCollection('games')).sort(
+  (a: { data: { number: number } }, b: { data: { number: number } }) =>
+    a.data.number - b.data.number
+);
 ---
 <Base lang={lang} title={translate('20-games-challenge.title')} description={translate('20-games-challenge.description')}
-  backHref={`/${lang}/`} backLabel={translate('20-games-challenge.projects')}>
+  backHref={`/${lang}/`} backLabel={translate('20-games-challenge.projects')} includeTitle>
   <div class="text-center">
-    <p class="text-gray-600 dark:text-gray-400 text-lg max-w-2xl mx-auto">{translate('20-games-challenge.about')}</p>
+    <p class="text-brand-text-secondary text-lg max-w-2xl mx-auto">{translate('20-games-challenge.about')}</p>
   </div>
   <section class="max-w-lg mx-auto pt-8">
-    <h2 class="text-xl font-semibold text-gray-700 dark:text-gray-100 mb-4">{translate('20-games-challenge.games')}</h2>
+    <h2 class="text-xl font-semibold text-brand-text-secondary mb-4">{translate('20-games-challenge.games')}</h2>
     <ul class="space-y-2">
       {games.map((game: CollectionEntry<'games'>) => (
         <GameListRow

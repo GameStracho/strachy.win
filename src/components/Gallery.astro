@@ -1,0 +1,615 @@
+---
+import { useTranslations } from '../i18n/utils';
+
+interface Props {
+  lang: string;
+}
+
+const { lang } = Astro.props;
+const translate = useTranslations(lang as 'en' | 'cs');
+---
+
+<blog-gallery
+  data-t-prev={translate('components.gallery.prev')}
+  data-t-next={translate('components.gallery.next')}
+  data-t-go-to-slide={translate('components.gallery.go-to-slide')}
+  data-t-click-to-view={translate('components.gallery.click-to-view')}
+  data-t-close={translate('components.gallery.close')}
+></blog-gallery>
+
+<script>
+  export interface GalleryImage {
+    src: string;
+    alt: string;
+  }
+
+  interface Translations {
+    prev: string;
+    next: string;
+    goToSlide: string;
+    clickToView: string;
+    close: string;
+  }
+
+  let activeModals: Array<() => void> = [];
+
+  export function cleanupBlogGalleries() {
+    activeModals.forEach(close => close());
+    activeModals = [];
+  }
+
+  function escapeHtml(s: string): string {
+    return s
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#039;');
+  }
+
+  function isImageListItem(li: Element): boolean {
+    const imgs = li.querySelectorAll('img');
+    if (imgs.length === 0) return false;
+    const clone = li.cloneNode(true) as HTMLElement;
+    clone.querySelectorAll('img').forEach(img => img.remove());
+    return (clone.textContent || '').trim() === '';
+  }
+
+  function extractImages(items: Element[]): GalleryImage[] {
+    return items.flatMap(li =>
+      Array.from(li.querySelectorAll('img')).map(img => {
+        let src = img.getAttribute('src') || (img as HTMLImageElement).src || '';
+        if (
+          !src.startsWith('/') &&
+          !src.startsWith('http://') &&
+          !src.startsWith('https://') &&
+          !src.startsWith('data:')
+        ) {
+          src = '/' + src;
+        }
+        return { src, alt: img.getAttribute('alt') || '' };
+      })
+    );
+  }
+
+  // ═══════════════════════════════════════════════════════════════════════════
+  // createGallery
+  // ═══════════════════════════════════════════════════════════════════════════
+  function createGallery(images: GalleryImage[], t: Translations): HTMLElement {
+    const WIN = 4; // max thumbnails visible at once
+    const numWins = Math.ceil(images.length / WIN);
+    const hasThumbs = images.length > 1;
+    const hasNav = images.length > WIN;
+
+    // ── State ──────────────────────────────────────────────────────────────
+    let selIdx = 0;    // currently selected image index
+    let winStart = 0;  // first index of visible thumbnail window
+    let thumbRow: HTMLElement | null = null; // currently rendered thumbnail row
+    let slideLocked = false; // prevents overlapping slide animations
+
+    // ── Root wrapper ───────────────────────────────────────────────────────
+    const wrap = document.createElement('div');
+    wrap.className = 'my-8 not-prose w-full';
+
+    // ══════════════════════════════════════════════════════════════════════
+    // MAIN IMAGE AREA
+    // ══════════════════════════════════════════════════════════════════════
+    const mainBox = document.createElement('div');
+    mainBox.className =
+      'relative mx-auto aspect-video overflow-hidden group cursor-pointer ' +
+      (hasThumbs ? 'rounded-t-xl' : 'rounded-xl') +
+      ' border border-brand-border-primary bg-brand-bg-primary hover:border-brand-border-accent hover:scale-[1.02] transition-all duration-200';
+    wrap.appendChild(mainBox);
+
+    // Two image layers for cross-fade; we alternate which is "front"
+    function makeLayer(src: string, alt: string, opacity: number): HTMLImageElement {
+      const el = document.createElement('img');
+      el.className =
+        'absolute left-1/2 top-1/2 h-auto w-auto max-h-full max-w-full -translate-x-1/2 -translate-y-1/2 object-contain transition-opacity duration-300';
+      el.style.opacity = String(opacity);
+      el.loading = 'lazy';
+      el.src = src;
+      el.alt = alt;
+      return el;
+    }
+
+    let front = makeLayer(images[0].src, images[0].alt, 1);
+    let back  = makeLayer('', '', 0);
+    mainBox.appendChild(front);
+    mainBox.appendChild(back);
+
+    // Hover overlay — magnify icon
+    const hoverOvr = document.createElement('div');
+    hoverOvr.className =
+      'pointer-events-none absolute inset-0 bg-black/0 group-hover:bg-black/20 ' +
+      'transition-colors flex items-center justify-center';
+    hoverOvr.innerHTML =
+      '<svg class="h-8 w-8 text-brand-text-accent-hover opacity-0 group-hover:opacity-100 transition-opacity drop-shadow-lg"' +
+      ' fill="none" stroke="currentColor" viewBox="0 0 24 24">' +
+      '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"' +
+      ' d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7" /></svg>';
+    mainBox.appendChild(hoverOvr);
+
+    // Alt-text caption at the bottom of the main image
+    const capWrap = document.createElement('div');
+    capWrap.className =
+      'pointer-events-none absolute inset-x-0 bottom-0 ' +
+      'bg-gradient-to-t from-black/70 via-black/30 to-transparent px-3 pb-2 pt-8';
+    const capTxt = document.createElement('p');
+    capTxt.className = 'text-sm font-medium text-white truncate';
+    capWrap.appendChild(capTxt);
+    mainBox.appendChild(capWrap);
+
+    function syncCaption() {
+      const alt = images[selIdx].alt;
+      capTxt.textContent = alt;
+      capWrap.style.display = alt ? '' : 'none';
+    }
+    syncCaption();
+
+    mainBox.addEventListener('click', () => openModal(selIdx));
+
+    // ══════════════════════════════════════════════════════════════════════
+    // THUMBNAIL STRIP  (omitted for single image)
+    // ══════════════════════════════════════════════════════════════════════
+    let thumbClip: HTMLElement | null = null;
+    let dotsCon: HTMLElement | null = null;
+
+    if (hasThumbs) {
+      const strip = document.createElement('div');
+      strip.className = 'flex items-center gap-1 mt-2 mx-auto';
+      wrap.appendChild(strip);
+
+      if (hasNav) strip.appendChild(makeArrowBtn('left',  t.prev, () => shiftWindow('prev')));
+
+      thumbClip = document.createElement('div');
+      thumbClip.className = 'relative flex-1 overflow-hidden';
+      // Keep the clip's height stable while both animated rows are absolutely positioned.
+      thumbClip.style.aspectRatio = '64 / 9';
+      strip.appendChild(thumbClip);
+
+      if (hasNav) strip.appendChild(makeArrowBtn('right', t.next, () => shiftWindow('next')));
+
+      // Dots — one per window of three
+      if (hasNav) {
+        dotsCon = document.createElement('div');
+        dotsCon.className = 'flex justify-center items-center gap-1.5 mt-2';
+        wrap.appendChild(dotsCon);
+
+        for (let i = 0; i < numWins; i++) {
+          const dot = document.createElement('button');
+          dot.type = 'button';
+          dot.setAttribute('data-dot', String(i));
+          dot.setAttribute('aria-label', `${t.goToSlide} ${i + 1}`);
+          dot.className = dotCls(i === 0);
+          dot.addEventListener('click', () => {
+            const ns = i * WIN;
+            if (ns === winStart) return;
+            const dir = ns > winStart ? 'fwd' : 'bwd';
+            winStart = ns;
+            renderThumbs(dir);
+            syncDots();
+          });
+          dotsCon.appendChild(dot);
+        }
+      }
+
+      renderThumbs('none'); // initial render
+    }
+
+    // ══════════════════════════════════════════════════════════════════════
+    // HELPER FUNCTIONS
+    // ══════════════════════════════════════════════════════════════════════
+
+    function makeArrowBtn(
+      dir: 'left' | 'right',
+      label: string,
+      onClick: () => void
+    ): HTMLButtonElement {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.setAttribute('aria-label', label);
+      btn.className =
+        'flex-shrink-0 flex h-10 w-10 items-center justify-center rounded-full ' +
+        'bg-brand-bg-secondary text-brand-text-secondary border border-brand-border-primary shadow-sm ' +
+        'hover:bg-brand-bg-ternary hover:text-brand-text-accent-hover hover:border-brand-border-accent ' +
+        'transition-all cursor-pointer';
+      btn.innerHTML =
+        dir === 'left'
+          ? '<svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" /></svg>'
+          : '<svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>';
+      btn.addEventListener('click', onClick);
+      return btn;
+    }
+
+    /** Shift the thumbnail window by one group of WIN */
+    function shiftWindow(dir: 'prev' | 'next') {
+      if (slideLocked) return;
+      if (dir === 'prev') {
+        winStart = winStart === 0 ? (numWins - 1) * WIN : winStart - WIN;
+      } else {
+        winStart = winStart >= (numWins - 1) * WIN ? 0 : winStart + WIN;
+      }
+      renderThumbs(dir === 'next' ? 'fwd' : 'bwd');
+      syncDots();
+    }
+
+    function dotCls(active: boolean): string {
+      return (
+        'h-1.5 rounded-full cursor-pointer transition-all duration-300 ' +
+        (active
+          ? 'w-6 bg-brand-bg-accent'
+          : 'w-1.5 bg-brand-bg-secondary hover:bg-brand-bg-accent')
+      );
+    }
+
+    function syncDots() {
+      if (!dotsCon) return;
+      dotsCon.querySelectorAll<HTMLElement>('[data-dot]').forEach(dot => {
+        const active = parseInt(dot.getAttribute('data-dot')!) * WIN === winStart;
+        dot.className = dotCls(active);
+      });
+    }
+
+    /**
+     * Render a row of thumbnails for the current winStart.
+     * dir controls the slide-in direction; 'none' = instant replace.
+     */
+    function renderThumbs(dir: 'fwd' | 'bwd' | 'none') {
+      if (!thumbClip) return;
+      if (slideLocked && dir !== 'none') return;
+
+      const row = document.createElement('div');
+      row.className = 'grid grid-cols-4 gap-1 w-full';
+
+      images.slice(winStart, winStart + WIN).forEach((img, i) => {
+        const idx = winStart + i;
+        const sel = idx === selIdx;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.setAttribute('data-tidx', String(idx));
+        btn.className =
+          'relative min-w-0 scale-90 aspect-video overflow-hidden rounded-lg border-2 ' +
+          'transition-colors cursor-pointer bg-brand-bg-ternary hover:border-brand-border-accent-hover ' +
+          (sel ? 'border-brand-border-accent-hover' : 'border-brand-border-primary');
+
+        const imgEl = document.createElement('img');
+        imgEl.className = 'absolute inset-0 w-full h-full object-cover';
+        imgEl.src = img.src;
+        imgEl.alt = img.alt;
+        imgEl.loading = 'lazy';
+        btn.appendChild(imgEl);
+
+        btn.addEventListener('click', () => {
+          if (idx !== selIdx) selectImage(idx);
+        });
+        row.appendChild(btn);
+      });
+
+      // Instant replace (first render or programmatic jump)
+      if (!thumbRow || dir === 'none') {
+        thumbClip.innerHTML = '';
+        thumbClip.appendChild(row);
+        thumbRow = row;
+        return;
+      }
+
+      // ── Slide animation ──────────────────────────────────────────────
+      slideLocked = true;
+      const inFrom = dir === 'fwd' ? '100%' : '-100%';
+      const outTo  = dir === 'fwd' ? '-100%' : '100%';
+
+      // Incoming row: starts off-screen
+      row.style.cssText =
+        `position:absolute;inset:0;transform:translateX(${inFrom});will-change:transform;`;
+      thumbClip.appendChild(row);
+
+      // Outgoing row: fix it in place so it can slide out
+      const leaving = thumbRow;
+      leaving.style.cssText = 'position:absolute;inset:0;will-change:transform;';
+      thumbRow = row;
+
+      requestAnimationFrame(() =>
+        requestAnimationFrame(() => {
+          row.style.transition     = 'transform 0.3s ease';
+          leaving.style.transition = 'transform 0.3s ease';
+          row.style.transform      = 'translateX(0)';
+          leaving.style.transform  = `translateX(${outTo})`;
+
+          setTimeout(() => {
+            leaving.remove();
+            // Restore incoming row to normal flow
+            row.style.cssText  = '';
+            row.className = 'grid grid-cols-4 gap-1 w-full';
+            slideLocked = false;
+          }, 320);
+        })
+      );
+    }
+
+    /** Update border highlight on the currently rendered thumbnail row */
+    function syncThumbHighlights() {
+      if (!thumbRow) return;
+      thumbRow.querySelectorAll<HTMLElement>('[data-tidx]').forEach(btn => {
+        const isSel = parseInt(btn.getAttribute('data-tidx')!) === selIdx;
+        btn.classList.toggle('border-brand-border-accent-hover', isSel);
+        btn.classList.toggle('border-brand-border-primary', !isSel);
+      });
+    }
+
+    /**
+     * Select an image: cross-fade the main view and keep the thumbnail
+     * window in sync so the selected thumbnail is always visible.
+     */
+    function selectImage(idx: number, animate = true) {
+      if (idx === selIdx) {
+        syncThumbHighlights();
+        return;
+      }
+      selIdx = idx;
+
+      // Cross-fade main image
+      if (animate) {
+        back.src = images[idx].src;
+        back.alt = images[idx].alt;
+        void back.offsetWidth; // force reflow so transition fires
+        back.style.opacity  = '1';
+        front.style.opacity = '0';
+        [front, back] = [back, front]; // swap roles
+      } else {
+        front.src = images[idx].src;
+        front.alt = images[idx].alt;
+      }
+      syncCaption();
+
+      // Bring the thumbnail window to the window containing the selected image
+      const targetWin = Math.floor(idx / WIN) * WIN;
+      if (targetWin !== winStart) {
+        const dir = targetWin > winStart ? 'fwd' : 'bwd';
+        winStart = targetWin;
+        renderThumbs(dir); // renderThumbs uses current selIdx for highlight
+        syncDots();
+      } else {
+        syncThumbHighlights();
+      }
+    }
+
+    // ══════════════════════════════════════════════════════════════════════
+    // FULLSCREEN MODAL
+    // ══════════════════════════════════════════════════════════════════════
+    function openModal(initIdx: number) {
+      let mIdx = initIdx;
+      let mTransitioning = false;
+
+      // Overlay — fades in via background-color transition
+      const overlay = document.createElement('div');
+      overlay.className =
+        'fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-8 select-none';
+      overlay.style.cssText =
+        'background-color:rgba(0,0,0,0);backdrop-filter:blur(0px);' +
+        'transition:background-color 0.3s ease,backdrop-filter 0.3s ease;';
+
+      const savedOverflow = document.body.style.overflow;
+      document.body.style.overflow = 'hidden';
+
+      function close() {
+        overlay.style.backgroundColor = 'rgba(0,0,0,0)';
+        overlay.style.backdropFilter  = 'blur(0px)';
+        imgBox.style.transform = 'translateY(100%)';
+        setTimeout(() => {
+          document.body.style.overflow = savedOverflow;
+          window.removeEventListener('keydown', onKey);
+          overlay.remove();
+          const i = activeModals.indexOf(close);
+          if (i !== -1) activeModals.splice(i, 1);
+        }, 300);
+      }
+      activeModals.push(close);
+
+      // Trigger fade-in on next frame
+      requestAnimationFrame(() =>
+        requestAnimationFrame(() => {
+          overlay.style.backgroundColor = 'rgba(0,0,0,0.9)';
+          overlay.style.backdropFilter  = 'blur(4px)';
+        })
+      );
+
+      overlay.addEventListener('click', e => {
+        if (e.target === overlay) close();
+      });
+      document.body.appendChild(overlay);
+
+      // ── Close button ───────────────────────────────────────────────────
+      const closeBtn = document.createElement('button');
+      closeBtn.type = 'button';
+      closeBtn.setAttribute('aria-label', t.close);
+      closeBtn.className =
+        'absolute top-4 right-4 sm:top-6 sm:right-6 z-10 flex items-center gap-2 ' +
+        'px-4 py-2 rounded-full bg-white/10 text-white text-sm font-medium ' +
+        'border border-white/20 transition-all shadow-lg cursor-pointer hover:border-brand-border-accent-hover hover:text-brand-text-accent-hover hover:bg-brand-bg-ternary ';
+      closeBtn.innerHTML =
+        '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">' +
+        '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>' +
+        `<span>${escapeHtml(t.close)}</span>`;
+      closeBtn.addEventListener('click', close);
+      overlay.appendChild(closeBtn);
+
+      // ── Image + meta ───────────────────────────────────────────────────
+      const imgBox = document.createElement('div');
+      imgBox.className = 'flex flex-col items-center max-w-full max-h-full';
+      imgBox.style.cssText =
+        'transform:translateY(100%);transition:transform 0.3s ease;';
+      imgBox.addEventListener('click', e => e.stopPropagation());
+      overlay.appendChild(imgBox);
+
+      const mImg = document.createElement('img');
+      mImg.className =
+        'max-h-[80vh] max-w-[85vw] w-auto h-auto object-contain rounded-lg shadow-2xl ' +
+        'transition-transform duration-300 ease-out';
+      mImg.src = images[mIdx].src;
+      mImg.alt = images[mIdx].alt;
+      imgBox.appendChild(mImg);
+
+      const mCap = document.createElement('p');
+      mCap.className =
+        'mt-4 text-white/90 text-sm sm:text-base font-medium text-center max-w-xl';
+      imgBox.appendChild(mCap);
+
+      const mCtr = document.createElement('p');
+      mCtr.className = 'mt-1 text-white/50 text-xs text-center';
+      imgBox.appendChild(mCtr);
+
+      requestAnimationFrame(() => {
+        imgBox.style.transform = 'translateY(0)';
+      });
+
+      function syncModalMeta() {
+        const img = images[mIdx];
+        mCap.textContent   = img.alt || '';
+        mCap.style.display = img.alt ? '' : 'none';
+        mCtr.textContent   = images.length > 1 ? `${mIdx + 1} / ${images.length}` : '';
+        mCtr.style.display = images.length > 1 ? '' : 'none';
+      }
+      syncModalMeta();
+
+      /** Slide to another image inside the modal */
+      function gotoModal(newIdx: number) {
+        if (mTransitioning) return;
+        if (newIdx === mIdx) return;
+        mTransitioning = true;
+        const direction = newIdx > mIdx ? 1 : -1;
+        mImg.style.transform = `translateX(${direction * -100}%)`;
+        setTimeout(() => {
+          mIdx = newIdx;
+          mImg.src = images[mIdx].src;
+          mImg.alt = images[mIdx].alt;
+          mImg.style.transition = 'none';
+          mImg.style.transform = `translateX(${direction * 100}%)`;
+          void mImg.offsetWidth;
+          mImg.style.transition = '';
+          requestAnimationFrame(() => {
+            mImg.style.transform = 'translateX(0)';
+          });
+          syncModalMeta();
+          selectImage(mIdx, true); // also updates gallery + thumbnails
+          setTimeout(() => {
+            mTransitioning = false;
+          }, 300);
+        }, 300);
+      }
+
+      function onKey(e: KeyboardEvent) {
+        if (e.key === 'Escape')      close();
+        else if (e.key === 'ArrowLeft')  gotoModal((mIdx - 1 + images.length) % images.length);
+        else if (e.key === 'ArrowRight') gotoModal((mIdx + 1) % images.length);
+      }
+      window.addEventListener('keydown', onKey);
+
+      // ── Modal nav arrows ───────────────────────────────────────────────
+      if (images.length > 1) {
+        const makeModalNavBtn = (left: boolean): HTMLButtonElement => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.setAttribute('aria-label', left ? t.prev : t.next);
+          btn.className =
+            'absolute top-1/2 -translate-y-1/2 z-10 flex h-12 w-12 items-center justify-center ' +
+            'rounded-full bg-white/10 hover:bg-white/20 text-white border border-white/20 ' +
+            'transition-all shadow-lg cursor-pointer hover:bg-brand-bg-ternary hover:text-brand-text-accent-hover hover:border-brand-border-accent ' +
+            (left ? 'left-3 sm:left-6' : 'right-3 sm:right-6');
+          btn.innerHTML = left
+            ? '<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" /></svg>'
+            : '<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>';
+          btn.addEventListener('click', e => {
+            e.stopPropagation();
+            gotoModal(
+              left
+                ? (mIdx - 1 + images.length) % images.length
+                : (mIdx + 1) % images.length
+            );
+          });
+          return btn;
+        };
+
+        overlay.appendChild(makeModalNavBtn(true));
+        overlay.appendChild(makeModalNavBtn(false));
+      }
+    }
+
+    return wrap;
+  }
+
+  // ═══════════════════════════════════════════════════════════════════════════
+  // Gallery detection & initialisation
+  // ═══════════════════════════════════════════════════════════════════════════
+  function readTranslations(el: Element): Translations {
+    return {
+      prev:       el.getAttribute('data-t-prev')         || 'Previous image',
+      next:       el.getAttribute('data-t-next')         || 'Next image',
+      goToSlide:  el.getAttribute('data-t-go-to-slide')  || 'Go to slide',
+      clickToView:el.getAttribute('data-t-click-to-view')|| 'Click to view',
+      close:      el.getAttribute('data-t-close')        || 'Close',
+    };
+  }
+
+  let initializedOnArticle: Element | null = null;
+
+  function initBlogGalleries() {
+    const galleryEl = document.querySelector('blog-gallery');
+    const article   = document.querySelector('article');
+    if (!article || !galleryEl) return;
+
+    if (article === initializedOnArticle && article.querySelector('.blog-gallery-installed')) {
+      return;
+    }
+
+    cleanupBlogGalleries();
+    initializedOnArticle = article;
+
+    const t = readTranslations(galleryEl);
+
+    Array.from(article.querySelectorAll('ul, ol')).forEach(list => {
+      const items = Array.from(list.children);
+      if (items.length === 0) return;
+
+      // Case 1: entire list is image items → replace list with gallery
+      if (items.every(isImageListItem)) {
+        const gallery = createGallery(extractImages(items), t);
+        gallery.classList.add('blog-gallery-installed');
+        list.parentNode?.replaceChild(gallery, list);
+        return;
+      }
+
+      // Case 2: consecutive runs of image items within a mixed list
+      const runs: Element[][] = [];
+      let run: Element[] = [];
+      items.forEach(item => {
+        if (isImageListItem(item)) {
+          run.push(item);
+        } else {
+          if (run.length > 0) { runs.push(run); run = []; }
+        }
+      });
+      if (run.length > 0) runs.push(run);
+
+      runs.forEach(r => {
+        const gallery = createGallery(extractImages(r), t);
+        gallery.classList.add('blog-gallery-installed');
+        if (list.nextSibling) {
+          list.parentNode?.insertBefore(gallery, list.nextSibling);
+        } else {
+          list.parentNode?.appendChild(gallery);
+        }
+        r.forEach(li => li.remove());
+      });
+
+      if (list.children.length === 0) list.remove();
+    });
+  }
+
+  initBlogGalleries();
+  document.addEventListener('astro:after-swap', () => {
+    initializedOnArticle = null;
+    initBlogGalleries();
+  });
+</script>

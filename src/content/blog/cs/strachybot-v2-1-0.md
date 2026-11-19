@@ -1,7 +1,10 @@
 ---
 title: "🤖 StrachyBot - Songless"
-description: "StrachyBot 2.1.0 - Poznámky k aktualizaci"
+description: "Do StrachyBota přibyla nová hra Songless — hádejte písničku do 6 pokusů v 5 hudebních kategoriích s přes 1 600 dostupnými písničkami."
 date: 2026-09-01
+project: "StrachyBot"
+postType: "Patch Notes"
+tags: ["v2.1.0"]
 ---
 
 Po spoustě času stráveném hraním Terrarie jsem konečně do StrachyBota přidal novou hru `Songless` - hádání písničky do 6 pokusů.
@@ -16,3 +19,7 @@ Po spoustě času stráveném hraním Terrarie jsem konečně do StrachyBota př
 - Jednou za týden se automaticky skenuje 33 Deezer playlistů a všechny nově nalezené písničky se přidávají do seznamu dostupných písniček.
 
 Kdybyste měli nápady na zlepšení nebo byste našli nějaké chyby, neváhejte mi napsat 😉.
+
+### Ukázky
+- ![Nová hra Songless](/images/strachybot-v2-1-0/songless-demo.png)
+- ![Výběr písničky k hádání](/images/strachybot-v2-1-0/songless-guess-demo.png)

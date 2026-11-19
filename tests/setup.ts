@@ -1,6 +1,6 @@
-import { beforeAll, afterAll } from 'bun:test';
+import { afterAll, beforeAll } from 'bun:test';
 import { chromium } from 'playwright';
-import { BASE_URL, _setBrowser, _closeBrowser } from './helpers';
+import { _closeBrowser, _setBrowser, BASE_URL } from './helpers';
 
 const projectRoot = new URL('..', import.meta.url).pathname;
 let _server: ReturnType<typeof Bun.spawn> | null = null;
@@ -20,8 +20,8 @@ beforeAll(async () => {
     try {
       const res = await fetch(`${BASE_URL}/en/`);
       if (res.ok) {
-          ready = true;
-          break;
+        ready = true;
+        break;
       }
     } catch {
       // server not yet accepting connections
@@ -29,8 +29,7 @@ beforeAll(async () => {
     await Bun.sleep(200);
   }
 
-  if (!ready)
-      throw new Error('Preview server did not become ready within 20s');
+  if (!ready) throw new Error('Preview server did not become ready within 20s');
 
   _setBrowser(await chromium.launch());
 }, 30_000);

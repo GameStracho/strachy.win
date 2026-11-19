@@ -1,17 +1,4 @@
 {
   "title": "strachy.win",
-  "description": "Personal project hub",
-  "projects-header": "My Projects",
-  "projects-description": "A collection of my personal and academic projects.",
-  "repository": "Repository",
-  "website": "Website",
-  "tournament-manager.description": "Desktop app for managing ice-hockey tournaments with automated match generation.",
-  "golfmania.description": "A 3D mini-golf game with physics-based ball movement, dynamic lighting, fog, and post-processing.",
-  "sv-comp.description": "Web application and CLI scripts for loading, evaluating, and visualizing results from the International Competition on Software Verification.",
-  "stiplog.description": "Management system for grants and scholarships administration - 4 member team project.",
-  "stiplog.student": "Student Portal",
-  "stiplog.admin": "Admin Console",
-  "stiplog.mail": "Mail",
-  "20-games-challenge.description": "A guided challenge to learn game development by remaking 20 classic games with increasing complexity using Godot Engine.",
-  "20-games-challenge.overview": "Overview"
+  "description": "Personal hub"
 }

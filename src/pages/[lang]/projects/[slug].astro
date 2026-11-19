@@ -1,0 +1,101 @@
+---
+import { getCollection } from 'astro:content';
+import Gallery from '../../../components/Gallery.astro';
+import Link from '../../../components/Link.astro';
+import TechBadge from '../../../components/tech-stack/Badge.astro';
+import { useTranslations } from '../../../i18n/utils';
+import Base from '../../../layouts/Base.astro';
+
+const { lang = 'en', slug } = Astro.params;
+const project = (await getCollection('projects')).find(
+  (entry: { slug: string }) => entry.slug === `${lang}/${slug}`
+);
+
+if (!project) {
+  const response = await Astro.rewrite(`/${lang}/404/`);
+  return new Response(response.body, {
+    status: 404,
+    statusText: 'Not Found',
+    headers: response.headers,
+  });
+}
+
+const translate = useTranslations(lang as 'en' | 'cs');
+
+const { Content } = await project.render();
+---
+
+<Base
+  lang={lang}
+  title={project.data.title.substring(project.data.title.indexOf(' '))}
+  description={project.data.description}
+  backHref={`/${lang}/`}
+  backLabel={translate('projects.header')}
+>
+  <header class="px-4 text-left mb-8">
+    <div class="flex gap-4 mb-4 flex-wrap">
+      <h1 class="text-4xl font-bold text-brand-text-primary">{project.data.title}</h1>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <span class="inline-flex items-center text-sm font-medium px-2.5 py-0.5 rounded-full bg-brand-bg-secondary text-brand-text-secondary">
+          {project.data.year}
+        </span>
+        {project.data.isActive && (
+          <span class="inline-flex items-center text-sm font-medium px-2.5 py-0.5 rounded-full bg-brand-bg-accent text-brand-text-primary">
+            {translate('projects.active')}
+          </span>
+        )}
+      </div>
+    </div>
+
+    {project.data.longDescription && (
+      <p class="text-brand-text-secondary text-lg mb-6 leading-relaxed">
+        {project.data.longDescription}
+      </p>
+    )}
+
+    {project.data.links && project.data.links.length > 0 && (
+      <div class="mb-6">
+        <h2 class="text-xs font-semibold uppercase tracking-wider text-brand-text-ternary mb-2">
+          {translate('projects.links')}
+        </h2>
+        <div class="flex flex-wrap gap-2.5">
+          {project.data.links.map((link: { url: string; blank?: boolean; label: string; indicator?: string }) => (
+            <Link url={link.url} blank={link.blank} label={link.label} indicator={link.indicator} />
+          ))}
+        </div>
+      </div>
+    )}
+
+    {project.data.techStack && project.data.techStack.length > 0 && (
+      <div class="mb-6">
+        <h2 class="text-xs font-semibold uppercase tracking-wider text-brand-text-ternary mb-2">
+          {translate('projects.tech-stack')}
+        </h2>
+        <div class="flex flex-wrap gap-2">
+          {project.data.techStack.map((tech: { name: string; icon?: string }) => (
+            <TechBadge name={tech.name} size={26} class="bg-brand-bg-secondary text-sm" />
+          ))}
+        </div>
+      </div>
+    )}
+  </header>
+
+  <article class="max-w-3xl mx-auto py-6 px-4 prose dark:prose-invert lg:prose-lg max-w-none prose-a:text-brand-text-accent hover:prose-a:text-brand-text-accent-hover prose-code:bg-brand-bg-secondary prose-code:text-brand-text-accent">
+    <Content />
+
+    {project.data.screenshots && project.data.screenshots.length > 0 && (
+      <div>
+        <h3>{translate('projects.gallery')}</h3>
+        <ul>
+          {project.data.screenshots.map((img: { src: string; alt?: string }) => (
+            <li>
+              <img src={img.src} alt={img.alt || project.data.title} />
+            </li>
+          ))}
+        </ul>
+      </div>
+    )}
+  </article>
+
+  <Gallery lang={lang} />
+</Base>

@@ -1,7 +1,10 @@
 ---
 title: "🤖 StrachyBot se vrací"
-description: "StrachyBot 1.3.0 - Poznámky k aktualizaci"
+description: "Po 3,5 letech se StrachyBot vrací s kompletním přepsáním kódu, vylepšenými hrami hrami (Wordle a Piškvorky) a novou hrou Kvíz."
 date: 2026-08-10
+project: "StrachyBot"
+postType: "Patch Notes"
+tags: ["v1.3.0"]
 ---
 
 Po neuvěřitelných třech a půl letech se StrachyBot opět vrací, tentokrát mnohem lepší, spolehlivější a hlavně zábavnější.
@@ -28,3 +31,10 @@ Kdybyste měli nápady, co bych mohl přidat nebo upravit, neváhejte mi napsat.
 ### Kvíz (Trivia)
 - Nová vědomostní hra s výběrem otázek z 25 různých kategorií *(např. zeměpis, historie, obecné znalosti, sport, filmy, atd.)* a 3 úrovní obtížnosti *(lehká, střední, těžká)*
 - Tato hra nahradila starou mini-hru `Quote Guess`, kde šlo o hádání hlášek z anime
+
+### Ukázky
+
+- ![Aktualizovaná hra Wordle](/images/strachybot-v1-3-0/wordle-demo.png)
+- ![Aktualizovaná hra Piškvorky](/images/strachybot-v1-3-0/tic-tac-toe-demo.png)
+- ![Nová hra Kvíz](/images/strachybot-v1-3-0/trivia-demo.png)
+- ![Nový příkaz Info](/images/strachybot-v1-3-0/info-demo.png)

@@ -1,0 +1,17 @@
+---
+interface Props {
+  number: number;
+  name: string;
+  href: string;
+}
+const { number, name, href } = Astro.props;
+---
+<li>
+  <a href={href}
+    class="flex items-center justify-between px-4 py-3 bg-brand-bg-secondary hover:bg-brand-bg-ternary rounded-xl border border-brand-border-primary hover:shadow-sm transition-all duration-200 group">
+    <span class="text-md font-medium text-brand-text-secondary group-hover:text-brand-text-accent-hover transition-colors">
+      #{number} &ndash; {name}
+    </span>
+    <span class="text-brand-text-accent hover:text-brand-text-accent-hover text-sm font-mono">→</span>
+  </a>
+</li>

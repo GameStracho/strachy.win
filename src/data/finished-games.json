@@ -5,7 +5,7 @@
     "developer": "Rockstar Games",
     "platforms": ["PC", "Steam"],
     "coverUrl": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/12110/library_600x900.jpg?t=1634144465",
-    "firstFinishedYear": 2011,
+    "firstFinishedYear": 2014,
     "lastPlayedYear": 2020,
     "rank": 1,
     "hasAllAchievements": false,
@@ -117,7 +117,7 @@
       "Temná obtížnost se všemi vedlejšími úkoly",
       "Zaklínačský maraton (28. 6. 2018 - 28. 10. 2018)"
     ]
-  },  
+  },
   {
     "title": "Mad Max",
     "releaseYear": 2015,
@@ -364,14 +364,8 @@
     "rank": 28,
     "hasAllAchievements": true,
     "timesFinished": 5,
-    "additionalInfo": [
-      "All bosses defeated on NG+2",
-      "Finished with using only shields"
-    ],
-    "additionalInfoCs": [
-      "Všichni bossové poraženi na NG+2",
-      "Dohráno s používáním pouze štítů"
-    ]
+    "additionalInfo": ["All bosses defeated on NG+2", "Finished with using only shields"],
+    "additionalInfoCs": ["Všichni bossové poraženi na NG+2", "Dohráno s používáním pouze štítů"]
   },
   {
     "title": "Dark Souls: Prepare To Die Edition",
@@ -1205,14 +1199,8 @@
     "rank": 95,
     "hasAllAchievements": false,
     "timesFinished": 2,
-    "additionalInfo": [
-      "1x with Mion",
-      "1x with NmS"
-    ],
-    "additionalInfoCs": [
-      "1x s hráčem Mion",
-      "1x s hráčem NmS"
-    ]
+    "additionalInfo": ["1x with Mion", "1x with NmS"],
+    "additionalInfoCs": ["1x s hráčem Mion", "1x s hráčem NmS"]
   },
   {
     "title": "Shadow Warrior 2",
@@ -2124,8 +2112,8 @@
     "lastPlayedYear": 2026,
     "rank": 169,
     "hasAllAchievements": false,
-    "timesFinished": 2,
-    "additionalInfo": ["2x with NmS, Domzak94 and Cpt. John 22"],
-    "additionalInfoCs": ["2x s hráči Nms, Domzak94 a Cpt. John 22"]
+    "timesFinished": 4,
+    "additionalInfo": ["3x with NmS, Domzak94 and Cpt. John 22"],
+    "additionalInfoCs": ["3x s hráči Nms, Domzak94 a Cpt. John 22"]
   }
 ]

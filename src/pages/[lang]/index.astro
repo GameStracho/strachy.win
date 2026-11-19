@@ -1,74 +1,38 @@
 ---
-import Empty from '../../layouts/Empty.astro';
-import ProjectCard from '../../components/ProjectCard.astro';
-import CardLink from '../../components/CardLink.astro';
+import { getCollection } from 'astro:content';
+import ProjectCard from '../../components/projects/Card.astro';
 import { useTranslations } from '../../i18n/utils';
+import Base from '../../layouts/Base.astro';
 
-// Tell Astro which languages to generate for this page template
-export function getStaticPaths() {
-  return [
-    { params: { lang: 'en' } },
-    { params: { lang: 'cs' } },
-  ];
-}
-
-// Get the current language from the URL path
-const { lang } = Astro.params;
-
-// Initialize translation function
+const { lang = 'en' } = Astro.params;
 const translate = useTranslations(lang as 'en' | 'cs');
+
+const allProjects = await getCollection('projects', (entry) => entry.slug.startsWith(`${lang}/`));
+const sortedProjects = allProjects.sort((a, b) => (b.data.order ?? 99) - (a.data.order ?? 99));
 ---
 
-<Empty lang={lang} title={translate('index.title')} description={translate('index.description')}>
+<Base lang={lang} title={translate('index.title')} description={translate('index.description')}>
   <header class="mb-12 text-center">
-    <h1 class="text-4xl font-bold text-gray-900 dark:text-gray-100 mb-3">{translate('index.projects-header')}</h1>
-    <p class="text-gray-600 dark:text-gray-400 text-lg max-w-xl mx-auto">{translate('index.projects-description')}</p>
+    <h1 class="text-4xl font-bold text-brand-text-accent mb-3">{translate('projects.header')}</h1>
+    <p class="text-brand-text-secondary text-lg max-w-xl mx-auto">{translate('projects.description')}</p>
   </header>
 
   <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-    <ProjectCard
-      title="20 Games Challenge"
-      year="2026"
-      wip={true}
-      description={translate('index.20-games-challenge.description')}
-    >
-      <CardLink href={`/${lang}/20-games-challenge/`} label={translate('index.20-games-challenge.overview')} />
-    </ProjectCard>
+    {sortedProjects.map((project) => {
+      const [, ...slugParts] = project.slug.split('/');
+      const cleanSlug = slugParts.join('/');
 
-    <ProjectCard
-      title="StipLog"
-      year="2026"
-      description={translate('index.stiplog.description')}
-    >
-      <CardLink href="https://pb138-app.strachy.win" label={translate('index.stiplog.student')} indicator="student ↗" blank />
-      <CardLink href="https://pb138-admin.strachy.win" label={translate('index.stiplog.admin')} indicator="admin ↗" blank />
-      <CardLink href="https://pb138-mail.strachy.win" label={translate('index.stiplog.mail')} indicator="mail ↗" blank />
-    </ProjectCard>
-
-    <ProjectCard
-      title="SV-COMP Evaluation Scripts"
-      year="2025–2026"
-      description={translate('index.sv-comp.description')}
-    >
-      <CardLink href="https://svcomp.strachy.win" label={translate('index.website')} indicator="sv-comp ↗" blank />
-      <CardLink href="https://gitlab.fi.muni.cz/xstrach/sv-comp" label={translate('index.repository')} indicator="GitLab ↗" blank />
-    </ProjectCard>
-
-    <ProjectCard
-      title="GolfMania"
-      year="2025–2026"
-      description={translate('index.golfmania.description')}
-    >
-      <CardLink href="https://gitlab.fi.muni.cz/xstrach/golfmania" label={translate('index.repository')} indicator="GitLab ↗" blank />
-    </ProjectCard>
-
-    <ProjectCard
-      title="Tournament Manager"
-      year="2025"
-      description={translate('index.tournament-manager.description')}
-    >
-      <CardLink href="https://gitlab.fi.muni.cz/xstrach/pv178-project" label={translate('index.repository')} indicator="GitLab ↗" blank />
-    </ProjectCard>
+      return (
+        <ProjectCard
+          lang={lang}
+          href={`/${lang}/projects/${cleanSlug}/`}
+          title={project.data.title}
+          year={project.data.year}
+          isActive={project.data.isActive}
+          description={project.data.description}
+          techStack={project.data.techStack}
+        />
+      );
+    })}
   </div>
-
-</Empty>
+</Base>

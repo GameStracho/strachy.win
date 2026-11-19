@@ -1,6 +1,6 @@
 services:
   # ── develop profile ──────────────────────────────────────────────────────────
-  nginx-dev:
+  astro-dev:
     build: .
     profiles: [develop]
     ports:
@@ -8,7 +8,7 @@ services:
     restart: unless-stopped
 
   # ── public profile ───────────────────────────────────────────────────────────
-  nginx:
+  astro:
     build: .
     profiles: [public]
     restart: unless-stopped
@@ -19,5 +19,5 @@ services:
     command: tunnel --no-autoupdate run
     environment:
       - TUNNEL_TOKEN=${CF_TUNNEL_TOKEN}
-    depends_on: [nginx]
+    depends_on: [astro]
     restart: unless-stopped

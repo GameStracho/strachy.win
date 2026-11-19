@@ -1,16 +1,33 @@
-## [1.1.0] Web Must Grow - 2026-09-14
+## [1.1.0] Web Must Grow - 2026-10-01
 
 ### Added
-- `Empty` layout without header and description paragraph
-- Blog posts with an interactive search bar
+- Blog posts with an interactive search bar and image showcase
 - Finished games showcase with interactive filters 
+- Slide transition between pages
+- Blog gallery, select, checkbox and multi select components
+- Project cards for `strachy.win` and `StrachyBot` projects
+- Hamburger menu to navbar for small screens
+- Automatic redirect from `/` to `/en` or `/cs` pages based on browser's `Accept-Language` header
+- Current year indicator to the footer
+- Linter and type checks to CI
 
 ### Changed
 - Renamed CI/CD pipeline stages
 - Added title header and optional description paragraph to `Base` layout
+- Unified colors across pages
+- Renamed `WIP` project badge to `Active`
+- Replaced language links with a switch button
+- Default focus border color of all elements
+- Overhauled project page
+  - Replaced individual links with tech stack badges
+  - Added emojis to project cards
+  - Added links to detailed project pages with features, gallery, links and tech stack
+- Restructured components
+- Moved version indicator to a comment in the `Base` layout
 
 ### Removed
 - CI/CD pipeline restrictions to `main` branch
+- Nginx web server
 
 ---
 

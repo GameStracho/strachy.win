@@ -1,6 +1,6 @@
 # src/pages/
 
-File-based routing. Astro turns every `.astro` file here into a static HTML page in `dist/`. No nginx URL rewriting is needed.
+File-based routing. Astro renders these routes through its SSR server. No separate web server URL rewriting is needed.
 
 See [`../README.md`](../README.md) for the overall `src/` overview, and [SPEC.md — Routing & URL Structure](../../SPEC.md#routing--url-structure) for the full URL table.
 
@@ -11,17 +11,21 @@ pages/
 ├── index.astro                            # / (root)
 └── [lang]/
     ├── index.astro                        # /{lang}/ (en, cs, etc.)
+    ├── projects/
+    │   └── [slug].astro                   # /{lang}/projects/{slug}/
+    ├── blog/
+    │   ├── index.astro                    # /{lang}/blog/
+    │   └── [slug].astro                   # /{lang}/blog/{slug}/
     └── 20-games-challenge/
         ├── index.astro                    # /{lang}/20-games-challenge/
-        └── [slug]/
-            └── index.astro               # /{lang}/20-games-challenge/{slug}/
+        └── [slug].astro                   # /{lang}/20-games-challenge/{slug}/
 ```
 
 The `[lang]` folder is a dynamic segment that handles multiple languages. Content is differentiated by language based on the `lang` parameter.
 
 ## Dynamic routes
 
-`[slug]/index.astro` uses `getStaticPaths()` driven by the `games` content collection. One HTML file is emitted per game at build time. Adding a new `src/content/games/{slug}.json` automatically produces two new pages (EN + CS) on the next build.
+`[slug]/index.astro` uses `getStaticPaths()` driven by the `games` content collection. Each game page is rendered by the server. Adding a new `src/content/games/{slug}.json` automatically makes two new pages available (EN + CS) after the next build.
 
 ## Adding a new page
 

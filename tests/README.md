@@ -22,9 +22,13 @@ BASE_URL=http://localhost:4321 bun test
 
 # Run a single file
 bun test tests/content.test.ts
+
+# Run the Playwright-only tests against the dev server on port 4321
+bunx playwright test
 ```
 
 By default the test suite starts `astro preview` on port **4322** (separate from the dev server's 4321). Override with `BASE_URL`.
+`bun test` only discovers tests in `tests/`; Playwright specs in `e2e/` run separately with `bunx playwright test`.
 
 ## File structure
 
@@ -38,11 +42,15 @@ tests/
 ├── navigation.test.ts        # E2E click-through flows
 └── pages/
     ├── en-home.test.ts       # /en/
-    ├── cs-home.test.ts       # /cs/
+    ├── en-project.test.ts    # /en/projects/20-games-challenge/
+    ├── cs-project.test.ts    # /cs/projects/20-games-challenge/
     ├── en-games-list.test.ts # /en/20-games-challenge/
     ├── cs-games-list.test.ts # /cs/20-games-challenge/
     ├── en-pong.test.ts       # /en/20-games-challenge/pong/
     └── cs-pong.test.ts       # /cs/20-games-challenge/pong/
+
+e2e/
+└── lang-redirect.spec.ts     # Playwright tests for locale redirects
 ```
 
 ## Coverage
@@ -50,8 +58,10 @@ tests/
 | File | Scenarios covered |
 |---|---|
 | `content.test.ts` | `pong.json`: field types, positive integers, non-empty strings, string arrays, viewport dimensions |
-| `pages/en-home.test.ts` | `lang`, title, meta description, single h1, 5 project cards, WIP badge placement, card links, nav active state, no back link, footer text |
+| `pages/en-home.test.ts` | `lang`, title, meta description, single h1, project cards, Active badge placement, card links, nav active state, no back link, footer text |
 | `pages/cs-home.test.ts` | Same as EN home in Czech |
+| `pages/en-project.test.ts` | Title with emoji, h1, Year/Active badge, tech stack badges with icons, project links, back link, screenshot gallery |
+| `pages/cs-project.test.ts` | Same as EN project page in Czech |
 | `pages/en-games-list.test.ts` | Title, h1, h2 = "Games", back link href + label, Pong row text + href |
 | `pages/cs-games-list.test.ts` | Same in Czech (h2 = "Hry", back label = "Projekty") |
 | `pages/en-pong.test.ts` | Title, h1, About/Controls headings, trivia text, control list items, canvas dimensions, game script srcs, back link, `#game-wrapper` inline style |

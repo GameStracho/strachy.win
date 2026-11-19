@@ -1,7 +1,14 @@
 {
-    "title": "Blog",
-    "description": "Important announcements about project updates",
-    "search": "Search posts",
-    "not-found": "No posts found.",
-    "published": "Published on"
+  "title": "Blog",
+  "description": "Important announcements about project updates",
+  "search": "Search posts",
+  "not-found": "No posts found.",
+  "published": "Published on",
+  "filter-project": "Project",
+  "filter-type": "Post type",
+  "filter-year": "Year",
+  "filter-all": "All",
+  "filter-sort": "Sort by date",
+  "filter-sort-newest": "Newest",
+  "filter-sort-oldest": "Oldest"
 }

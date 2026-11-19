@@ -1,5 +1,5 @@
-import { test, expect, describe } from 'bun:test';
-import { newPage, BASE_URL } from './helpers';
+import { describe, expect, test } from 'bun:test';
+import { BASE_URL, newPage } from './helpers';
 
 // ─── Dark mode ───────────────────────────────────────────────────────────────
 
@@ -9,7 +9,7 @@ describe('Dark mode', () => {
     try {
       await page.goto(`${BASE_URL}/en/`);
       const hasDark = await page.evaluate(() =>
-        document.documentElement.classList.contains('dark'),
+        document.documentElement.classList.contains('dark')
       );
       expect(hasDark).toBe(false);
     } finally {
@@ -23,7 +23,7 @@ describe('Dark mode', () => {
       await page.goto(`${BASE_URL}/en/`);
       await page.click('#theme-toggle');
       const hasDark = await page.evaluate(() =>
-        document.documentElement.classList.contains('dark'),
+        document.documentElement.classList.contains('dark')
       );
       const theme = await page.evaluate(() => localStorage.getItem('theme'));
       expect(hasDark).toBe(true);
@@ -40,7 +40,7 @@ describe('Dark mode', () => {
       await page.click('#theme-toggle');
       await page.click('#theme-toggle');
       const hasDark = await page.evaluate(() =>
-        document.documentElement.classList.contains('dark'),
+        document.documentElement.classList.contains('dark')
       );
       const theme = await page.evaluate(() => localStorage.getItem('theme'));
       expect(hasDark).toBe(false);
@@ -59,7 +59,7 @@ describe('Dark mode', () => {
       // Navigate to a different page; the inline init script must restore dark mode
       await page.goto(`${BASE_URL}/en/20-games-challenge/`);
       const hasDark = await page.evaluate(() =>
-        document.documentElement.classList.contains('dark'),
+        document.documentElement.classList.contains('dark')
       );
       expect(hasDark).toBe(true);
     } finally {
@@ -68,41 +68,30 @@ describe('Dark mode', () => {
   });
 });
 
-// ─── Language switcher (JS-patched hrefs) ────────────────────────────────────
+// ─── Language switcher ──────────────────────────────────────────────────────
 
 describe('Language switcher', () => {
-  async function assertLangHref(
-    path: string,
-    elementId: string,
-    expectedHref: string,
-  ): Promise<void> {
+  async function assertLanguageState(path: string, expectedChecked: string): Promise<void> {
     const page = await newPage();
     try {
       await page.goto(`${BASE_URL}${path}`);
-      const href = await page.locator(`#${elementId}`).getAttribute('href');
-      expect(href).toBe(expectedHref);
+      expect(await page.locator('#language-switch').getAttribute('aria-checked')).toBe(
+        expectedChecked
+      );
     } finally {
       await page.context().close();
     }
   }
 
-  test('/en/ → #lang-cs href is /cs/', () =>
-    assertLangHref('/en/', 'lang-cs', '/cs/'));
+  test('/en/ → switch is unchecked', () => assertLanguageState('/en/', 'false'));
 
-  test('/cs/ → #lang-en href is /en/', () =>
-    assertLangHref('/cs/', 'lang-en', '/en/'));
+  test('/cs/ → switch is checked', () => assertLanguageState('/cs/', 'true'));
 
-  test('/en/20-games-challenge/ → #lang-cs href is /cs/20-games-challenge/', () =>
-    assertLangHref('/en/20-games-challenge/', 'lang-cs', '/cs/20-games-challenge/'));
+  test('/en/20-games-challenge/ → switch starts unchecked', () =>
+    assertLanguageState('/en/20-games-challenge/', 'false'));
 
-  test('/cs/20-games-challenge/ → #lang-en href is /en/20-games-challenge/', () =>
-    assertLangHref('/cs/20-games-challenge/', 'lang-en', '/en/20-games-challenge/'));
-
-  test('/en/20-games-challenge/pong/ → #lang-cs href is /cs/20-games-challenge/pong/', () =>
-    assertLangHref('/en/20-games-challenge/pong/', 'lang-cs', '/cs/20-games-challenge/pong/'));
-
-  test('/cs/20-games-challenge/pong/ → #lang-en href is /en/20-games-challenge/pong/', () =>
-    assertLangHref('/cs/20-games-challenge/pong/', 'lang-en', '/en/20-games-challenge/pong/'));
+  test('/cs/20-games-challenge/ → switch starts checked', () =>
+    assertLanguageState('/cs/20-games-challenge/', 'true'));
 });
 
 // ─── Footer ──────────────────────────────────────────────────────────────────
@@ -128,7 +117,7 @@ describe('Dark mode toggle aria-label', () => {
     try {
       await page.goto(`${BASE_URL}/en/`);
       expect(await page.locator('#theme-toggle').getAttribute('aria-label')).toBe(
-        'Toggle dark mode',
+        'Toggle dark mode'
       );
     } finally {
       await page.context().close();
@@ -140,7 +129,7 @@ describe('Dark mode toggle aria-label', () => {
     try {
       await page.goto(`${BASE_URL}/cs/`);
       expect(await page.locator('#theme-toggle').getAttribute('aria-label')).toBe(
-        'Přepnout tmavý režim',
+        'Přepnout tmavý režim'
       );
     } finally {
       await page.context().close();

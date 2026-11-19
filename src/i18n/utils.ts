@@ -7,7 +7,11 @@ const enDict: Record<string, any> = {};
 const csDict: Record<string, any> = {};
 
 // Automated merge helper that extracts the file paths as prefixes
-function mergeFiles(files: Record<string, any>, targetDict: Record<string, any>, langCode: 'en' | 'cs') {
+function mergeFiles(
+  files: Record<string, any>,
+  targetDict: Record<string, any>,
+  langCode: 'en' | 'cs'
+) {
   for (const path in files) {
     const fileModule = files[path] as { default: Record<string, any> };
     if (!fileModule?.default) continue;
@@ -16,7 +20,7 @@ function mergeFiles(files: Record<string, any>, targetDict: Record<string, any>,
     // e.g., "./en/index.json" -> "index"
     // e.g., "./en/games/pong.json" -> "games/pong"
     const match = path.match(new RegExp(`\\./${langCode}/(.*)\\.json`));
-    
+
     if (match && match[1]) {
       // Replace folder slashes with dots (games/pong -> games.pong)
       const prefix = match[1].replace(/\//g, '.');
@@ -36,8 +40,8 @@ mergeFiles(csFiles, csDict, 'cs');
 const languages = { en: enDict, cs: csDict };
 
 export function useTranslations(lang: keyof typeof languages) {
-  return function translate(key: keyof typeof languages['en']) {
+  return function translate(key: keyof (typeof languages)['en']) {
     // Returns the translated string, or falls back to English if missing
     return languages[lang]?.[key] || languages['en']?.[key] || key;
-  }
+  };
 }

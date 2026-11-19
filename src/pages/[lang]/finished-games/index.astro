@@ -1,19 +1,14 @@
 ---
-import Base from '../../../layouts/Base.astro';
-import GamesList from '../../../components/GamesList.tsx';
+import GamesList from '../../../components/finished-games/GameList.tsx';
 import gamesData from '../../../data/finished-games.json';
 import { useTranslations } from '../../../i18n/utils';
+import Base from '../../../layouts/Base.astro';
 
-export async function getStaticPaths() {
-  return ['en', 'cs'].map((lang) => ({ params: { lang } }));
-}
-
-const { lang } = Astro.params;
+const { lang = 'en' } = Astro.params;
 
 const translate = useTranslations(lang as 'en' | 'cs');
-
 ---
 
-<Base lang={lang} title={translate('finished-games.title')} description={translate('finished-games.description')} showDescription>
+<Base lang={lang} title={translate('finished-games.title')} description={translate('finished-games.description')} includeTitle includeDescription>
   <GamesList client:only="react" games={gamesData} lang={lang} />
 </Base>

@@ -1,6 +1,6 @@
 # src/components/
 
-Shared Astro components used across all pages. All components are server-rendered at build time — there is no client-side framework (React islands are reserved for future use).
+Shared Astro components used across all pages. Components are server-rendered — there is no client-side framework (React islands are reserved for future use).
 
 See the [component documentation in SPEC.md](../../SPEC.md#components) for prop tables and design details.
 
@@ -19,8 +19,16 @@ Sticky top navigation bar.
 **Props:** `lang: 'en' | 'cs'`
 
 - Logo links to `/en/` or `/cs/` depending on `lang`.
-- Language switcher dynamically updates its `href` via an inline script to preserve the current path across locales.
+- Uses the reusable `LanguageSwitch.astro` component to preserve the current path across locales.
 - Dark-mode toggle calls `toggleTheme()` (also defined inline) and persists the preference in `localStorage`.
+
+### `LanguageSwitch.astro`
+
+Reusable language switch button with a sliding indicator.
+
+**Props:** `lang: 'en' | 'cs'`
+
+- Switches between English and Czech while preserving the current path, query, and hash.
 
 ---
 
@@ -37,18 +45,34 @@ Minimal copyright footer.
 
 ### `ProjectCard.astro`
 
-Card article used on the landing pages to showcase a project.
+Card link article used on the landing pages to showcase a project.
 
 **Props:**
 
 | Prop | Type | Required | Description |
 |---|---|---|---|
-| `title` | `string` | ✓ | Card heading |
+| `href` | `string` | ✓ | Target URL for the project page |
+| `title` | `string` | ✓ | Card heading (includes emoji) |
 | `year` | `string` | ✓ | Badge shown next to the title |
 | `description` | `string` | ✓ | Short paragraph describing the project |
-| `wip` | `boolean` | — | Shows a "WIP" badge when `true` |
+| `isActive` | `boolean` | — | Shows an "Active" badge when `true` |
+| `techStack` | `Array<{ name: string; icon?: string }>` | — | Array of tech items rendered as badge icons |
 
-Accepts a `<slot/>` for any number of `<CardLink>` rows below the description.
+---
+
+### `TechBadge.astro`
+
+A pill badge displaying a technology icon and name.
+
+**Props:** `name: string`, `icon?: string`, `class?: string`
+
+---
+
+### `TechIcon.tsx`
+
+React component rendering SVGs from `developer-icons` and custom built-in SVGs (Godot, OpenGL, .NET).
+
+**Props:** `name?: string`, `size?: number`, `className?: string`
 
 ---
 

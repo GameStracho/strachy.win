@@ -1,6 +1,6 @@
 # public/games/
 
-Static Godot HTML5 export assets, served verbatim by nginx. One subdirectory per game.
+Static Godot HTML5 export assets, served verbatim by Astro. One subdirectory per game.
 
 See [SPEC.md — 20 Games Challenge](../../SPEC.md#20-games-challenge) for full details, and [`scripts/README.md`](../../scripts/README.md) for how to add a new game.
 

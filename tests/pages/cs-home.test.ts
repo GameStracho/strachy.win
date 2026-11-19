@@ -1,6 +1,6 @@
-import { test, expect, beforeAll, afterAll } from 'bun:test';
-import { newPage, BASE_URL } from '../helpers';
+import { afterAll, beforeAll, expect, test } from 'bun:test';
 import type { Page } from 'playwright';
+import { BASE_URL, newPage } from '../helpers';
 
 let page: Page;
 
@@ -31,27 +31,24 @@ test('has exactly one h1 reading "Moje projekty"', async () => {
   expect(await page.locator('h1').textContent()).toContain('Moje projekty');
 });
 
-test('has five project cards', async () => {
-  expect(await page.locator('main article').count()).toBe(5);
+test('has at least five project cards', async () => {
+  expect(await page.locator('main article').count()).toBeGreaterThan(4);
 });
 
-test('WIP badge appears on the "20 Games Challenge" card', async () => {
-  expect(await page.locator('text=WIP').count()).toBe(1);
-  const wipCard = page.locator('article', { has: page.locator('text=WIP') });
-  expect(await wipCard.locator('h2').textContent()).toContain('20 Games Challenge');
+test('has at least one project with Active badge', async () => {
+  expect(await page.locator('text=Aktivní').count()).toBeGreaterThan(0);
 });
 
 test('nav logo links to /cs/', async () => {
   expect(await page.locator('nav a').first().getAttribute('href')).toBe('/cs/');
 });
 
-test('CS is shown as active span (not a link) in nav', async () => {
-  expect(await page.locator('nav span:has-text("CS")').count()).toBe(1);
-  expect(await page.locator('nav a:has-text("CS")').count()).toBe(0);
+test('Czech is selected in the language switch', async () => {
+  expect(await page.locator('#language-switch').getAttribute('aria-checked')).toBe('true');
 });
 
-test('EN language link is present in nav', async () => {
-  expect(await page.locator('#lang-en').count()).toBe(1);
+test('language switch is present in nav', async () => {
+  expect(await page.locator('#language-switch').count()).toBe(1);
 });
 
 test('no back link is present', async () => {

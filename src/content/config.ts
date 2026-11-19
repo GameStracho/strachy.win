@@ -21,10 +21,52 @@ const blogCollection = defineCollection({
     title: z.string(),
     description: z.string(),
     date: z.date(),
-  })
-})
+    project: z.string(),
+    postType: z.string(),
+    tags: z.array(z.string()).default([]),
+  }),
+});
+
+const projectsCollection = defineCollection({
+  type: 'content', // Folder of Markdown files
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    longDescription: z.string().optional(),
+    year: z.string(),
+    isActive: z.boolean().default(false),
+    order: z.number().int().default(0),
+    techStack: z
+      .array(
+        z.object({
+          name: z.string(),
+          icon: z.string().optional(),
+        })
+      )
+      .default([]),
+    links: z
+      .array(
+        z.object({
+          label: z.string(),
+          url: z.string(),
+          indicator: z.string().optional(),
+          blank: z.boolean().default(false),
+        })
+      )
+      .default([]),
+    screenshots: z
+      .array(
+        z.object({
+          src: z.string(),
+          alt: z.string().optional(),
+        })
+      )
+      .default([]),
+  }),
+});
 
 export const collections = {
-  'games': gamesCollection,
-  'blog': blogCollection,
+  games: gamesCollection,
+  blog: blogCollection,
+  projects: projectsCollection,
 };

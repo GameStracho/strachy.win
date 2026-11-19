@@ -1,40 +1,66 @@
 ---
-import Empty from '../../../layouts/Empty.astro';
 import { getCollection } from 'astro:content';
+import Gallery from '../../../components/Gallery.astro';
 import { useTranslations } from '../../../i18n/utils';
+import Base from '../../../layouts/Base.astro';
 
-export async function getStaticPaths() {
-  const posts = await getCollection('blog');
-  
-  return posts.map(post => {
-    // Astro slugs look like "en/v1-update". We split it to get the lang and the slug.
-    const [lang, ...slugParts] = post.slug.split('/');
-    const slug = slugParts.join('/');
-    
-    return {
-      params: { lang, slug },
-      props: { post },
-    };
+const { lang = 'en', slug } = Astro.params;
+const post = (await getCollection('blog')).find((entry) => entry.slug === `${lang}/${slug}`);
+
+if (!post) {
+  const response = await Astro.rewrite(`/${lang}/404/`);
+  return new Response(response.body, {
+    status: 404,
+    statusText: 'Not Found',
+    headers: response.headers,
   });
 }
 
-const { post } = Astro.props;
-const { lang } = Astro.params;
 const translate = useTranslations(lang as 'en' | 'cs');
 
 // This magically compiles your Markdown into HTML
 const { Content } = await post.render();
+
+// Colored pill styles per post type — mirrors BlogList.tsx
+const getPostTypeStyles = (postType: string): string => {
+  const t = postType.toLowerCase();
+  if (t === 'release') return 'bg-green-600/15 text-green-400 border border-green-500/40';
+  if (t === 'patch notes') return 'bg-blue-500/15 text-blue-400 border border-blue-500/40';
+  if (t === 'devlog') return 'bg-purple-500/15 text-purple-400 border border-purple-500/40';
+  if (t === 'announcement') return 'bg-yellow-500/15 text-yellow-400 border border-yellow-500/40';
+  return 'bg-brand-bg-ternary text-brand-text-secondary';
+};
 ---
 
-<Empty lang={lang} title={post.data.title} description={post.data.description}
+<Base lang={lang} title={post.data.title} description={post.data.description}
   backHref={`/${lang}/blog/`} backLabel={translate('blog.title')}>
   <header class="px-4 text-left">
-    <h1 class="text-4xl font-bold text-gray-900 dark:text-gray-100 mb-3">{post.data.title}</h1>
-    <p class="text-gray-600 dark:text-gray-400 text-lg max-w-xl mb-3">{post.data.description}</p>
-    <p class="text-gray-500">{translate('blog.published')} {post.data.date.toLocaleDateString(lang)}</p>
+    <h1 class="text-4xl font-bold text-brand-text-primary mb-3">{post.data.title}</h1>
+    <p class="text-brand-text-secondary text-lg max-w-xl mb-3">{post.data.description}</p>
+    <p class="text-brand-text-ternary mb-4">{translate('blog.published')} {post.data.date.toLocaleDateString(lang)}</p>
+
+    <!-- Tag badges — rounded-full pills matching project card style -->
+    <div class="flex flex-wrap gap-1.5 mb-6">
+      <!-- Project badge — neutral pill -->
+      <span class="inline-flex items-center text-xs font-medium px-2 py-0.5 rounded-full bg-brand-bg-ternary text-brand-text-secondary">
+        {post.data.project}
+      </span>
+      <!-- Post type badge — colored pill -->
+      <span class={`inline-flex items-center text-xs font-medium px-2 py-0.5 rounded-full ${getPostTypeStyles(post.data.postType)}`}>
+        {post.data.postType}
+      </span>
+      <!-- Additional tags — neutral pills -->
+      {post.data.tags.map((tag: string) => (
+        <span class="inline-flex items-center text-xs font-medium px-2 py-0.5 rounded-full bg-brand-bg-ternary text-brand-text-secondary">
+          {tag}
+        </span>
+      ))}
+    </div>
   </header>
-  <article class="max-w-3xl mx-auto py-12 px-4 prose dark:prose-invert lg:prose-lg max-w-none prose-a:text-sky-600 hover:prose-a:text-sky-400 dark:prose-a:text-sky-400 dark:hover:prose-a:text-sky-600 prose-code:text-sky-600 prose-code:bg-gray-50 dark:prose-code:bg-gray-900 dark:prose-code:text-sky-400">
+  <article class="max-w-3xl mx-auto py-12 px-4 prose dark:prose-invert lg:prose-lg max-w-none prose-a:text-brand-text-accent hover:prose-a:text-brand-text-accent-hover prose-code:bg-brand-bg-secondary prose-code:text-brand-text-accent">
     <!-- This renders the Markdown body -->
     <Content />
   </article>
-</Empty>
+
+  <Gallery lang={lang} />
+</Base>

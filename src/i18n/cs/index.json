@@ -1,17 +1,4 @@
 {
   "title": "strachy.win",
-  "description": "Rozcestník osobních projektů",
-  "projects-header": "Moje projekty",
-  "projects-description": "Sbírka mých osobních a akademických projektů.",
-  "repository": "Repozitář",
-  "website": "Stránky",
-  "tournament-manager.description": "Desktopová aplikace pro správu hokejových turnajů s automatickým generováním zápasů.",
-  "golfmania.description": "3D mini-golf s fyzikou míčku, dynamickým osvětlením, mlhou a post-processingem.",
-  "sv-comp.description": "Webová aplikace a skripty pro načítání, vyhodnocování a vizualizaci výsledků soutěže SV-COMP.",
-  "stiplog.description": "Systém pro správu grantů a stipendií - 4členný týmový projekt.",
-  "stiplog.student": "Studentský Portál",
-  "stiplog.admin": "Admin konzole",
-  "stiplog.mail": "Pošta",
-  "20-games-challenge.description": "Výzva k učení vývoje her vytvořením 20 klasických videoher se zvyšující se složitostí v herním enginu Godot.",
-  "20-games-challenge.overview": "Přehled"
+  "description": "Rozcestník osobních projektů"
 }
