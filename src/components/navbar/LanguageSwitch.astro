@@ -3,14 +3,15 @@ import { useTranslations } from '../../i18n/utils';
 
 interface Props {
   lang: 'en' | 'cs';
+  id: string;
 }
 
-const { lang } = Astro.props;
+const { lang, id } = Astro.props;
 const translate = useTranslations(lang);
 const isCzech = lang === 'cs';
 ---
 <button
-  id="language-switch"
+  id={id}
   type="button"
   role="switch"
   aria-checked={isCzech}

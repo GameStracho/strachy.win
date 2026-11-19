@@ -36,8 +36,8 @@ const navItems = [
 
     <div class="flex items-center gap-4">
       <div class="hidden items-center gap-2 md:flex">
-        <LanguageSwitch lang={lang as 'en' | 'cs'} />
-        <ThemeToggle lang={lang as 'en' | 'cs'} />
+        <LanguageSwitch lang={lang as 'en' | 'cs'} id="language-switch" />
+        <ThemeToggle lang={lang as 'en' | 'cs'} id="theme-toggle" />
       </div>
 
       <button id="menu-toggle" onclick="toggleMenu()" aria-expanded="false" aria-controls="mobile-menu"
@@ -64,8 +64,8 @@ const navItems = [
         </a>
       ))}
       <div class="flex w-full items-center justify-between">
-        <LanguageSwitch lang={lang as 'en' | 'cs'} />
-        <ThemeToggle lang={lang as 'en' | 'cs'} />
+        <LanguageSwitch lang={lang as 'en' | 'cs'} id="language-switch-mobile" />
+        <ThemeToggle lang={lang as 'en' | 'cs'} id="theme-toggle-mobile" />
       </div>
     </div>
   </div>

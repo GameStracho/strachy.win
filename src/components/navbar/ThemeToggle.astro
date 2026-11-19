@@ -3,12 +3,13 @@ import { useTranslations } from '../../i18n/utils';
 
 interface Props {
   lang: 'en' | 'cs';
+  id: string;
 }
 
-const { lang } = Astro.props;
+const { lang, id } = Astro.props;
 const translate = useTranslations(lang);
 ---
-<button id="theme-toggle" onclick="toggleTheme()"
+<button id={id} onclick="toggleTheme()"
     aria-label={translate('components.navbar.toggle-dark-mode')}
     class="p-2 rounded-lg text-brand-text-ternary hover:text-brand-text-accent-hover transition-colors">
     <!-- Sun icon — shown in dark mode -->

@@ -22,9 +22,13 @@ BASE_URL=http://localhost:4321 bun test
 
 # Run a single file
 bun test tests/content.test.ts
+
+# Run the Playwright-only tests against the dev server on port 4321
+bunx playwright test
 ```
 
 By default the test suite starts `astro preview` on port **4322** (separate from the dev server's 4321). Override with `BASE_URL`.
+`bun test` only discovers tests in `tests/`; Playwright specs in `e2e/` run separately with `bunx playwright test`.
 
 ## File structure
 
@@ -44,6 +48,9 @@ tests/
     ├── cs-games-list.test.ts # /cs/20-games-challenge/
     ├── en-pong.test.ts       # /en/20-games-challenge/pong/
     └── cs-pong.test.ts       # /cs/20-games-challenge/pong/
+
+e2e/
+└── lang-redirect.spec.ts     # Playwright tests for locale redirects
 ```
 
 ## Coverage

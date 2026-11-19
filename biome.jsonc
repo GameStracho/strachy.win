@@ -8,6 +8,7 @@
   "files": {
     "includes": [
       "src/**",
+      "e2e/**",
       "tests/**",
       "scripts/**",
       "astro.config.mjs",

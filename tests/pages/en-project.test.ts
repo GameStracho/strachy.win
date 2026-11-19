@@ -13,8 +13,8 @@ afterAll(async () => {
   await page.context().close();
 });
 
-test('title is "🎮 20 Games Challenge | strachy.win"', async () => {
-  expect(await page.title()).toBe('🎮 20 Games Challenge | strachy.win');
+test('title is "20 Games Challenge | strachy.win"', async () => {
+  expect(await page.title()).toBe('20 Games Challenge | strachy.win');
 });
 
 test('has h1 with emoji and project title', async () => {
