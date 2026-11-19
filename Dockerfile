@@ -1,20 +1,18 @@
-# Stage 1: Build with Astro (Tailwind is compiled as part of astro build)
-# We use Bun for fast dependency installation but delegate `astro build` to Node.js.
-# Bun's JavaScriptCore engine can hit Alpine's stack-size limits during Rollup's deep
-# AST traversal of Astro's image endpoint, producing a "Code is nested too deeply" error.
-# Node.js (V8) does not have this problem.
-FROM oven/bun:1-alpine AS builder
+# Stage 1: Build
+# oven/bun:1 is Debian-based (glibc). This is intentional: the Alpine (musl) variant
+# cannot load Rollup's native parser binary (@rollup/rollup-linux-x64-musl), causing it
+# to silently fall back to the WASM parser, which then fails with
+# "Code is nested too deeply" on Astro's image-optimisation endpoint.
+# Debian's glibc lets the native Rollup parser load correctly, avoiding the issue.
+FROM oven/bun:1 AS builder
 
 WORKDIR /app
-
-# Install Node.js so we can run the Astro build under Node / V8
-RUN apk add --no-cache nodejs
 
 COPY package.json bun.lock* ./
 RUN bun install --frozen-lockfile
 
 COPY . .
-RUN node ./node_modules/.bin/astro build
+RUN bun run build
 
 # Stage 2: Run Astro SSR with Bun
 FROM oven/bun:1-alpine AS runner
