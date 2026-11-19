@@ -16,8 +16,8 @@ export async function _closeBrowser(): Promise<void> {
 }
 
 /** Creates a fresh browser context (isolated localStorage/cookies) and returns its page. */
-export async function newPage(): Promise<Page> {
+export async function newPage(options?: Parameters<Browser['newContext']>[0]): Promise<Page> {
   if (!_browser) throw new Error('Browser not initialised — did setup.ts preload run?');
-  const ctx = await _browser.newContext({ colorScheme: 'light' });
+  const ctx = await _browser.newContext(options ?? { colorScheme: 'light' });
   return ctx.newPage();
 }

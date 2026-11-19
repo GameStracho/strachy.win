@@ -31,13 +31,32 @@ const { lang, title, description, backHref, backLabel, includeTitle, includeDesc
     var lastPathname = document.referrer ? new URL(document.referrer).pathname : '';
     const applyTheme = () => {
       var t = localStorage.getItem('theme');
-      if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      if (t === 'dark') {
         document.documentElement.classList.add('dark');
-      } else {
+      } else if (t === 'light') {
         document.documentElement.classList.remove('dark');
+      } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
+        document.documentElement.classList.remove('dark');
+      } else {
+        // Default to dark theme (matches prefers-color-scheme: dark or no-preference/unsupported)
+        document.documentElement.classList.add('dark');
       }
     };
     applyTheme();
+
+    if (window.matchMedia) {
+      const mediaQuery = window.matchMedia('(prefers-color-scheme: light)');
+      const handleChange = () => {
+        if (!localStorage.getItem('theme')) {
+          applyTheme();
+        }
+      };
+      if (mediaQuery.addEventListener) {
+        mediaQuery.addEventListener('change', handleChange);
+      } else if (mediaQuery.addListener) {
+        mediaQuery.addListener(handleChange);
+      }
+    }
     document.addEventListener('astro:before-preparation', (event) => {
       const link = event.sourceElement && event.sourceElement.closest ? event.sourceElement.closest('[data-direction="back"]') : null;
       if (link) {

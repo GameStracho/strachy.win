@@ -10,7 +10,9 @@
     "check": "biome check .",
     "format": "biome format --write .",
     "lint": "biome lint .",
-    "typecheck": "astro check --config config/astro.config.mjs"
+    "typecheck": "astro check --config config/astro.config.mjs",
+    "test": "bun test",
+    "test:e2e": "playwright test --config config/playwright.config.ts"
   },
   "dependencies": {
     "@astrojs/node": "^9.5.2",

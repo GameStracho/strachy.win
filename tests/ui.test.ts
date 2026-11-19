@@ -66,6 +66,86 @@ describe('Dark mode', () => {
       await page.context().close();
     }
   });
+
+  test('dark class is applied on fresh load when browser prefers dark', async () => {
+    const page = await newPage({ colorScheme: 'dark' });
+    try {
+      await page.goto(`${BASE_URL}/en/`);
+      const hasDark = await page.evaluate(() =>
+        document.documentElement.classList.contains('dark')
+      );
+      expect(hasDark).toBe(true);
+    } finally {
+      await page.context().close();
+    }
+  });
+
+  test('default theme is dark when browser has no preference (unsupported or no preference)', async () => {
+    const page = await newPage();
+    try {
+      await page.addInitScript(() => {
+        // Mock matchMedia so neither light nor dark matches
+        window.matchMedia = ((query: string) => ({
+          matches: false,
+          media: query,
+          onchange: null,
+          addListener: () => {},
+          removeListener: () => {},
+          addEventListener: () => {},
+          removeEventListener: () => {},
+          dispatchEvent: () => false,
+        })) as unknown as typeof window.matchMedia;
+      });
+      await page.goto(`${BASE_URL}/en/`);
+      const hasDark = await page.evaluate(() =>
+        document.documentElement.classList.contains('dark')
+      );
+      expect(hasDark).toBe(true);
+    } finally {
+      await page.context().close();
+    }
+  });
+
+  test('button overrides browser dark setting to light', async () => {
+    const page = await newPage({ colorScheme: 'dark' });
+    try {
+      await page.goto(`${BASE_URL}/en/`);
+      // Initially dark because browser prefers dark
+      expect(await page.evaluate(() => document.documentElement.classList.contains('dark'))).toBe(
+        true
+      );
+
+      // Click button to override to light
+      await page.click('#theme-toggle');
+      expect(await page.evaluate(() => document.documentElement.classList.contains('dark'))).toBe(
+        false
+      );
+      expect(await page.evaluate(() => localStorage.getItem('theme'))).toBe('light');
+
+      // Reloading or navigating preserves the button override
+      await page.goto(`${BASE_URL}/en/20-games-challenge/`);
+      expect(await page.evaluate(() => document.documentElement.classList.contains('dark'))).toBe(
+        false
+      );
+    } finally {
+      await page.context().close();
+    }
+  });
+
+  test('localStorage light override takes precedence over browser dark preference', async () => {
+    const page = await newPage({ colorScheme: 'dark' });
+    try {
+      await page.goto(`${BASE_URL}/en/`);
+      await page.evaluate(() => localStorage.setItem('theme', 'light'));
+      await page.goto(`${BASE_URL}/en/20-games-challenge/`);
+      const hasDark = await page.evaluate(() =>
+        document.documentElement.classList.contains('dark')
+      );
+      expect(hasDark).toBe(false);
+    } finally {
+      await page.context().close();
+    }
+  });
 });
 
 // ─── Language switcher ──────────────────────────────────────────────────────
