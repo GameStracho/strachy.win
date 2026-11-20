@@ -1,4 +1,4 @@
-## [1.1.0] Web Must Grow - 2026-19-11
+## [1.1.0] Web Must Grow - 2026-20-11
 
 ### Added
 - Blog posts with an interactive search bar and image showcase
