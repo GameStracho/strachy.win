@@ -2,7 +2,7 @@ services:
   # ── develop profile ──────────────────────────────────────────────────────────
   astro-dev:
     build:
-      context: ..
+      context: .
       dockerfile: config/Dockerfile
     profiles: [develop]
     ports:
@@ -12,7 +12,7 @@ services:
   # ── public profile ───────────────────────────────────────────────────────────
   astro:
     build:
-      context: ..
+      context: .
       dockerfile: config/Dockerfile
     profiles: [public]
     restart: unless-stopped
