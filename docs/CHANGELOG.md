@@ -1,4 +1,4 @@
-## [1.1.0] Web Must Grow - 2026-10-01
+## [1.1.0] Web Must Grow - 2026-20-11
 
 ### Added
 - Blog posts with an interactive search bar and image showcase
@@ -10,6 +10,8 @@
 - Automatic redirect from `/` to `/en` or `/cs` pages based on browser's `Accept-Language` header
 - Current year indicator to the footer
 - Linter and type checks to CI
+- Website logo
+- Automatic theme detection based on browser settings
 
 ### Changed
 - Renamed CI/CD pipeline stages
@@ -24,6 +26,7 @@
   - Added links to detailed project pages with features, gallery, links and tech stack
 - Restructured components
 - Moved version indicator to a comment in the `Base` layout
+- Moved config files to `config` and documentation to `docs`
 
 ### Removed
 - CI/CD pipeline restrictions to `main` branch

@@ -39,5 +39,5 @@ The script sets `canvasResizePolicy: 0` in the Godot engine init script for fixe
 ### After running
 
 ```bash
-docker compose up --build
+docker compose --project-directory . -f config/docker-compose.yml up --build
 ```

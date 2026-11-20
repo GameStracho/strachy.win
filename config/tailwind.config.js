@@ -6,9 +6,9 @@ module.exports = {
     extend: {
       keyframes: {
         'shine-sweep': {
-          '0%':      { transform: 'translate(50%, -50%)' },
-          '90.91%':  { transform: 'translate(-50%, 50%)' },
-          '100%':    { transform: 'translate(-50%, 50%)' },
+          '0%': { transform: 'translate(50%, -50%)' },
+          '90.91%': { transform: 'translate(-50%, 50%)' },
+          '100%': { transform: 'translate(-50%, 50%)' },
         },
       },
       animation: {
@@ -35,12 +35,10 @@ module.exports = {
             ternary: 'var(--text-ternary)',
             accent: 'var(--text-accent)',
             'accent-hover': 'var(--text-accent-hover)',
-          }
+          },
         },
       },
     },
   },
-  plugins: [
-    require('@tailwindcss/typography')
-  ],
-}
+  plugins: [require('@tailwindcss/typography')],
+};

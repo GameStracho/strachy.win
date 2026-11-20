@@ -6,7 +6,7 @@ import { defineConfig } from 'astro/config';
 export default defineConfig({
   output: 'server',
   adapter: node({ mode: 'standalone' }),
-  integrations: [react(), tailwind()],
+  integrations: [react(), tailwind({ configFile: 'config/tailwind.config.js' })],
   i18n: {
     defaultLocale: 'en',
     locales: ['en', 'cs'],

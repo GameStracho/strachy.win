@@ -24,11 +24,11 @@ BASE_URL=http://localhost:4321 bun test
 bun test tests/content.test.ts
 
 # Run the Playwright-only tests against the dev server on port 4321
-bunx playwright test
+bunx playwright test --config=config/playwright.config.ts
 ```
 
 By default the test suite starts `astro preview` on port **4322** (separate from the dev server's 4321). Override with `BASE_URL`.
-`bun test` only discovers tests in `tests/`; Playwright specs in `e2e/` run separately with `bunx playwright test`.
+`bun test` only discovers tests in `tests/`; Playwright specs in `e2e/` run separately with `bunx playwright test --config=config/playwright.config.ts`.
 
 ## File structure
 
@@ -51,6 +51,14 @@ tests/
 
 e2e/
 └── lang-redirect.spec.ts     # Playwright tests for locale redirects
+
+config/
+├── astro.config.mjs          # Astro integrations and server settings
+├── biome.jsonc               # Biome formatting and lint rules
+├── Dockerfile                # Multi-stage Docker build
+├── docker-compose.yml        # Docker Compose services and profiles
+├── playwright.config.ts      # Playwright E2E configuration
+└── tailwind.config.js        # Tailwind theme and content paths
 ```
 
 ## Coverage

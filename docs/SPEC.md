@@ -33,15 +33,19 @@ React (`@astrojs/react`) is registered as an integration and reserved for future
 
 ```
 StrachyDotWin/
-├── astro.config.mjs         # Astro configuration (integrations, dev server headers)
-├── Dockerfile               # Multi-stage: Bun+Astro builder → Bun SSR runtime
-├── docker-compose.yml       # develop and public profiles
 ├── package.json             # Scripts: dev, build, preview
 ├── bunfig.toml              # Bun configuration (test timeout, preload)
-├── tailwind.config.js       # Tailwind config (darkMode: class, content: src/**/*.{astro,html,ts,tsx})
+├── tsconfig.json             # TypeScript settings used by Astro and editor tooling
+├── .dockerignore            # Excludes .astro/, dist/, node_modules, .git, .env
 ├── .env                     # Local config (gitignored) — see .env.example
 ├── .env.example             # Template for .env
-├── .dockerignore            # Excludes .astro/, dist/, node_modules, .git, .env
+├── config/
+│   ├── astro.config.mjs      # Astro integrations and dev server headers
+│   ├── biome.jsonc           # Biome formatting and lint rules
+│   ├── Dockerfile             # Multi-stage: Bun+Astro builder → Bun SSR runtime
+│   ├── docker-compose.yml    # develop and public profiles
+│   ├── playwright.config.ts  # Playwright E2E configuration
+│   └── tailwind.config.js    # Tailwind theme and content paths
 ├── scripts/
 │   └── new_game.py          # Interactive generator: Godot export → content JSON + init.js
 ├── tests/                   # Test suite (bun test)
@@ -100,26 +104,26 @@ Docker Compose uses **profiles** to separate the development and production envi
 ### `develop` profile
 
 ```
-docker compose --profile develop up --build
+docker compose --project-directory . -f config/docker-compose.yml --profile develop up --build
 # or with COMPOSE_PROFILES=develop in .env:
-docker compose up --build
+docker compose --project-directory . -f config/docker-compose.yml up --build
 ```
 
 | Service | Image | Purpose |
 |---|---|---|
-| `astro-dev` | Built from `Dockerfile` | Runs the built Astro SSR app on a configurable host port |
+| `astro-dev` | Built from `config/Dockerfile` | Runs the built Astro SSR app on a configurable host port |
 
-The Astro server is built during `docker build` and runs directly with Bun. There is no live-reload mechanism inside Docker. Any change requires `docker compose up --build` to rebuild the image.
+The Astro server is built during `docker build` and runs directly with Bun. There is no live-reload mechanism inside Docker. Any change requires `docker compose --project-directory . -f config/docker-compose.yml up --build` to rebuild the image.
 
 ### `public` profile
 
 ```
-docker compose --profile public up --build
+docker compose --project-directory . -f config/docker-compose.yml --profile public up --build
 ```
 
 | Service | Image | Purpose |
 |---|---|---|
-| `astro` | Built from `Dockerfile` | Production Astro SSR server running with Bun |
+| `astro` | Built from `config/Dockerfile` | Production Astro SSR server running with Bun |
 | `cloudflared` | `cloudflare/cloudflared:latest` | Cloudflare Tunnel — exposes `astro` to strachy.win without opening firewall ports |
 
 ### Environment variables (`.env`)
@@ -142,7 +146,7 @@ src/styles/global.css
 astro build  (Bun as runner; output: server)
       │
       ▼
-dist/            ──(Dockerfile Stage 2)──►  /app/dist/
+dist/            ──(config/Dockerfile Stage 2)──►  /app/dist/
   client/          (static assets)
   server/entry.mjs (SSR server entrypoint, run with Bun)
 ```
@@ -152,7 +156,7 @@ Scripts in `package.json`:
 | Script | Command | Use |
 |---|---|---|
 | `bun run dev` | `astro dev` | Local development server with hot-reload and COOP/COEP headers |
-| `bun run build` | `astro build` | Production SSR build; invoked automatically by the Dockerfile |
+| `bun run build` | `astro build` | Production SSR build; invoked automatically by `config/Dockerfile` |
 | `bun run preview` | `astro preview` | Preview the build locally |
 | `bun test` | `bun test` | Run the full test suite (requires `dist/` — run `bun run build` first) |
 
@@ -343,7 +347,7 @@ public/games/
    - Copies game assets (`.js`, `.wasm`, `.pck`, etc.) to `public/games/{slug}/`
    - Writes the patched Engine init script to `public/games/{slug}/init.js`
    - Creates `src/content/games/{slug}.json` with all metadata
-4. Rebuild the Docker image to deploy: `docker compose up --build`
+4. Rebuild the Docker image to deploy: `docker compose --project-directory . -f config/docker-compose.yml up --build`
 
 The game page is generated automatically by the `[slug]/index.astro` dynamic route — no manual HTML editing required.
 
@@ -396,7 +400,7 @@ bun run build
 bun run preview
 
 # Full Docker build (develop profile) — same build as production
-docker compose up --build
+docker compose --project-directory . -f config/docker-compose.yml up --build
 
 # Generate a new game content entry
 python3 scripts/new_game.py
@@ -408,7 +412,7 @@ python3 scripts/new_game.py
 
 ```bash
 # Requires CF_TUNNEL_TOKEN in .env and COMPOSE_PROFILES=public
-docker compose up --build -d
+docker compose --project-directory . -f config/docker-compose.yml up --build -d
 ```
 
 The `cloudflared` service establishes an outbound-only Cloudflare Tunnel to strachy.win — no inbound firewall ports need to be opened on the host.
@@ -476,4 +480,3 @@ When a new game is added via `scripts/new_game.py`:
 1. Copy `tests/pages/en-pong.test.ts` → `tests/pages/en-{slug}.test.ts` and update the URL, title, trivia snippet, control strings, and canvas dimensions.
 2. Copy `tests/pages/cs-pong.test.ts` → `tests/pages/cs-{slug}.test.ts` similarly.
 3. `content.test.ts` already validates all files in `src/content/games/` — no changes needed there.
-

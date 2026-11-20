@@ -4,7 +4,7 @@ import { expect, test } from '@playwright/test';
 // Helper: fetch a URL without following redirects and return the response.
 // ---------------------------------------------------------------------------
 async function fetchNoFollow(request: import('@playwright/test').APIRequestContext, path: string) {
-  return request.fetch(`http://localhost:4321${path}`, {
+  return request.fetch(path, {
     maxRedirects: 0,
     // Treat 3xx as non-error so the response object is returned rather than thrown
     failOnStatusCode: false,
