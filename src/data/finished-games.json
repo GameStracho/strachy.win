@@ -228,7 +228,7 @@
     "lastPlayedYear": 2020,
     "rank": 18,
     "hasAllAchievements": false,
-    "timesFinished": 6,
+    "timesFinished": 7,
     "additionalInfo": ["All bosses defeated on NG+2 (including DLCs)"],
     "additionalInfoCs": ["Všichni bossové poraženi na NG+2 (včetně rozšíření)"]
   },
@@ -2112,8 +2112,16 @@
     "lastPlayedYear": 2026,
     "rank": 169,
     "hasAllAchievements": false,
-    "timesFinished": 4,
-    "additionalInfo": ["3x with NmS, Domzak94 and Cpt. John 22"],
-    "additionalInfoCs": ["3x s hráči Nms, Domzak94 a Cpt. John 22"]
+    "timesFinished": 13,
+    "additionalInfo":
+    [
+      "5x with NmS + Domzak94 and/or Cpt. John 22",
+      "highest difficulty peaked: Ascent 4 (solo), Ascent 3 (co-op)"
+    ],
+    "additionalInfoCs":
+    [
+      "5x s hráči Nms + Domzak94 a/nebo Cpt. John 22",
+      "nejvyšší dokončená obtížnost: Ascent 4 (sám), Ascent 3 (kooperace)"
+    ]
   }
 ]
