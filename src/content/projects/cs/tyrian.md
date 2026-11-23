@@ -50,7 +50,7 @@ screenshots:
 
 V této hře se vydáváte na cestu vesmírem ve své kosmické lodi. Vaším cílem je vyhýbat se přilétajícím meteoritům a nepřátelským plavidlům a přežít, dokud v dané úrovni nezničíte dostatečný počet nepřátel. Na meteority a nepřátele můžete střílet ze své zbraně a udělovat jim tak poškození. Závěrečná úroveň navíc obsahuje **bosse** - náročnějšího protivníka s pokročilejším pohybem a útoky.
 
-Hra také nabízí **vylepšení**, jako je zvýšení poškození střel, rychlejší přebíjení, možnost používat dvě zbraně současně a další. Tato vylepšení lze zakoupit za herní měnu, kterou můžete získat za zasažení nepřítele, jeho zničení a úspěšné dokončení úrovně.
+Hra také nabízí **vylepšení**, jako je zvýšení poškození střel, rychlejší přebíjení, možnost používat dvě zbraně současně a další. Tato vylepšení lze zakoupit za herní měnu *(kredity)*, kterou můžete získat za zasažení nepřítele, jeho zničení a úspěšné dokončení úrovně.
 
 ### Poznámka
 Veškeré vizuální prvky jsem vytvořil sám s využitím následujících nástrojů:

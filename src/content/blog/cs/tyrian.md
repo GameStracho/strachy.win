@@ -7,9 +7,9 @@ postType: "DevLog"
 tags: ["Unity", "Herní vývoj"]
 ---
 
-Vítejte v mém vývojovém deníku (DevLogu) ke hře Tyrian, kterou jsem vytvořil v rámci předmětu Vývoj her I na FI MU. Tento dokument shrnuje můj týdenní postup prací na hře od začátku až do konce. Celkem mi tvorba tohoto projektu zabrala 107 hodin. Hra byla [vydána](https://drive.google.com/file/d/1ltnX7DHVYlzfpFXKW1vqu4-fwTjDCBVG/view?usp=sharing) 15. listopadu 2026 pro systémy Linux, Windows a Android.
+Vítejte v mém vývojovém deníku (DevLogu) ke hře [Tyrian](/cs/projects/tyrian), kterou jsem vytvořil v rámci předmětu Vývoj her I (Game Development I) na FI MU. Tento dokument shrnuje můj týdenní postup prací na hře od začátku až do konce. Celkem mi tvorba tohoto projektu zabrala 107 hodin. Hra byla vydána 15. listopadu 2026 pro systémy Linux, Windows a Android.
 
-**Prohlášení**
+#### Prohlášení
 Veškeré vizuální prvky jsem vytvořil sám s použitím následujících nástrojů:
 - [Blender](https://www.blender.org/) – modely
 - [jsfxr](https://sfxr.me/) – zvukové efekty
@@ -22,16 +22,16 @@ Veškeré vizuální prvky jsem vytvořil sám s použitím následujících ná
 - počet hodin: 7
 - milník: 1
 
-I když jsem tento týden neměl na práci na hře příliš mnoho času, s výsledky jsem docela spokojený. Přidal jsem základní pohyb vesmírné lodi, střelbu a padající meteory. Zatím jde vše hladce.
+I když jsem tento týden neměl na práci na hře příliš mnoho času, s výsledky jsem docela spokojený. Přidal jsem základní pohyb vesmírné lodi, střelbu a padající meteority. Zatím jde vše hladce.
 
 #### Přidáno
 - Ovladatelná zlatá vesmírná loď s konstantní rychlostí pohybu, která střílí červené projektily
-- Meteorický déšť – hnědé meteory padající z horní části obrazovky
+- Déšť meteoritů – hnědé meteority padající z horní části obrazovky
 - Omezená herní plocha s nastavitelnou velikostí
 - První 3 úrovně:
-  - Úroveň 1: větší a pomalejší meteory
-  - Úroveň 2: menší a rychlejší meteory
-  - Úroveň 3: meteory různých velikostí, jejichž rychlost odpovídá jejich velikosti
+  - Úroveň 1: větší a pomalejší meteority
+  - Úroveň 2: menší a rychlejší meteority
+  - Úroveň 3: meteority různých velikostí, jejichž rychlost odpovídá jejich velikosti
 
 - ![1. týden](/images/tyrian/week01.jpg)
 
@@ -55,13 +55,13 @@ Milník 2 ještě nebyl zveřejněn, takže jsem si nebyl úplně jistý, na če
 - počet hodin: 6
 - milník: 2
 
-Tento týden byl o něco lepší. Přidal jsem nový typ nepřítele – mimozemské lodě, které se pohybují ve stylu hry *Space Invaders* (neustále přejíždějí zleva doprava a po dosažení okraje se posunou o kus vpřed) a zároveň dokážou střílet. Barvu střel hráče jsem změnil na zelenou, aby se odlišily od střel nepřátel a nedocházelo k záměně. Kromě toho jsem přidal jednoduché zvukové efekty, díky nimž hra působí živěji. Zatím jsem nenarazil na žádné problémy.
+Tento týden byl o něco lepší. Přidal jsem nový typ nepřítele – mimozemské lodě, které se pohybují ve stylu hry *Space Invaders* (pohybují se zleva doprava a při nárazu na okraj se posunou dopředu) a zároveň dokážou střílet. Barvu střel hráče jsem změnil na zelenou, aby se odlišily od střel nepřátel. Kromě toho jsem přidal jednoduché zvukové efekty, díky nimž hra působí živěji. Zatím jsem nenarazil na žádné problémy.
 
 #### Přidáno
 - Nepřátelé ve stylu *Space Invaders*, kteří střílejí projektily v přímém směru
-- Kolize pro loď, střely, nepřátele, nepřátelské střely a meteory
-- „Továrna“ na nepřátele, která v pravidelných intervalech vytváří nové nepřátele až do stanoveného limitu
-- Zvukové efekty pro zásahy a střelbu, spravované pomocí `SoundFXManager`
+- Kolize pro loď, střely, nepřátele, nepřátelské střely a meteority
+- Továrna na nepřátele, která v pravidelných intervalech vytváří nové nepřátele až do stanoveného limitu
+- Zvukové efekty pro zásahy a střelbu, spravované pomocí `SoundFXManager`u
 
 #### Změněno
 - Barva střel hráče změněna na zelenou
@@ -74,9 +74,9 @@ Tento týden byl o něco lepší. Přidal jsem nový typ nepřítele – mimozem
 ---
 
 ### 4. týden (5. 10. – 11. 10.)
-- čas: 2,5 hod.
+- počet hodin: 2,5
 
-Tento týden jsem pracoval na vlastní grafice, konkrétně na modelu vesmírné lodi. Nejtěžší bylo po devítiměsíční pauze znovu přijít na to, jak ovládat Blender. Myslím, že model nakonec vypadá docela dobře. Také jsem upravil umístění směrového světla, aby scéna působila zajímavěji. Nakonec jsem zjistil, že zvukové efekty fungují pouze ve 3. úrovni, což jsem opravil.
+Tento týden jsem pracoval na vlastní grafice, konkrétně na modelu vesmírné lodi. Nejtěžší bylo po devítiměsíční pauze znovu přijít na to, jak ovládat Blender. Myslím si, že model nakonec vypadá docela dobře. Také jsem upravil umístění směrového světla, aby scéna působila zajímavěji. Nakonec jsem zjistil, že zvukové efekty fungují pouze ve 3. úrovni, což jsem opravil.
 
 #### Přidáno
 - Vlastní model lodi
@@ -95,25 +95,25 @@ Tento týden jsem pracoval na vlastní grafice, konkrétně na modelu vesmírné
 - počet hodin: 12
 - milník: 3
 
-Tento týden jsem pokračoval ve vylepšování grafiky vytvořením vlastních modelů pro meteory a projektily nepřátel. Překvapilo mě, jak dobře model meteoru vypadá, přestože jsem pouze mírně zdeformoval objekt koule. Později v průběhu týdne jsem také přidal systém zdraví a poškození při kolizích pro hráče, meteory a mimozemské lodě. Pokud hráč zemře, hra se prozatím ukončí. Dále jsem přidal varianty mimozemských lodí, které se chovají stejně, ale liší se hodnotami poškození a zdraví. Nakonec jsem do hry implementoval „cheat“ na nesmrtelnost, který hráče chrání před poškozením, dokud je aktivní.
+Tento týden jsem pokračoval ve vylepšování grafiky vytvořením vlastních modelů pro meteority a projektily nepřátel. Překvapilo mě, jak dobře model meteoru vypadá, i když je to jen mírně zdeformovaná koule. Později v průběhu týdne jsem také přidal systém zdraví a poškození při kolizích pro hráče, meteority a mimozemské lodě. Pokud hráč zemře, hra se prozatím vypne. Dále jsem přidal varianty mimozemských lodí, které mají sice stejné chování, ale liší se hodnotami poškození a zdraví. Nakonec jsem do hry implementoval „cheat“ na nesmrtelnost, který po aktivaci chrání hráče před veškerým poškozením.
 
 #### Přidáno
-- Zdraví a poškození při kolizích pro hráče, projektily, nepřátele a meteory
-- Ukazatele zdraví (health bary) nad hráčem, nepřáteli a meteory, které zobrazují zbývající množství zdraví
+- Zdraví a poškození při kolizích pro hráče, projektily, nepřátele a meteority
+- Ukazatele zdraví (health bary) nad hráčem, nepřáteli a meteority, které zobrazují zbývající množství zdraví
 - Prefab lodi sdílený napříč úrovněmi
 - Varianty nepřátel (mimozemských lodí) a projektilů, které se liší barvou, zdravím, poškozením a typem střel
-- Správce cheatů s funkcí „nesmrtelnost“ (aktivuje se klávesou `I`), která zabraňuje hráči utrpět poškození
-- Body (kredity), které lze získat poškozením mimozemských lodí a meteorů
+- Správce cheatů s „nesmrtelností“ (aktivuje se klávesou `I`), která zabraňuje hráči utrpět poškození
+- Kredity, které lze získat poškozením mimozemských lodí a meteorů
 - Stavy hry:
   - `PLAYING_LEVEL`
     - výchozí stav
   - `GAME_OVER`
     - aktivuje se po smrti hráče
     - ukončí hru (zavře herní okno)
-- Vlastní modely pro meteory a projektily mimozemských lodí
+- Vlastní modely pro meteority a projektily mimozemských lodí
 
 #### Změněno
-- Objekty při vzájemné kolizi nyní udělují poškození, namísto toho, aby se okamžitě zničily
+- Objekty při vzájemné kolizi nyní navzájem udělují poškození, místo toho, aby se okamžitě zničily
 - Upravena struktura prefabů lodí, nepřátel, projektilů a meteorů – vizuální prvky a kolizní zóny (collidery) byly přesunuty do podřízených herních objektů (child GOs)
 - Prefaby nepřátel a projektilů byly převedeny na „základní“ (base) prefaby (bez vizuální složky), které jsou sdíleny mezi jednotlivými variantami
 
@@ -125,19 +125,19 @@ Tento týden jsem pokračoval ve vylepšování grafiky vytvořením vlastních 
 - počet hodin: 22
 - milník: 4
 
-Tento týden byl zatím nejnáročnější, ale nakonec přinesl velkou satisfakci. Hlavním cílem byla aktualizace zbývajících modelů a přidání částicových efektů (particle effects). Překvapilo mě, o kolik lépe hra působí díky pouhým několika vizuálním efektům. Vytvořil jsem také alternativní model vesmírné lodi, který vypadá možná o něco lépe než ten původní, ačkoli oba mají své kouzlo. Možná později přidám do nastavení možnost výběru mezi jednotlivými modely. Na základě zpětné vazby od přátel jsem u obou modelů lodí upravil umístění trysek a změnil barvu pozadí na tmavě modrou – což se nakonec ukázalo jako skvělá změna. Zbyl mi dokonce čas i na vytvoření jednoduchého hlavního menu.
+Tento týden byl sice zatím nejnáročnější, ale zároveň nejvíce uspokojující. Hlavním cílem bylo aktualizovat zbývající modelů a přidat částicové efektů (particle effects). Překvapilo mě, jak moc se hra vylepšila přidáním pár vizuálních efektů. Vytvořil jsem rovněž alternativní model vesmírné lodi, který vypadá možná o něco lépe než ten původní, i když oba mají své kouzlo. Možná později přidám do nastavení možnost výběru mezi těmito modely. Na základě zpětné vazby od přátel jsem u obou modelů lodí upravil umístění trysek a změnil barvu pozadí na tmavě modrou – což se nakonec ukázalo jako skvělá změna. Zbyl mi dokonce čas i na vytvoření jednoduchého hlavního menu.
 
 #### Přidáno
-- Vlastní modely pro projektily, nepřátelské mimozemské lodě a meteory
+- Vlastní modely pro projektily, nepřátelské mimozemské lodě a meteority
 - Alternativní, detailnější model lodi
 - Vizuální částicové efekty:
   - plameny z trysek
-  - stopy za meteory
+  - stopy za meteority
   - výbuchy
   - pohybující se hvězdné pole na pozadí
 - Audio mixážní pult (Audio Mixer) se skupinami pro hudbu a zvukové efekty (SFX)
 - Importovány zdroje *TMP Essential Resources*
-- Hlavní menu s výběrem úrovní a závěrečnými titulky
+- Hlavní menu s výběrem úrovní a titulky
 
 #### Změněno
 - Úprava pozice a velikosti trysek na modelu lodi
@@ -158,25 +158,25 @@ Tento týden byl zatím nejnáročnější, ale nakonec přinesl velkou satisfak
 - hodiny: 20
 - milník: 5
 
-Hlavním cílem tohoto týdne bylo přidat nabídku možností, HUD a nabídku pozastavení, což se mi podařilo relativně snadno. Asi nejtěžší bylo implementovat pozastavení hry a správně spravovat herní stavy. Další docela obtížnou věcí, kterou jsem tento týden dělal, je hudba na pozadí, která doufám, že není tak špatná. Také jsem přidal zvukové efekty uživatelského rozhraní a podařilo se mi opravit pár chyb. Nakonec jsem aktualizoval chování mimozemských lodí (kromě azurové, na kterou jsem neměl čas), aby každá barva měla jiný pohyb, a připravil jsem funkce pro chování při řízení.
+Hlavním cílem tohoto týdne bylo přidat nabídku nastavení, HUD a pauzu, což se mi podařilo relativně snadno. Asi nejtěžší bylo implementovat pozastavení hry a správně přepínat herní stavy. Další docela náročnou věcí, kterou jsem tento týden dělal, byla hudba na pozadí, která snad není úplně špatná. Také jsem přidal zvukové efekty uživatelského rozhraní a podařilo se mi opravit pár chyb. Nakonec jsem aktualizoval chování mimozemských lodí (kromě tyrkysové, na kterou jsem neměl čas), aby každá barva měla jiný pohyb, a připravil jsem funkce pro ovládání řízení (steering controls).
 
 #### Přidáno
 - Herní rozhraní, které zobrazuje HUD a zprávy o událostech
 - Výběry horních tlačítek při zobrazení pohledu
 - Nabídka možností s posuvníky hlasitosti a ovládacími prvky
 - Zvuky výběru a kliknutí v uživatelském rozhraní
-- Knihovna herních nástrojů, která počítá *Eulerův krok* (pomocí vzorce *Forward Euler*) a *chování při hledání*
+- Knihovna herních nástrojů, která počítá *Eulerův krok* (pomocí vzorce *Forward Euler*) a *chování při hledání a řízení*
 
 #### Změněno
 - *Nastavení* přejmenováno na *Možnosti*
 - Odebrán příznak `DontDestroyOnLoad` z `UIManager`
 - Vypnuto ovládání hráče, když je hra pozastavena nebo skončena
 - Vylepšen vzhled nabídky
-- Změněno 3D rolloff zvuku z logaritmického na lineární
-- Aktualizován pohyb lodí, aby se zabránilo bombardování
+- Změněn 3D pokles zvuku z logaritmického na lineární
+- Aktualizován pohyb lodí, aby se nezvyšovala rychlost při diagonálním pohybu
 - Všechny mimozemské lodě se nyní objevují na náhodných pozicích na horním okraji hratelné oblasti
 - Oranžová mimozemská loď se již nepohybuje vpřed
-- Náhodný směr začátku oranžových a purpurových mimozemských lodí
+- Náhodný směr začátku pohybu oranžových a fialových mimozemských lodí
 
 #### Opraveno
 - Všechny mimozemské lodě se nyní objevují plně uvnitř hratelné oblasti
@@ -196,17 +196,17 @@ Hlavním cílem tohoto týdne bylo přidat nabídku možností, HUD a nabídku p
 - hodiny: 13
 - milník: 6
 
-Tento týden jsem dokončil úpravy chování mimozemských lodí – konkrétně té azurové, která se nyní pomalu pohybuje směrem dolů a zaměřuje se na hráče. Hlavní novinkou týdne bylo přidání závěrečného bosse, stylizovaného do podoby UFO. Nejtěžší bylo navrhnout, jaké útoky by měl boss používat, jaké stavy by měl mít a jak mezi nimi přecházet. Výsledná podoba bude pravděpodobně ještě vyžadovat drobné úpravy – například zmírnění agresivity útoku na krátkou vzdálenost –, ale tomu se budu věnovat až příští týden. Ostatní změny byly spíše menšího rozsahu.
+Tento týden jsem dokončil úpravy chování mimozemských lodí – konkrétně té tyrkysové, která se nyní pomalu pohybuje směrem dolů a zaměřuje se na hráče. Hlavní novinkou týdne bylo přidání závěrečného bosse, stylizovaného do podoby UFO. Nejtěžší bylo navrhnout, jaké útoky by měl boss používat, jaké stavy by měl mít a jak mezi nimi přecházet. Výsledná podoba bude pravděpodobně ještě vyžadovat drobné úpravy, jako například zmírnění agresivity útoku na krátkou vzdálenost, ale tomu se budu věnovat až příští týden. Ostatní změny byly spíše menšího rozsahu.
 
 #### Přidáno
-- Závěrečný boss (na konci 3. úrovně) disponující útoky na dálku, na blízko a silnou střelou, a schopností manévrovat
+- Závěrečný boss (na konci 3. úrovně) disponující útoky na dálku, na blízko, silnou střelou a schopností manévrovat
 
 #### Změněno
-- Azurová mimozemská loď se nyní pohybuje vpřed konstantní rychlostí a natáčí se směrem k hráči
+- Tyrkysová mimozemská loď se nyní pohybuje vpřed konstantní rychlostí a natáčí se směrem k hráči
 - Úrovně lze nyní vyhrát zničením dostatečného počtu nepřátel (včetně bosse)
 - Vyšší odměna (kredity) za zničení nepřátel nárazem
 - Zjednodušeno náhodné generování zvuků a jejich kopírování pomocí metod ve třídě `GameUtils`
-- Aktualizována grafika prvku `EventView`
+- Aktualizována grafika pohledu událostí
 - Zvýšena rychlost pohybu mimozemských lodí a rychlost jejich nabíjení zbraní
 
 - ![8. týden - boss](/images/tyrian/week08-boss.jpg)
@@ -219,36 +219,38 @@ Tento týden jsem dokončil úpravy chování mimozemských lodí – konkrétn�
 - hodiny: 23
 - milník: 7
 
-Tento týden jsem se zaměřil na dokončení a vyladění hry. Mezi nejvýraznější novinky patří možnost zakoupit vylepšení, animace lodi při vstupu do úrovně a ovládání pro mobilní zařízení. Také jsem se věnoval vyvážení hry – upravil jsem chování bosse, aby nebyl tak agresivní, a prodloužil celkovou délku souboje s ním. Přidal jsem rovněž „cheat“, díky kterému lze snadno získat velké množství kreditů a kdykoli si pořídit jakákoli vylepšení. Nakonec jsem upravil velikost všech tlačítek v uživatelském rozhraní, aby se na mobilních zařízeních lépe používala. Celkově pro mě bylo nejtěžší vytvořit vizuálně přitažlivé uživatelské rozhraní a navrhnout závěrečného bosse. Zbytek práce byl sice poměrně snadný, ale zároveň velmi časově náročný. Práce na této hře mě zkrátka moc bavila. #### Přidáno
+Tento týden jsem se zaměřil na dokončení a vyladění hry. Mezi nejvýraznější novinky patří možnost zakoupit vylepšení, animace lodi na začátku úrovně a ovládání pro mobilní zařízení. Také jsem se věnoval vyvážení hry – upravil jsem chování bosse, aby nebyl tak agresivní, a prodloužil jsem celkovou délku souboje s ním. Přidal jsem rovněž „cheat“, díky kterému lze snadno získat velké množství kreditů a kdykoli si pořídit jakákoliv vylepšení. Nakonec jsem upravil velikost všech tlačítek v uživatelském rozhraní, aby se na mobilních zařízeních lépe používala. Za celou dobu bylo pro mě nejtěžší vytvořit vizuálně přitažlivé uživatelské rozhraní a navrhnout závěrečného bosse. Zbytek práce byl sice poměrně snadný, ale zároveň velmi časově náročný. Práci na této hře jsem si ve výsledku velice užil.
+
+#### Přidáno
 - Cheat pro získání velkého množství kreditů
 - Menu vylepšení, které se objeví na začátku úrovně, kde si hráč může zakoupit následující vylepšení:
-  - **Průrazné projektily**: Projektily lodi prolétnou všemi nepřáteli a jsou zničeny až poté, co opustí hratelnou oblast
-  - **Zvýšené poškození projektily**: Projektily způsobují 2x poškození
+  - **Průrazné projektily**: Projektily lodi proletí všemi nepřáteli a jsou zničeny až po opuštění hratelné oblasti
+  - **Zvýšené poškození projektily**: Projektily způsobují dvojnásobné poškození
   - **Brnění**: Loď získává brnění v hodnotě 50 % maximálního zdraví
-  - **Dvojité dělo**: Loď střílí ze 2 bočních děl místo jednoho děla uprostřed
+  - **Dvojité dělo**: Loď střílí ze dvou bočních děl místo jednoho děla uprostřed
   - **Rychlejší střelba**: Rychlost nabíjení lodi se zvyšuje o 25 %
 - Logo hry na hlavní obrazovce
-- Kredit animátoru
-- Ukazatele zdraví pro meteory (opět, ale tentokrát menší, aby se snížil vizuální chaos)
-- Ikony mobilních ovládacích prvků pro možnosti
-- Animace vstupu lodi
-- Volitelné tlačítko *Hlavní nabídka* pro zobrazení *Událost*
+- Animátor v titulcích
+- Ukazatele zdraví pro meteority (opět, ale tentokrát menší, aby se snížil vizuální zmatek)
+- Ikony ovládání pro telefony do možností
+- Animace příletu lodi
+- Volitelné tlačítko *Hlavní nabídka* pro pohled událostí
 
 #### Změny
 - Po dokončení úrovně se zobrazí jedna ze 2 zpráv:
   - `Úroveň dokončena` na normální úrovni
   - `Vyhráli jste!` po poražení finálního bosse
-- Režim shody obrazovky plátna *v herním rozhraní* změněn z „zmenšení“ na „roztažení“, aby odpovídal plátnu *hlavní nabídky*
+- Režim obrazovky plátna *v herním rozhraní* změněn ze „zmenšení“ na „roztažení“, aby odpovídal plátnu *hlavní nabídky*
 - Boss začíná s aktivním štítem
-- Zvětšení velikosti textu zprávy o události
+- Zvětšení velikosti textu zpráv událostí
 - Dokončení úrovně nyní uděluje 500 kreditů
-- Ukazatele zdraví nyní zobrazují zbývající štít označený azurovou barvou a aktivní neporazitelnost označenou průhlednou žlutou barvou
+- Ukazatele zdraví nyní zobrazují zbývající štít označený tyrkysovou barvou a aktivní neporazitelnost označenou průhlednou žlutou barvou
 - Hudba na pozadí se nyní nerestartuje při načítání/restartování úrovně a návratu do hlavní nabídky
-- Meteory úrovně 1 a vesmírné lodě mimozemšťanů v úrovních 2 a 3 se liší velikostí
+- Meteority v 1. úrovní a vesmírné lodě mimozemšťanů v úrovních 2 a 3 se liší velikostí
 - Vyváženy všechny úrovně, aby byly obtížnější bez vylepšení
 - Snížena rychlost pohybu bosse při útoku na krátkou vzdálenost, aby byl méně agresivní
 - Model lodi nyní používá textury zapečené v Blenderu
-- Nahrazen starý vstupní systém novým vstupním systémem pro umožnění mobilního ovládání
+- Nahrazen starý systém ovládání novým systémem ovládání pro umožnění hraní na telefonu
 - Zmenšena tlačítka uživatelského rozhraní pro snadnější ovládání na mobilních zařízeních
 
 #### Opraveno

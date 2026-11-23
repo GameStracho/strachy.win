@@ -50,7 +50,7 @@ screenshots:
 
 In this game you go on a journey across the universe in you spaceship. Your goal is to avoid incoming meteors and alien vessels and survive until you destroy a sufficient amount of enemies in the level. You can destroy the meteors and aliens by shooting them with your weapon(s). The final level in the game also features a **boss** - a more difficult enemy with more complex movement and attacks.
 
-The game also features **upgrades** that increase projectile damage, reload speed, dual weapons and more. This upgrades can be purchased for in-game currency. You gain the currency for damaging enemies, destroying them and completing a level.
+The game also features **upgrades** that increase projectile damage, reload speed, dual weapons and more. This upgrades can be purchased for in-game currency. You gain the currency *(credits)* for damaging enemies, destroying them and completing a level.
 
 ### Disclaimer
 I created all visual assets on my own using the following tools:

@@ -7,9 +7,9 @@ postType: "DevLog"
 tags: ["Unity", "Game Development"]
 ---
 
-Welcome to my DevLog for the Tyrian game that I made in the scope of the Game Development I course at FI MU. This document summarizes my weekly progress on the game from the beginning to the end. In total, this project took me 107 hours to create. The game was [released](https://drive.google.com/file/d/1ltnX7DHVYlzfpFXKW1vqu4-fwTjDCBVG/view?usp=sharing) on 15th November 2026 on Linux, Windows and Android.
+Welcome to my DevLog for the [Tyrian](/en/projects/tyrian) game that I made in the scope of the Game Development I course at FI MU. This document summarizes my weekly progress on the game from the beginning to the end. In total, this project took me 107 hours to create. The game was released on 15th November 2026 on Linux, Windows and Android.
 
-**Disclaimer**
+#### Disclaimer
 I created all visual assets on my own using the following tools:
 - [Blender](https://www.blender.org/) -  models
 - [jsfxr](https://sfxr.me/) - sound effects
