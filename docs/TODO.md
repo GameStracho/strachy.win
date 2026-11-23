@@ -1,5 +1,7 @@
 ## Projects page update
 - přepsat detaily projektů a doplnit screenshoty
+- změnit velikost karet dohraných her, aby byla vždy stejná
+- opravit zlatý rámeček kolem Vampire Survivors
 
 ## Finalize Pong
 - dokončit hru `Pong` a zpřístupnit v nové verzi
