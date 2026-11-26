@@ -15,11 +15,11 @@ techStack:
 links:
   - label: "Vydané verze"
     url: "https://drive.google.com/file/d/1ltnX7DHVYlzfpFXKW1vqu4-fwTjDCBVG/view?usp=sharing"
-    indicator: "Google Disk ↗"
+    indicator: "Google Disk"
     blank: true
   - label: "Vývojový deník"
     url: "/cs/blog/tyrian/"
-    indicator: "blog ↗"
+    indicator: "blog"
 screenshots:
   - src: "/images/tyrian/week09-main-menu.jpg"
     alt: "Hlavní menu"

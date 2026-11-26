@@ -12,10 +12,10 @@ techStack:
 links:
   - label: "Overview"
     url: "/en/20-games-challenge/"
-    indicator: "overview ↗"
+    indicator: "overview"
   - label: "Pong Demo"
     url: "/en/20-games-challenge/pong/"
-    indicator: "pong ↗"
+    indicator: "pong"
 screenshots:
   - src: "/images/web-v1-0-0/pong-dark.png"
     alt: "Pong demo in dark theme"

@@ -12,10 +12,10 @@ techStack:
 links:
   - label: "Přehled"
     url: "/cs/20-games-challenge/"
-    indicator: "přehled ↗"
+    indicator: "přehled"
   - label: "Pong Demo"
     url: "/cs/20-games-challenge/pong/"
-    indicator: "pong ↗"
+    indicator: "pong"
 screenshots:
   - src: "/images/web-v1-0-0/pong-dark-cs.png"
     alt: "Ukázka hry Pong v tmavém režimu"

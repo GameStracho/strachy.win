@@ -14,7 +14,7 @@ techStack:
 links:
   - label: "Poznámky k vydání"
     url: "/cs/blog/web-v1-0-0/"
-    indicator: "blog ↗"
+    indicator: "blog"
 screenshots:
   - src: "/images/web-v1-0-0/home-page-dark-cs.png"
     alt: "Domovská stránka v tmavém režimu"

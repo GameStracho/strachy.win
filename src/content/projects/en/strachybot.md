@@ -14,7 +14,7 @@ techStack:
 links:
   - label: "Release Notes"
     url: "/en/blog/strachybot-v1-3-0/"
-    indicator: "blog ↗"
+    indicator: "blog"
 screenshots:
   - src: "/images/strachybot-v1-3-0/wordle-demo.png"
     alt: "Wordle mini-game in Discord"

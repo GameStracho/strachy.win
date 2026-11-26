@@ -15,7 +15,7 @@ techStack:
 links:
   - label: "Repozitář"
     url: "https://gitlab.fi.muni.cz/xstrach/pv178-project"
-    indicator: "GitLab ↗"
+    indicator: "GitLab"
     blank: true
 ---
 

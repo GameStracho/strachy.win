@@ -15,11 +15,11 @@ techStack:
 links:
   - label: "Stránky"
     url: "https://svcomp.strachy.win"
-    indicator: "sv-comp ↗"
+    indicator: "sv-comp"
     blank: true
   - label: "Repozitář"
     url: "https://gitlab.fi.muni.cz/xstrach/sv-comp"
-    indicator: "GitLab ↗"
+    indicator: "GitLab"
     blank: true
 ---
 

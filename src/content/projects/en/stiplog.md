@@ -15,15 +15,15 @@ techStack:
 links:
   - label: "Student Portal"
     url: "https://pb138-app.strachy.win"
-    indicator: "student ↗"
+    indicator: "student"
     blank: true
   - label: "Admin Console"
     url: "https://pb138-admin.strachy.win"
-    indicator: "admin ↗"
+    indicator: "admin"
     blank: true
   - label: "Mail"
     url: "https://pb138-mail.strachy.win"
-    indicator: "mail ↗"
+    indicator: "mail"
     blank: true
 ---
 

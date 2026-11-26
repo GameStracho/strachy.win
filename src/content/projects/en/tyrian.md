@@ -15,11 +15,11 @@ techStack:
 links:
   - label: "Release builds"
     url: "https://drive.google.com/file/d/1ltnX7DHVYlzfpFXKW1vqu4-fwTjDCBVG/view?usp=sharing"
-    indicator: "Google Drive ↗"
+    indicator: "Google Drive"
     blank: true
   - label: "DevLog"
     url: "/en/blog/tyrian/"
-    indicator: "blog ↗"
+    indicator: "blog"
 screenshots:
   - src: "/images/tyrian/week09-main-menu.jpg"
     alt: "Main menu"

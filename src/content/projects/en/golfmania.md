@@ -15,7 +15,7 @@ techStack:
 links:
   - label: "Repository"
     url: "https://gitlab.fi.muni.cz/xstrach/golfmania"
-    indicator: "GitLab ↗"
+    indicator: "GitLab"
     blank: true
 ---
 

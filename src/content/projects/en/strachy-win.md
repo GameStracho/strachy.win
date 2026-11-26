@@ -14,7 +14,7 @@ techStack:
 links:
   - label: "Release Notes"
     url: "/en/blog/web-v1-0-0/"
-    indicator: "blog ↗"
+    indicator: "blog"
 screenshots:
   - src: "/images/web-v1-0-0/home-page-dark.png"
     alt: "Homepage in dark theme"
