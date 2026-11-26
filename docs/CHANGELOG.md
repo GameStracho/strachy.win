@@ -1,4 +1,4 @@
-## [1.1.0] Web Must Grow - 2026-20-11
+## [1.1.0] Web Must Grow - 2026-11-26
 
 ### Added
 - Blog posts with an interactive search bar and image showcase
@@ -12,6 +12,8 @@
 - Linter and type checks to CI
 - Website logo
 - Automatic theme detection based on browser settings
+- Update date to project pages and blog posts
+- Publish to project pages
 
 ### Changed
 - Renamed CI/CD pipeline stages
@@ -31,6 +33,8 @@
 ### Removed
 - CI/CD pipeline restrictions to `main` branch
 - Nginx web server
+- Project page and blog post article padding
+- Long description from project pages
 
 ---
 
