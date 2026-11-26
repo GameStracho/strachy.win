@@ -1,7 +1,8 @@
 ---
 title: "⭐ How I made the Tyrian game"
 description: "Weekly progress summary for my first Unity game - Tyrian."
-date: 2026-11-15
+publishDate: 2026-11-15
+updateDate: 2026-11-23
 project: "Tyrian"
 postType: "DevLog"
 tags: ["Unity", "Game Development"]

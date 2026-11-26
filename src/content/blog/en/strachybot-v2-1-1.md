@@ -1,7 +1,7 @@
 ---
 title: "🤖 Songless improved"
 description: "Songless gets two new categories (Pop, CZ_SK Rap), an expanded Gaming category, smarter guess suggestions, and several bug fixes."
-date: 2026-09-11
+publishDate: 2026-09-11
 project: "StrachyBot"
 postType: "Patch Notes"
 tags: ["v2.1.1"]

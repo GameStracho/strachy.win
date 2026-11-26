@@ -4,5 +4,7 @@
   "description": "A collection of my personal and academic projects.",
   "links": "Links",
   "tech-stack": "Tech stack",
-  "gallery": "Gallery"
+  "gallery": "Gallery",
+  "published": "Published on",
+  "updated": "updated"
 }

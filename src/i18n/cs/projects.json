@@ -4,5 +4,7 @@
   "description": "Sbírka mých osobních a akademických projektů.",
   "links": "Odkazy",
   "tech-stack": "Použité technologie",
-  "gallery": "Galerie"
+  "gallery": "Galerie",
+  "published": "Zveřejněno dne",
+  "updated": "aktualizováno"
 }

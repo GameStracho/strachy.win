@@ -1,5 +1,6 @@
 ---
 title: "⛳ GolfMania"
+publishDate: 2026-09-25
 description: "3D mini-golf game with physics, dynamic lighting, and post-processing."
 longDescription: "A 3D mini-golf game featuring physics-based ball movement, dynamic lighting, fog, and custom post-processing effects, written in C++ with OpenGL 4.5."
 year: "2025–2026"

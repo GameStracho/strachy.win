@@ -1,7 +1,8 @@
 ---
 title: "⭐ Jak jsem vytvořil hru Tyrian"
 description: "Týdenní shrnutí pokroku na mé první hře v Unity – Tyrian."
-date: 2026-11-15
+publishDate: 2026-11-15
+updateDate: 2026-11-23
 project: "Tyrian"
 postType: "DevLog"
 tags: ["Unity", "Herní vývoj"]

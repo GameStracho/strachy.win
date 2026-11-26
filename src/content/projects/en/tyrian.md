@@ -1,5 +1,6 @@
 ---
 title: "⭐ Tyrian"
+publishDate: 2026-11-23
 description: "Sci-fi Shoot 'em up game"
 longDescription: "Sci-fi Shoot 'em up game"
 year: "2026"

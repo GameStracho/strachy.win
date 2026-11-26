@@ -11,7 +11,7 @@ const translate = useTranslations(lang as 'en' | 'cs');
 const allPosts = await getCollection('blog', (entry) => entry.slug.startsWith(`${lang}/`));
 
 // Sort by date (newest first)
-const sortedPosts = allPosts.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const sortedPosts = allPosts.sort((a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf());
 
 // Map into a clean object for React
 const postSummaries = sortedPosts.map((post) => {
@@ -21,8 +21,8 @@ const postSummaries = sortedPosts.map((post) => {
   return {
     title: post.data.title,
     description: post.data.description,
-    date: post.data.date.toLocaleDateString(lang),
-    dateRaw: post.data.date.toISOString(),
+    date: post.data.publishDate.toLocaleDateString(lang),
+    dateRaw: post.data.publishDate.toISOString(),
     url: `/${lang}/blog/${cleanSlug}`,
     project: post.data.project,
     postType: post.data.postType,

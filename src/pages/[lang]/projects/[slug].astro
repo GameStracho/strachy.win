@@ -48,10 +48,20 @@ const { Content } = await project.render();
     </div>
 
     {project.data.longDescription && (
-      <p class="text-brand-text-secondary text-lg mb-6 leading-relaxed">
+      <p class="text-brand-text-secondary text-lg mb-4 leading-relaxed">
         {project.data.longDescription}
       </p>
     )}
+
+    <p class="text-brand-text-ternary mb-4">
+      {translate('blog.published')}
+      {project.data.publishDate.toLocaleDateString(lang)}
+      {project.data.updateDate &&
+        <span>
+          ({translate('projects.updated')} {project.data.updateDate.toLocaleDateString(lang)})
+        </span>
+      }
+    </p>
 
     {project.data.links && project.data.links.length > 0 && (
       <div class="mb-6">

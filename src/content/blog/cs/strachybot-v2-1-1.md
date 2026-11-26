@@ -1,7 +1,7 @@
 ---
 title: "🤖 Vylepšení Songlessu"
 description: "Songless získává dvě nové kategorie (Pop, CZ_SK Rap), rozšířenou kategorii Gaming, chytřejší našeptávání tipů a několik oprav chyb."
-date: 2026-09-11
+publishDate: 2026-09-11
 project: "StrachyBot"
 postType: "Patch Notes"
 tags: ["v2.1.1"]

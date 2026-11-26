@@ -1,7 +1,7 @@
 ---
 title: "🤖 StrachyBot - Songless"
 description: "A new Songless game has been added to StrachyBot — guess the song within 6 attempts across 5 music categories with over 1,600 songs."
-date: 2026-09-01
+publishDate: 2026-09-01
 project: "StrachyBot"
 postType: "Patch Notes"
 tags: ["v2.1.0"]

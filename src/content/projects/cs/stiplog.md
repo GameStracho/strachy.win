@@ -1,5 +1,6 @@
 ---
 title: "🎓 StipLog"
+publishDate: 2026-09-25
 description: "Systém pro správu grantů a stipendií vytvořený 4členným týmem."
 longDescription: "Komplexní systém pro správu univerzitních grantů a stipendií vyvinutý v rámci 4členného týmového projektu pro předmět PB138. Nabízí automatizované procesy podávání žádostí pro studenty, vyhodnocovací rozhraní pro administrátory a integrovanou poštovní službu."
 year: "2026"

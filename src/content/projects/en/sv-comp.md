@@ -1,5 +1,6 @@
 ---
 title: "🔬 SV-COMP Evaluation Scripts"
+publishDate: 2026-09-25
 description: "Web application and CLI tools for evaluating SV-COMP competition results."
 longDescription: "Web application and CLI toolset for loading, evaluating, and visualizing verification results from the International Competition on Software Verification (SV-COMP). Facilitates automated benchmark aggregation, comparative tooling analysis, and interactive result visualization."
 year: "2025–2026"
