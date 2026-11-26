@@ -2,7 +2,6 @@
 title: "🏆 Tournament Manager"
 publishDate: 2026-09-25
 description: "Desktop app for managing ice-hockey tournaments with automated match generation."
-longDescription: "Desktop application developed for PV178 in C# with WPF and Avalonia for managing ice-hockey tournaments, featuring automated schedule and match generation, team statistics, and standings tracking."
 year: "2025"
 isActive: false
 order: 1

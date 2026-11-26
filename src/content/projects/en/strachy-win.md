@@ -2,7 +2,6 @@
 title: "🌐 strachy.win"
 publishDate: 2026-09-25
 description: "Personal portfolio and project hub built with Astro, React, and Tailwind CSS."
-longDescription: "Personal portfolio and project hub showcasing software and game development projects, featuring full internationalization, interactive playable demos, and blog articles."
 year: "2026"
 isActive: true
 order: 7

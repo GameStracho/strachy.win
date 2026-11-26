@@ -35,7 +35,6 @@ const projectsCollection = defineCollection({
     publishDate: z.date(),
     updateDate: z.date().optional(),
     description: z.string(),
-    longDescription: z.string().optional(),
     year: z.string(),
     isActive: z.boolean().default(false),
     order: z.number().int().default(0),

@@ -2,7 +2,6 @@
 title: "⭐ Tyrian"
 publishDate: 2026-11-23
 description: "Sci-fi Shoot 'em up hra"
-longDescription: "Sci-fi Shoot 'em up hra"
 year: "2026"
 isActive: false
 order: 8

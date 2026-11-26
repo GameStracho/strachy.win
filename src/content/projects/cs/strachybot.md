@@ -2,7 +2,6 @@
 title: "🤖 StrachyBot"
 publishDate: 2026-09-25
 description: "Všestranný Discord bot pro komunitní zábavu s minihrami a denními výzvami."
-longDescription: "Všestranný Discord bot navržený pro komunitní servery, nabízející multiplayerové minihry jako Wordle 2.0 s denními výzvami, piškvorky proti AI a vědomostní kvízy s mnoha tématy."
 year: "2026"
 isActive: true
 order: 6

@@ -2,7 +2,6 @@
 title: "🎓 StipLog"
 publishDate: 2026-09-25
 description: "Grants and scholarships administration system built by a 4-member team."
-longDescription: "Management system for university grants and scholarships administration, developed as a 4-member team project for the PB138 course. Provides automated application workflows for students, evaluation tools for administrators, and an integrated mail dispatch system."
 year: "2026"
 isActive: false
 order: 4

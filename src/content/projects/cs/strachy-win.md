@@ -2,7 +2,6 @@
 title: "🌐 strachy.win"
 publishDate: 2026-09-25
 description: "Osobní portfolio a rozcestník projektů postavený na Astro, React a Tailwind CSS."
-longDescription: "Osobní portfolio a rozcestník projektů představující vývoj softwaru a her, s plnou vícejazyčnou podporou, hratelnými ukázkami a blogovými články."
 year: "2026"
 isActive: true
 order: 7

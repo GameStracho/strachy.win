@@ -2,7 +2,6 @@
 title: "🔬 SV-COMP Evaluation Scripts"
 publishDate: 2026-09-25
 description: "Webová aplikace a CLI nástroje pro vyhodnocování výsledků soutěže SV-COMP."
-longDescription: "Webová aplikace a sada nástrojů pro příkazovou řádku určená k načítání, vyhodnocování a vizualizaci výsledků mezinárodní soutěže v ověřování softwaru (SV-COMP). Umožňuje automatické zpracování benchmarků a jejich interaktivní porovnávání."
 year: "2025–2026"
 isActive: false
 order: 3

@@ -2,7 +2,6 @@
 title: "🤖 StrachyBot"
 publishDate: 2026-09-25
 description: "Feature-rich Discord entertainment bot with multiplayer games and daily challenges."
-longDescription: "A versatile Discord bot designed for server communities, featuring multiplayer mini-games including Wordle 2.0 with Daily Challenges, automated Tic-Tac-Toe with AI opponents, and rich multi-category Trivia quizzes."
 year: "2026"
 isActive: true
 order: 6
