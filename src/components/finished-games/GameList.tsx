@@ -302,9 +302,9 @@ export default function GamesList({ games, lang }: { games: Game[]; lang: string
                       style={
                         {
                           padding: '4px',
-                          mask: 'radial-gradient(circle 20px at 32px calc(100% - 32px), transparent 0, transparent 20px, #fff 20.5px) content-box, linear-gradient(#fff 0 0)',
+                          mask: 'radial-gradient(circle 20px at 28px calc(100% - 28px), transparent 0, transparent 20px, #fff 20.5px) content-box, linear-gradient(#fff 0 0)',
                           WebkitMask:
-                            'radial-gradient(circle 20px at 32px calc(100% - 32px), transparent 0, transparent 20px, #fff 20.5px) content-box, linear-gradient(#fff 0 0)',
+                            'radial-gradient(circle 20px at 28px calc(100% - 28px), transparent 0, transparent 20px, #fff 20.5px) content-box, linear-gradient(#fff 0 0)',
                           WebkitMaskComposite: 'destination-out',
                           maskComposite: 'exclude',
                         } as React.CSSProperties
