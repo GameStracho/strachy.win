@@ -216,3 +216,75 @@ describe('Dark mode toggle aria-label', () => {
     }
   });
 });
+
+// ─── Anchor scroll offset ────────────────────────────────────────────────────
+
+describe('Anchor link scroll offset', () => {
+  test('html applies global scroll-padding-top larger than the sticky navbar', async () => {
+    const page = await newPage();
+    try {
+      for (const path of ['/en/', '/en/projects/strachybot/', '/en/blog/strachybot-v2-1-1/']) {
+        await page.goto(`${BASE_URL}${path}`);
+        const { scrollPaddingTop, navHeight } = await page.evaluate(() => {
+          const padding = Number.parseFloat(
+            getComputedStyle(document.documentElement).scrollPaddingTop
+          );
+          const nav = document.querySelector('nav');
+          return {
+            scrollPaddingTop: padding,
+            navHeight: nav ? nav.getBoundingClientRect().height : 0,
+          };
+        });
+        expect(navHeight).toBeGreaterThan(0);
+        expect(scrollPaddingTop).toBeGreaterThan(navHeight);
+      }
+    } finally {
+      await page.context().close();
+    }
+  });
+
+  test('clicking a same-page anchor link on StrachyBot keeps the heading below the navbar', async () => {
+    const page = await newPage();
+    try {
+      await page.goto(`${BASE_URL}/en/projects/strachybot/`);
+      const anchorLink = page.locator('article table a[href="#wordle"]');
+      await anchorLink.scrollIntoViewIfNeeded();
+      await anchorLink.click();
+
+      const { headingTop, navBottom } = await page.evaluate(() => {
+        const heading = document.getElementById('wordle');
+        const nav = document.querySelector('nav');
+        return {
+          headingTop: heading ? heading.getBoundingClientRect().top : -1,
+          navBottom: nav ? nav.getBoundingClientRect().bottom : -1,
+        };
+      });
+
+      expect(navBottom).toBeGreaterThan(0);
+      expect(headingTop).toBeGreaterThanOrEqual(navBottom);
+    } finally {
+      await page.context().close();
+    }
+  });
+
+  test('navigating directly to a hash URL on StrachyBot keeps the heading below the navbar', async () => {
+    const page = await newPage();
+    try {
+      await page.goto(`${BASE_URL}/cs/projects/strachybot/#wordle`);
+
+      const { headingTop, navBottom } = await page.evaluate(() => {
+        const heading = document.getElementById('wordle');
+        const nav = document.querySelector('nav');
+        return {
+          headingTop: heading ? heading.getBoundingClientRect().top : -1,
+          navBottom: nav ? nav.getBoundingClientRect().bottom : -1,
+        };
+      });
+
+      expect(navBottom).toBeGreaterThan(0);
+      expect(headingTop).toBeGreaterThanOrEqual(navBottom);
+    } finally {
+      await page.context().close();
+    }
+  });
+});

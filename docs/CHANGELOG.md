@@ -1,4 +1,4 @@
-## [1.1.0] Web Must Grow - 2026-11-26
+## [1.1.0] Web Must Grow - 2026-12-03
 
 ### Added
 - Blog posts with an interactive search bar and image showcase
@@ -29,6 +29,9 @@
 - Restructured components
 - Moved version indicator to a comment in the `Base` layout
 - Moved config files to `config` and documentation to `docs`
+
+### Fixed
+- Ofset header anchors for on-page navigation
 
 ### Removed
 - CI/CD pipeline restrictions to `main` branch

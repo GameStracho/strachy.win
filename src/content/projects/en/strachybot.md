@@ -89,6 +89,6 @@ Displays important information about the bot. Specifically, it shows an overview
 | `/info` | Displays important [information](#info) about the bot. |
 | `/songless` | Starts the [Songless](#songless) minigame. |
 | `/songless-guess` | Submits a guess to the latest active [Songless](#songless) game. Supports autocomplete for options. |
-| `/tic-tac-toe` | Starts a game of [Tic-Tac-Toe](#piškvorky-tic-tac-toe) with the option to choose an opponent. |
-| `/trivia` | Starts a [Trivia](#kvíz-trivia) minigame. |
+| `/tic-tac-toe` | Starts a game of [Tic-Tac-Toe](#tic-tac-toe) with the option to choose an opponent. |
+| `/trivia` | Starts a [Trivia](#quiz-trivia) minigame. |
 | `/wordle` | Starts a [Wordle](#wordle) minigame. |
