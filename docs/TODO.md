@@ -1,6 +1,6 @@
 ## Projects page update
 - přepsat detaily projektů a doplnit screenshoty
-- změnit velikost karet dohraných her, aby byla vždy stejná
+- posunout uživatele o trochu níž než je odkazovaný nadpis u odkazů na stejné stránce
 - opravit zlatý rámeček kolem Vampire Survivors
 
 ## Finalize Pong

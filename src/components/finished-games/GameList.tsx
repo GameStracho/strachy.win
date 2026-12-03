@@ -294,18 +294,17 @@ export default function GamesList({ games, lang }: { games: Game[]; lang: string
               const additionalInfo = lang === 'cs' ? game.additionalInfoCs : game.additionalInfo;
 
               return (
-                <div key={`${title} (${game.releaseYear})`} className="relative">
+                <div key={`${title} (${game.releaseYear})`} className="relative h-60">
                   {/* Diagonal shine line border — sweeps from top-right to bottom-left */}
                   {game.hasAllAchievements && (
                     <div
-                      className="pointer-events-none absolute overflow-hidden rounded-xl z-40"
+                      className="pointer-events-none absolute inset-0 overflow-hidden rounded-xl z-40"
                       style={
                         {
-                          inset: '-4px',
                           padding: '4px',
-                          mask: 'radial-gradient(circle 20px at 28px calc(100% - 28px), transparent 0, transparent 20px, #fff 20.5px) content-box, linear-gradient(#fff 0 0)',
+                          mask: 'radial-gradient(circle 20px at 32px calc(100% - 32px), transparent 0, transparent 20px, #fff 20.5px) content-box, linear-gradient(#fff 0 0)',
                           WebkitMask:
-                            'radial-gradient(circle 20px at 28px calc(100% - 28px), transparent 0, transparent 20px, #fff 20.5px) content-box, linear-gradient(#fff 0 0)',
+                            'radial-gradient(circle 20px at 32px calc(100% - 32px), transparent 0, transparent 20px, #fff 20.5px) content-box, linear-gradient(#fff 0 0)',
                           WebkitMaskComposite: 'destination-out',
                           maskComposite: 'exclude',
                         } as React.CSSProperties
@@ -329,9 +328,9 @@ export default function GamesList({ games, lang }: { games: Game[]; lang: string
                   )}
 
                   <div
-                    className={`relative flex bg-brand-bg-secondary rounded-xl overflow-hidden shadow-lg transition-all ${
+                    className={`relative flex h-full bg-brand-bg-secondary rounded-xl overflow-hidden shadow-lg transition-all ${
                       game.hasAllAchievements
-                        ? 'ring-4 ring-outset ring-yellow-400 shadow-yellow-400/20'
+                        ? 'border-4 border-yellow-400 shadow-yellow-400/20'
                         : 'border border-brand-border-primary'
                     }`}
                   >
@@ -359,7 +358,7 @@ export default function GamesList({ games, lang }: { games: Game[]; lang: string
                     )}
 
                     {/* Left Side: Cover Art */}
-                    <div className="relative w-1/3 min-h-[190px] bg-brand-bg-ternary flex-shrink-0">
+                    <div className="relative w-1/3 h-full bg-brand-bg-ternary flex-shrink-0">
                       <img
                         src={game.coverUrl}
                         alt={title}
@@ -369,8 +368,8 @@ export default function GamesList({ games, lang }: { games: Game[]; lang: string
                     </div>
 
                     {/* Right Side: Information */}
-                    <div className="w-2/3 p-4 flex flex-col">
-                      <div className="mb-2">
+                    <div className="w-2/3 h-full min-h-0 p-4 flex flex-col overflow-y-auto [scrollbar-width:thin]">
+                      <div className="mb-2 shrink-0">
                         <h3 className="text-lg font-bold text-brand-text-primary leading-tight pr-8">
                           {title}
                         </h3>
@@ -380,7 +379,7 @@ export default function GamesList({ games, lang }: { games: Game[]; lang: string
                       </div>
 
                       {/* Dynamic Platform Badges */}
-                      <div className="flex flex-wrap gap-1 mb-4">
+                      <div className="flex flex-wrap gap-1 mb-2 shrink-0">
                         {game.platforms.map((platform) => (
                           <span
                             key={platform}
@@ -391,7 +390,7 @@ export default function GamesList({ games, lang }: { games: Game[]; lang: string
                         ))}
                       </div>
 
-                      <div className="mt-auto text-xs text-brand-text-secondary space-y-1">
+                      <div className="mt-auto min-h-0 overflow-y-auto pr-1 [scrollbar-width:thin] text-xs text-brand-text-secondary space-y-1">
                         {game.lastPlayedYear !== game.firstFinishedYear && (
                           <p>
                             <span className="font-semibold">
@@ -400,15 +399,14 @@ export default function GamesList({ games, lang }: { games: Game[]; lang: string
                             {game.lastPlayedYear}
                           </p>
                         )}
-                        {additionalInfo &&
-                          additionalInfo.map((info, index) => (
-                            <p
-                              key={`${title}-${game.releaseYear}-info-${index}`}
-                              className="italic text-brand-text-secondary pt-2 mt-2 border-t border-brand-border-primary line-clamp-2"
-                            >
-                              {info}
-                            </p>
-                          ))}
+                        {additionalInfo?.map((info) => (
+                          <p
+                            key={`${title}-${game.releaseYear}-${info}`}
+                            className="italic text-brand-text-secondary pt-2 mt-2 border-t border-brand-border-primary"
+                          >
+                            {info}
+                          </p>
+                        ))}
                       </div>
                     </div>
                   </div>
