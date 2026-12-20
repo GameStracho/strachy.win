@@ -44,7 +44,7 @@ screenshots:
     alt: "Grant program creation (admin)"
 ---
 
-**StipLog** is a web-based platform for managing and tracking scholarships and grants. The platform is divided into three parts: a **student portal**, an **admin console**, and a shared backend **API**.
+**StipLog** is a web-based platform for managing and tracking scholarships and grants. The platform is divided into three parts: a [student portal](#student-portal), an [admin console](#admin-console), and a shared [backend API](#backend-api).
 
 The entire project was developed by a four-member team as part of the course *Fundamentals of Web Development and Markup Languages* at FI MU.
 
@@ -54,7 +54,7 @@ This section of the **StipLog** platform is designed primarily for students to *
 
 Students access the application using an account created by an administrator. They cannot register them themselves. Nevertheless, they can modify their details within their **profile settings**. If a student forgets their password, they can use the **password reset** feature, which sends an email containing a link to a page where a new password can be set.
 
-### Admin Panel
+### Admin Console
 
 In this web application, administrators can manage submitted applications and student records. The **dashboard** provides an overview for a specific period (semester), categorized by application status: *pending*, *rejected*, and *accepted*. Additionally, a summary of the total and remaining budget for the given period is displayed.
 
@@ -68,7 +68,7 @@ Finally, administrators can manage scholarship programs. While these programs re
 
 ### Backend API
 
-The core foundation of the entire **StipLog** platform is the backend API, which houses all the business logic shared between the **Student Portal** and the **Admin Panel**. This includes, in particular, functions for user authentication, student data import, application management, and much more. The API is built using *GraphQL* and interacts with a *PostgreSQL* database via the *Prisma* ORM.
+The core foundation of the entire **StipLog** platform is the backend API, which houses all the business logic shared between the **Student Portal** and the **Admin Console**. This includes, in particular, functions for user authentication, student data import, application management, and much more. The API is built using *GraphQL* and interacts with a *PostgreSQL* database via the *Prisma* ORM.
 
 The entire API can be easily launched using *Docker*, alongside services for storing uploaded files (*MinIO*), handling email communication (*Mailhog*), and managing the database (*Adminer*).
 
@@ -76,4 +76,4 @@ The entire API can be easily launched using *Docker*, alongside services for sto
 
 ### Team Work Distribution
 
-As previously mentioned, the project was developed by a four-member team. We divided the workload evenly based on our assigned roles. One team member developed the *Admin Panel*, while another built the *Student Portal*. The remaining team member and I shared the responsibility for the *Backend API*. I believe we worked very well together as a team, and the development process proceeded smoothly, without any issues.
+As previously mentioned, the project was developed by a four-member team. We divided the workload evenly based on our assigned roles. One team member developed the *Admin Console*, while another built the *Student Portal*. The remaining team member and I shared the responsibility for the *Backend API*. I believe we worked very well together as a team, and the development process proceeded smoothly, without any issues.

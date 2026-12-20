@@ -45,7 +45,7 @@ screenshots:
   
 ---
 
-**StipLog** je webová platforma pro správu a evidenci stipendií a grantů. Platforma je rozdělena na 3 části: **studentský portál**, **administrátorské rozhraní** a společné backend **API**.
+**StipLog** je webová platforma pro správu a evidenci stipendií a grantů. Platforma je rozdělena na 3 části: [studentský portál](#studentský-portál), [administrátorské rozhraní](#administrátorské-rozhraní) a společné [backend API](#backend-api).
 
 Celý projekt vznikl ve 4členném týmu v rámci předmětu *Základy webového vývoje a značkovacích jazyků* na FI MU.
 
