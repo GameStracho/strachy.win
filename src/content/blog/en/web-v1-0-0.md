@@ -1,7 +1,7 @@
 ---
 title: "🌐 Personal Website"
 description: "strachy.win launches — a personal portfolio with project showcases, a Pong demo, dark/light mode, and bilingual (EN/CS) support."
-date: 2026-06-22
+publishDate: 2026-06-22
 project: "strachy.win"
 postType: "Release"
 tags: ["v1.0.0"]

@@ -20,7 +20,8 @@ const blogCollection = defineCollection({
   schema: z.object({
     title: z.string(),
     description: z.string(),
-    date: z.date(),
+    publishDate: z.date(),
+    updateDate: z.date().optional(),
     project: z.string(),
     postType: z.string(),
     tags: z.array(z.string()).default([]),
@@ -31,8 +32,9 @@ const projectsCollection = defineCollection({
   type: 'content', // Folder of Markdown files
   schema: z.object({
     title: z.string(),
+    publishDate: z.date(),
+    updateDate: z.date().optional(),
     description: z.string(),
-    longDescription: z.string().optional(),
     year: z.string(),
     isActive: z.boolean().default(false),
     order: z.number().int().default(0),

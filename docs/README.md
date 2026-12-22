@@ -1,6 +1,6 @@
 # strachy.win
 
-Personal project hub and portfolio landing page — a clean, card-based site linking to all my subdomain projects.
+**strachy.win** is a web platform that serves as a hub for sharing my projects and games.
 
 [![Website](https://img.shields.io/website?url=https%3A%2F%2Fstrachy.win)](https://strachy.win)
 ![Astro](https://img.shields.io/badge/Astro-FF5D01?logo=astro&logoColor=white)

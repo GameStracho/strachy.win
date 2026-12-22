@@ -68,9 +68,12 @@ export default function GamesList({ games, lang }: { games: Game[]; lang: string
   // --- URL SYNC LOGIC --- //
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
-    if (params.has('q')) setSearchQuery(params.get('q')!);
-    if (params.has('years')) setSelectedYears(params.get('years')!.split(','));
-    if (params.has('platforms')) setSelectedPlatforms(params.get('platforms')!.split(','));
+    const q = params.get('q');
+    const years = params.get('years');
+    const platforms = params.get('platforms');
+    if (q !== null) setSearchQuery(q);
+    if (years !== null) setSelectedYears(years.split(','));
+    if (platforms !== null) setSelectedPlatforms(platforms.split(','));
     if (params.has('sort')) setSortBy(params.get('sort') as 'rank' | 'timesFinished');
     if (params.has('order')) setSortOrder(params.get('order') as 'asc' | 'desc');
     if (params.has('achievements')) setAchievementsOnly(params.get('achievements') === 'true');
@@ -82,9 +85,11 @@ export default function GamesList({ games, lang }: { games: Game[]; lang: string
   useEffect(() => {
     const handlePopState = () => {
       const params = new URLSearchParams(window.location.search);
+      const years = params.get('years');
+      const platforms = params.get('platforms');
       setSearchQuery(params.get('q') || '');
-      setSelectedYears(params.has('years') ? params.get('years')!.split(',') : []);
-      setSelectedPlatforms(params.has('platforms') ? params.get('platforms')!.split(',') : []);
+      setSelectedYears(years !== null ? years.split(',') : []);
+      setSelectedPlatforms(platforms !== null ? platforms.split(',') : []);
       setSortBy((params.get('sort') as 'rank' | 'timesFinished') || 'rank');
       setSortOrder((params.get('order') as 'asc' | 'desc') || 'asc');
       setAchievementsOnly(params.get('achievements') === 'true');
@@ -294,14 +299,13 @@ export default function GamesList({ games, lang }: { games: Game[]; lang: string
               const additionalInfo = lang === 'cs' ? game.additionalInfoCs : game.additionalInfo;
 
               return (
-                <div key={`${title} (${game.releaseYear})`} className="relative">
+                <div key={`${title} (${game.releaseYear})`} className="relative h-60">
                   {/* Diagonal shine line border — sweeps from top-right to bottom-left */}
                   {game.hasAllAchievements && (
                     <div
-                      className="pointer-events-none absolute overflow-hidden rounded-xl z-40"
+                      className="pointer-events-none absolute inset-0 overflow-hidden rounded-xl z-40"
                       style={
                         {
-                          inset: '-4px',
                           padding: '4px',
                           mask: 'radial-gradient(circle 20px at 28px calc(100% - 28px), transparent 0, transparent 20px, #fff 20.5px) content-box, linear-gradient(#fff 0 0)',
                           WebkitMask:
@@ -329,9 +333,9 @@ export default function GamesList({ games, lang }: { games: Game[]; lang: string
                   )}
 
                   <div
-                    className={`relative flex bg-brand-bg-secondary rounded-xl overflow-hidden shadow-lg transition-all ${
+                    className={`relative flex h-full bg-brand-bg-secondary rounded-xl overflow-hidden shadow-lg transition-all ${
                       game.hasAllAchievements
-                        ? 'ring-4 ring-outset ring-yellow-400 shadow-yellow-400/20'
+                        ? 'border-4 border-yellow-400 shadow-yellow-400/20'
                         : 'border border-brand-border-primary'
                     }`}
                   >
@@ -359,7 +363,7 @@ export default function GamesList({ games, lang }: { games: Game[]; lang: string
                     )}
 
                     {/* Left Side: Cover Art */}
-                    <div className="relative w-1/3 min-h-[190px] bg-brand-bg-ternary flex-shrink-0">
+                    <div className="relative w-1/3 h-full bg-brand-bg-ternary flex-shrink-0">
                       <img
                         src={game.coverUrl}
                         alt={title}
@@ -369,8 +373,8 @@ export default function GamesList({ games, lang }: { games: Game[]; lang: string
                     </div>
 
                     {/* Right Side: Information */}
-                    <div className="w-2/3 p-4 flex flex-col">
-                      <div className="mb-2">
+                    <div className="w-2/3 h-full min-h-0 p-4 flex flex-col overflow-y-auto [scrollbar-width:thin]">
+                      <div className="mb-2 shrink-0">
                         <h3 className="text-lg font-bold text-brand-text-primary leading-tight pr-8">
                           {title}
                         </h3>
@@ -380,7 +384,7 @@ export default function GamesList({ games, lang }: { games: Game[]; lang: string
                       </div>
 
                       {/* Dynamic Platform Badges */}
-                      <div className="flex flex-wrap gap-1 mb-4">
+                      <div className="flex flex-wrap gap-1 mb-2 shrink-0">
                         {game.platforms.map((platform) => (
                           <span
                             key={platform}
@@ -391,7 +395,7 @@ export default function GamesList({ games, lang }: { games: Game[]; lang: string
                         ))}
                       </div>
 
-                      <div className="mt-auto text-xs text-brand-text-secondary space-y-1">
+                      <div className="mt-auto min-h-0 overflow-y-auto pr-1 [scrollbar-width:thin] text-xs text-brand-text-secondary space-y-1">
                         {game.lastPlayedYear !== game.firstFinishedYear && (
                           <p>
                             <span className="font-semibold">
@@ -400,15 +404,14 @@ export default function GamesList({ games, lang }: { games: Game[]; lang: string
                             {game.lastPlayedYear}
                           </p>
                         )}
-                        {additionalInfo &&
-                          additionalInfo.map((info, index) => (
-                            <p
-                              key={`${title}-${game.releaseYear}-info-${index}`}
-                              className="italic text-brand-text-secondary pt-2 mt-2 border-t border-brand-border-primary line-clamp-2"
-                            >
-                              {info}
-                            </p>
-                          ))}
+                        {additionalInfo?.map((info) => (
+                          <p
+                            key={`${title}-${game.releaseYear}-${info}`}
+                            className="italic text-brand-text-secondary pt-2 mt-2 border-t border-brand-border-primary"
+                          >
+                            {info}
+                          </p>
+                        ))}
                       </div>
                     </div>
                   </div>

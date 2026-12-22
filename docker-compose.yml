@@ -1,0 +1,27 @@
+services:
+  # ── develop profile ──────────────────────────────────────────────────────────
+  astro-dev:
+    build:
+      context: .
+      dockerfile: config/Dockerfile
+    profiles: [develop]
+    ports:
+      - "${PORT:-80}:80"
+    restart: unless-stopped
+
+  # ── public profile ───────────────────────────────────────────────────────────
+  astro:
+    build:
+      context: .
+      dockerfile: config/Dockerfile
+    profiles: [public]
+    restart: unless-stopped
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    profiles: [public]
+    command: tunnel --no-autoupdate run
+    environment:
+      - TUNNEL_TOKEN=${CF_TUNNEL_TOKEN}
+    depends_on: [astro]
+    restart: unless-stopped

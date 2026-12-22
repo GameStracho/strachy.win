@@ -1,9 +1,9 @@
 ---
 title: "🤖 StrachyBot - Songless"
-description: "Do StrachyBota přibyla nová hra Songless — hádejte písničku do 6 pokusů v 5 hudebních kategoriích s přes 1 600 dostupnými písničkami."
-date: 2026-09-01
+description: "Do StrachyBota přibyla nová hra Songless — hádejte písničku do 6 pokusů v 5 hudebních kategoriích s více než 1 600 dostupnými písničkami."
+publishDate: 2026-09-01
 project: "StrachyBot"
-postType: "Patch Notes"
+postType: "Aktualizace"
 tags: ["v2.1.0"]
 ---
 

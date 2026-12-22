@@ -1,7 +1,7 @@
 ---
 title: "🤖 StrachyBot 2.0 is here!"
 description: "StrachyBot 2.0 brings command logging, improved Tic-Tac-Toe modes, and the source code is now open on GitHub."
-date: 2026-08-18
+publishDate: 2026-08-18
 project: "StrachyBot"
 postType: "Release"
 tags: ["v2.0.0"]

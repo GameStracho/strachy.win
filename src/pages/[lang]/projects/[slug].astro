@@ -47,11 +47,21 @@ const { Content } = await project.render();
       </div>
     </div>
 
-    {project.data.longDescription && (
-      <p class="text-brand-text-secondary text-lg mb-6 leading-relaxed">
-        {project.data.longDescription}
+    {project.data.description && (
+      <p class="text-brand-text-secondary text-lg mb-4 leading-relaxed">
+        {project.data.description}
       </p>
     )}
+
+    <p class="text-brand-text-ternary mb-4">
+      {translate('blog.published')}
+      {project.data.publishDate.toLocaleDateString(lang)}
+      {project.data.updateDate &&
+        <span>
+          ({translate('projects.updated')} {project.data.updateDate.toLocaleDateString(lang)})
+        </span>
+      }
+    </p>
 
     {project.data.links && project.data.links.length > 0 && (
       <div class="mb-6">
@@ -80,7 +90,7 @@ const { Content } = await project.render();
     )}
   </header>
 
-  <article class="max-w-3xl mx-auto py-6 px-4 prose dark:prose-invert lg:prose-lg max-w-none prose-a:text-brand-text-accent hover:prose-a:text-brand-text-accent-hover prose-code:bg-brand-bg-secondary prose-code:text-brand-text-accent">
+  <article class="max-w-3xl mx-auto px-4 prose dark:prose-invert lg:prose-lg max-w-none prose-a:text-brand-text-accent hover:prose-a:text-brand-text-accent-hover prose-code:bg-brand-bg-secondary prose-code:text-brand-text-accent">
     <Content />
 
     {project.data.screenshots && project.data.screenshots.length > 0 && (

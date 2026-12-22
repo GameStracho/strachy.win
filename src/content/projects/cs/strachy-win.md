@@ -1,7 +1,8 @@
 ---
 title: "🌐 strachy.win"
-description: "Osobní portfolio a rozcestník projektů postavený na Astro, React a Tailwind CSS."
-longDescription: "Osobní portfolio a rozcestník projektů představující vývoj softwaru a her, s plnou vícejazyčnou podporou, hratelnými ukázkami a blogovými články."
+publishDate: 2026-09-25
+updateDate: 2026-12-22
+description: "Osobní centrum pro projekty a hry"
 year: "2026"
 isActive: true
 order: 7
@@ -12,24 +13,30 @@ techStack:
   - name: "Bun"
   - name: "Docker"
 links:
-  - label: "Poznámky k vydání"
-    url: "/cs/blog/web-v1-0-0/"
-    indicator: "blog ↗"
+  - label: "Poznámky k aktualizaci"
+    url: "/cs/blog/web-v1-1-0/"
+    indicator: "blog"
+  - label: "Repozitář"
+    url: "https://github.com/GameStracho/strachy.win"
+    indicator: "GitHub"
+    blank: true
 screenshots:
-  - src: "/images/web-v1-0-0/home-page-dark-cs.png"
-    alt: "Domovská stránka v tmavém režimu"
-  - src: "/images/web-v1-0-0/20-games-challenge-dark-cs.png"
-    alt: "20 Games Challenge v tmavém režimu"
-  - src: "/images/web-v1-0-0/home-page-light-cs.png"
-    alt: "Domovská stránka ve světlém režimu"
-  - src: "/images/web-v1-0-0/20-games-challenge-light-cs.png"
-    alt: "20 Games Challenge ve světlém režimu"
+  - src: "/images/web-v1-1-0/home-cs.png"
+    alt: "Domovská stránka"
+  - src: "/images/web-v1-1-0/project-detail-cs.png"
+    alt: "Detail projektu"
+  - src: "/images/web-v1-1-0/gallery-cs.png"
+    alt: "Galerie"
+  - src: "/images/web-v1-1-0/gallery-maximized-cs.png"
+    alt: "Zvětšená galerie"
+  - src: "/images/web-v1-1-0/blog-cs.png"
+    alt: "Blog"
+  - src: "/images/web-v1-1-0/blog-post-cs.png"
+    alt: "Příspěvek na blogu"
+  - src: "/images/web-v1-1-0/finished-games-cs.png"
+    alt: "Seznam dohraných her"
 ---
 
-**strachy.win** je centrální rozcestník pro mé osobní projekty, hratelné hry a technické zápisky.
+**strachy.win** je webová platforma, která slouží jako centrum, kde sdílím své projekty a hry. Webové stránky disponují jednoduchým vzhledem, který je dostupný v tmavém a světlém režimu s podporou českého a anglického jazyka. Toto rozhraní je automaticky přizpůsobeno na základě **nastavení prohlížeče**.
 
-### Architektura
-- **Ostrovní architektura Astro**: Extrémně rychlé statické generování stránek s volitelnou hydratací interaktivních komponent.
-- **Tailwind CSS a tmavý režim**: Jednotný vizuální styl s plynulými přechody mezi režimy a stránkami.
-- **Lokalizace (i18n)**: Nativní podpora pro češtinu a angličtinu.
-- **Komplexní CI/CD**: Automatické testování pomocí Playwright v GitHub Actions.
+Na této webové platformě se můžete dočíst o všech mých dokončených projektech. O nových aktualizacích projektů vždy informuji v sekci [blogu](/cs/blog/). Webové stránky obsahují rovněž i [hry](/cs/20-games-challenge/), které můžete hrát přímo v prohlížeči, ať už sami nebo i s přáteli. V této sekci se můžete také setkat se hrami exportovanými z herních enginů Godot a Unity. Exportované hry se ovšem nedají hrát online ve více hráčích.

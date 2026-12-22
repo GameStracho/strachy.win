@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslations } from '../../i18n/utils';
 import FilterButton from '../FilterButton';
 import MultiSelect from '../MultiSelect';
@@ -20,9 +20,12 @@ type PostSummary = {
 // Colored badge styles per post type — only post type gets color treatment
 const getPostTypeStyles = (postType: string) => {
   const type = postType.toLowerCase();
-  if (type === 'release') return 'bg-green-600/15 text-green-400 border-green-500/40';
-  if (type === 'patch notes') return 'bg-blue-500/15 text-blue-400 border-blue-500/40';
-  if (type === 'devlog') return 'bg-purple-500/15 text-purple-400 border-purple-500/40';
+  if (type === 'release' || type === 'vydání')
+    return 'bg-green-600/15 text-green-400 border-green-500/40';
+  if (type === 'patch notes' || type === 'aktualizace')
+    return 'bg-blue-500/15 text-blue-400 border-blue-500/40';
+  if (type === 'devlog' || type === 'vývojový deník')
+    return 'bg-purple-500/15 text-purple-400 border-purple-500/40';
   if (type === 'announcement') return 'bg-yellow-500/15 text-yellow-400 border-yellow-500/40';
   return 'bg-brand-bg-ternary text-brand-text-secondary border-transparent';
 };
@@ -57,10 +60,14 @@ export default function BlogList({ posts, lang }: { posts: PostSummary[]; lang: 
   // --- URL SYNC --- //
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
-    if (params.has('q')) setSearchQuery(params.get('q')!);
-    if (params.has('years')) setSelectedYears(params.get('years')!.split(','));
-    if (params.has('projects')) setSelectedProjects(params.get('projects')!.split(','));
-    if (params.has('types')) setSelectedPostTypes(params.get('types')!.split(','));
+    const q = params.get('q');
+    const years = params.get('years');
+    const projects = params.get('projects');
+    const types = params.get('types');
+    if (q !== null) setSearchQuery(q);
+    if (years !== null) setSelectedYears(years.split(','));
+    if (projects !== null) setSelectedProjects(projects.split(','));
+    if (types !== null) setSelectedPostTypes(types.split(','));
     if (params.has('sort')) setSortOrder(params.get('sort') as 'newest' | 'oldest');
     if (params.has('filter')) setShowFilters(params.get('filter') === 'true');
     setIsInitialized(true);
@@ -69,10 +76,13 @@ export default function BlogList({ posts, lang }: { posts: PostSummary[]; lang: 
   useEffect(() => {
     const handlePopState = () => {
       const params = new URLSearchParams(window.location.search);
+      const years = params.get('years');
+      const projects = params.get('projects');
+      const types = params.get('types');
       setSearchQuery(params.get('q') || '');
-      setSelectedYears(params.has('years') ? params.get('years')!.split(',') : []);
-      setSelectedProjects(params.has('projects') ? params.get('projects')!.split(',') : []);
-      setSelectedPostTypes(params.has('types') ? params.get('types')!.split(',') : []);
+      setSelectedYears(years !== null ? years.split(',') : []);
+      setSelectedProjects(projects !== null ? projects.split(',') : []);
+      setSelectedPostTypes(types !== null ? types.split(',') : []);
       setSortOrder((params.get('sort') as 'newest' | 'oldest') || 'newest');
       setShowFilters(params.has('filter') ? params.get('filter') === 'true' : false);
     };

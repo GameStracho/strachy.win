@@ -10,6 +10,7 @@ beforeAll(async () => {
     cwd: projectRoot,
     stdout: 'ignore',
     stderr: 'ignore',
+    env: { ...process.env, ASTRO_TELEMETRY_DISABLED: '1' },
   });
 
   // Poll until the preview server is ready (up to 20 s)

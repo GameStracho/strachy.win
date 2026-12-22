@@ -1,5 +1,3 @@
-import React from 'react';
-
 type FilterButtonProps = {
   isActive: boolean;
   onClick: () => void;
@@ -8,6 +6,7 @@ type FilterButtonProps = {
 export default function FilterButton({ isActive, onClick }: FilterButtonProps) {
   return (
     <button
+      type="button"
       onClick={onClick}
       className={`p-3 rounded-xl border transition-colors flex items-center justify-center ${
         isActive
