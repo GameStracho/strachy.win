@@ -14,7 +14,7 @@ techStack:
   - name: "Blazor"
   - name: "Docker"
 links:
-  - label: "Živé demo"
+  - label: "Živá ukázka"
     url: "https://svcomp.strachy.win"
     indicator: "sv-comp"
     blank: true
