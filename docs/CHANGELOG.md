@@ -1,4 +1,4 @@
-## [1.1.0] Web Must Grow - 2026-12-03
+## [1.1.0] Web Must Grow - 2026-12-22
 
 ### Added
 - Blog posts with an interactive search bar and image showcase
@@ -13,7 +13,7 @@
 - Website logo
 - Automatic theme detection based on browser settings
 - Update date to project pages and blog posts
-- Publish to project pages
+- Publish date to project pages
 
 ### Changed
 - Renamed CI/CD pipeline stages

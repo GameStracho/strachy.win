@@ -1,6 +1,3 @@
-## Projects page update
-- přepsat detaily projektů a doplnit screenshoty
-
 ## Finalize Pong
 - dokončit hru `Pong` a zpřístupnit v nové verzi
 - opravit název a ikonu stránky Pong
