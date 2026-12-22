@@ -1,7 +1,7 @@
 ---
 title: "🎮 Pong"
 publishDate: 2026-12-22
-description: "Remake of classic Pong in the Godot Engine"
+description: "Remake of classic Pong"
 year: "2026"
 isActive: false
 order: 5
@@ -15,6 +15,10 @@ links:
   - label: "Live Demo"
     url: "/en/20-games-challenge/pong/"
     indicator: "pong"
+  - label: "Repository"
+    url: "https://github.com/GameStracho/pong"
+    indicator: "GitHub"
+    blank: true
 screenshots:
   - src: "/images/web-v1-0-0/pong-dark.png"
     alt: "Demo in dark theme"

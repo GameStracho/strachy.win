@@ -19,6 +19,11 @@ links:
   - label: "Pozvat bota"
     url: "https://discord.com/oauth2/authorize?client_id=1024635572591001630&permissions=378880&integration_type=0&scope=bot+applications.commands"
     indicator: "discord"
+    blank: true
+  - label: "Repozitář"
+    url: "https://github.com/GameStracho/StrachyBot"
+    indicator: "GitHub"
+    blank: true
 screenshots:
   - src: "/images/strachybot-v1-3-0/wordle-demo.png"
     alt: "Minihra Wordle"

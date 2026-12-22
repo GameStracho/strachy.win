@@ -1,7 +1,7 @@
 ---
 title: "🎮 Pong"
 publishDate: 2026-12-22
-description: "Předělávka klasického Pongu v Godot Enginu"
+description: "Předělávka klasického Pongu"
 year: "2026"
 isActive: false
 order: 5
@@ -15,6 +15,10 @@ links:
   - label: "Živá ukázka"
     url: "/cs/20-games-challenge/pong/"
     indicator: "pong"
+  - label: "Repozitář"
+    url: "https://github.com/GameStracho/pong"
+    indicator: "GitHub"
+    blank: true
 screenshots:
   - src: "/images/web-v1-0-0/pong-dark-cs.png"
     alt: "Ukázka hry v tmavém režimu"
