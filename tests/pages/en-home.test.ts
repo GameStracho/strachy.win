@@ -39,8 +39,8 @@ test('has at least one project with Active badge', async () => {
   expect(await page.locator('text=Active').count()).toBeGreaterThan(0);
 });
 
-test('"20 Games Challenge" card has a link to /en/projects/20-games-challenge/', async () => {
-  expect(await page.locator('a[href="/en/projects/20-games-challenge/"]').count()).toBe(1);
+test('"Pong" card has a link to /en/projects/pong/', async () => {
+  expect(await page.locator('a[href="/en/projects/pong/"]').count()).toBe(1);
 });
 
 test('nav logo links to /en/', async () => {

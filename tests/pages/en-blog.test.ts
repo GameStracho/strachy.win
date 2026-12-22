@@ -21,7 +21,7 @@ test('blog post markdown links have target="_blank"', async () => {
 
 test('project details markdown links have target="_blank"', async () => {
   await page.goto(`${BASE_URL}/cs/projects/golfmania/`);
-  const link = page.locator('article a[href="https://pb138-admin.strachy.win"]');
+  const link = page.locator('article a[href="https://visitlab.fi.muni.cz/"]');
   expect(await link.count()).toBe(1);
   expect(await link.getAttribute('target')).toBe('_blank');
 });

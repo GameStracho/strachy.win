@@ -79,7 +79,8 @@ export const onRequest = defineMiddleware(async (context, next) => {
 
   // --- 5. Rewrite 404s to the locale-specific error page ---
   if (response.status === 404) {
-    const i18nConfig = (context.locals as any).i18n;
+    const i18nConfig = (context.locals as { i18n?: { locales?: string[]; defaultLocale?: string } })
+      .i18n;
     const locales: string[] = i18nConfig?.locales || [...SUPPORTED_LOCALES];
     const defaultLocale: string = i18nConfig?.defaultLocale || DEFAULT_LOCALE;
 

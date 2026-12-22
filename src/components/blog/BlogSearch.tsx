@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { useTranslations } from '../../i18n/utils';
 
 type PostSummary = {

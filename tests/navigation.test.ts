@@ -14,17 +14,11 @@ afterAll(async () => {
   await page.context().close();
 });
 
-test('Home → 20 Games Challenge via card link', async () => {
+test('Home → Pong project → Pong game', async () => {
   await page.goto(`${BASE_URL}/en/`);
-  await page.locator('a[href="/en/projects/20-games-challenge/"]').click();
-  await page.waitForURL('**/en/projects/20-games-challenge/');
-  expect(new URL(page.url()).pathname).toBe('/en/projects/20-games-challenge/');
-  await page.locator('a[href="/en/20-games-challenge/"]').click();
-  await page.waitForURL('**/en/20-games-challenge/');
-  expect(new URL(page.url()).pathname).toBe('/en/20-games-challenge/');
-});
-
-test('Games list → Pong game via list row', async () => {
+  await page.locator('a[href="/en/projects/pong/"]').click();
+  await page.waitForURL('**/en/projects/pong/');
+  expect(new URL(page.url()).pathname).toBe('/en/projects/pong/');
   await page.locator('a[href="/en/20-games-challenge/pong/"]').click();
   await page.waitForURL('**/en/20-games-challenge/pong/');
   expect(new URL(page.url()).pathname).toBe('/en/20-games-challenge/pong/');

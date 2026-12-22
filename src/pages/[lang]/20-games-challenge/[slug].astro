@@ -20,8 +20,8 @@ const { name, engineJs, viewportWidth, viewportHeight } = entry.data;
 const translate = useTranslations(lang as 'en' | 'cs');
 
 // Fetch the game specific copies from the global translation dictionaries
-const trivia = translate(`games.${slug}.trivia`) as string;
-const controls = (translate(`games.${slug}.controls`) as string[]) || [];
+const trivia = translate(`games.${slug}.trivia`);
+const controls = translate<string[]>(`games.${slug}.controls`) || [];
 ---
 
 <Base lang={lang} title={`${name}`} description={trivia.substring(0, 160)}

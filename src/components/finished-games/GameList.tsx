@@ -68,9 +68,12 @@ export default function GamesList({ games, lang }: { games: Game[]; lang: string
   // --- URL SYNC LOGIC --- //
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
-    if (params.has('q')) setSearchQuery(params.get('q')!);
-    if (params.has('years')) setSelectedYears(params.get('years')!.split(','));
-    if (params.has('platforms')) setSelectedPlatforms(params.get('platforms')!.split(','));
+    const q = params.get('q');
+    const years = params.get('years');
+    const platforms = params.get('platforms');
+    if (q !== null) setSearchQuery(q);
+    if (years !== null) setSelectedYears(years.split(','));
+    if (platforms !== null) setSelectedPlatforms(platforms.split(','));
     if (params.has('sort')) setSortBy(params.get('sort') as 'rank' | 'timesFinished');
     if (params.has('order')) setSortOrder(params.get('order') as 'asc' | 'desc');
     if (params.has('achievements')) setAchievementsOnly(params.get('achievements') === 'true');
@@ -82,9 +85,11 @@ export default function GamesList({ games, lang }: { games: Game[]; lang: string
   useEffect(() => {
     const handlePopState = () => {
       const params = new URLSearchParams(window.location.search);
+      const years = params.get('years');
+      const platforms = params.get('platforms');
       setSearchQuery(params.get('q') || '');
-      setSelectedYears(params.has('years') ? params.get('years')!.split(',') : []);
-      setSelectedPlatforms(params.has('platforms') ? params.get('platforms')!.split(',') : []);
+      setSelectedYears(years !== null ? years.split(',') : []);
+      setSelectedPlatforms(platforms !== null ? platforms.split(',') : []);
       setSortBy((params.get('sort') as 'rank' | 'timesFinished') || 'rank');
       setSortOrder((params.get('order') as 'asc' | 'desc') || 'asc');
       setAchievementsOnly(params.get('achievements') === 'true');
