@@ -3,7 +3,7 @@ title: "🤖 StrachyBot 2.0 je tady!"
 description: "StrachyBot 2.0 přináší logování příkazů, vylepšené Piškvorky a zdrojový kód je nyní veřejně dostupný na GitHubu."
 publishDate: 2026-08-18
 project: "StrachyBot"
-postType: "Release"
+postType: "Vydání"
 tags: ["v2.0.0"]
 ---
 

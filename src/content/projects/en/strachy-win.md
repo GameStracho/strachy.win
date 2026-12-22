@@ -13,7 +13,7 @@ techStack:
   - name: "Bun"
   - name: "Docker"
 links:
-  - label: "Release Notes"
+  - label: "Patch Notes"
     url: "/en/blog/web-v1-1-0/"
     indicator: "blog"
   - label: "Repository"

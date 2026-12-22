@@ -4,7 +4,7 @@ description: "Týdenní shrnutí pokroku na mé první hře v Unity – Tyrian."
 publishDate: 2026-11-15
 updateDate: 2026-11-23
 project: "Tyrian"
-postType: "DevLog"
+postType: "Vývojový deník"
 tags: ["Unity", "Herní vývoj"]
 ---
 

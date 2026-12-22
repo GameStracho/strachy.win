@@ -3,7 +3,7 @@ title: "🌐 Expanze webových stránek"
 description: "Rozšíření webu o detaily projektů, blog a seznam dohraných her"
 publishDate: 2026-12-22
 project: "strachy.win"
-postType: "Patch Notes"
+postType: "Aktualizace"
 tags: ["v1.1.0"]
 ---
 

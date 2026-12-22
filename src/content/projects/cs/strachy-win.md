@@ -13,7 +13,7 @@ techStack:
   - name: "Bun"
   - name: "Docker"
 links:
-  - label: "Poznámky k vydání"
+  - label: "Poznámky k aktualizaci"
     url: "/cs/blog/web-v1-1-0/"
     indicator: "blog"
   - label: "Repozitář"

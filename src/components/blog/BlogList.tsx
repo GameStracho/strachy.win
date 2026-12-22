@@ -20,9 +20,9 @@ type PostSummary = {
 // Colored badge styles per post type — only post type gets color treatment
 const getPostTypeStyles = (postType: string) => {
   const type = postType.toLowerCase();
-  if (type === 'release') return 'bg-green-600/15 text-green-400 border-green-500/40';
-  if (type === 'patch notes') return 'bg-blue-500/15 text-blue-400 border-blue-500/40';
-  if (type === 'devlog') return 'bg-purple-500/15 text-purple-400 border-purple-500/40';
+  if (type === 'release' || type === 'vydání') return 'bg-green-600/15 text-green-400 border-green-500/40';
+  if (type === 'patch notes' || type === 'aktualizace') return 'bg-blue-500/15 text-blue-400 border-blue-500/40';
+  if (type === 'devlog' || type === 'vývojový deník') return 'bg-purple-500/15 text-purple-400 border-purple-500/40';
   if (type === 'announcement') return 'bg-yellow-500/15 text-yellow-400 border-yellow-500/40';
   return 'bg-brand-bg-ternary text-brand-text-secondary border-transparent';
 };
