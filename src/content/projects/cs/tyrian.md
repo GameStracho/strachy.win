@@ -52,7 +52,7 @@ V této hře se vydáváte na cestu vesmírem ve své kosmické lodi. Vaším c�
 
 Hra také nabízí **vylepšení**, jako je zvýšení poškození střel, rychlejší přebíjení, možnost používat dvě zbraně současně a další. Tato vylepšení lze zakoupit za herní měnu *(kredity)*, kterou můžete získat za zasažení nepřítele, jeho zničení a úspěšné dokončení úrovně.
 
-### Poznámka
+### Prohlášení
 Veškeré vizuální prvky jsem vytvořil sám s využitím následujících nástrojů:
 - [Blender](https://www.blender.org/) – modely
 - [jsfxr](https://sfxr.me/) – zvukové efekty

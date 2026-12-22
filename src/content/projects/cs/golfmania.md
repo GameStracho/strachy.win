@@ -49,6 +49,6 @@ Plná verze hry obsahuje pouze jednu krátkou úroveň, která musela být zjedn
 Na to, že se jednalo o moji první dokončenou hru, jsem s výsledkem nakonec spokojený. Při tvorbě hry jsem se hlavně naučil, že vytváření vlastního herního enginu je velmi náročné a obdivuji nadšence, kteří se tomuto vývoji věnují.  
  
 
-### Poznámka
+### Prohlášení
 
 Veškeré modely a textury jsem vytvořil sám. Při tvorbě efektů a pokročilých funkcí OpenGL nad rámec předmětu jsem čerpal zejména z webových stránek [LearnOpenGL](https://learnopengl.com/). Ve hře jsem použil font [Aseprite](https://fontstruct.com/fontstructions/show/2260539/aseprite-9). Umělá inteligence (AI) nebyla nijak použita během tvorby tohoto projektu.
