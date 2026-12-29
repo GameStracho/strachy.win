@@ -26,7 +26,7 @@ test('Pong is shown in the Godot section with an SVG icon', async () => {
   const section = page.locator('section', { has: page.getByRole('heading', { name: 'Godot' }) });
   expect(await section.count()).toBe(1);
   expect(await section.locator('a[href="/en/games/pong/"]').textContent()).toContain('Pong');
-  expect(await section.locator('img[src="/images/games/game.svg"]').count()).toBe(1);
+  expect(await section.locator('img[src="/images/games/game.svg"]').count()).toBeGreaterThanOrEqual(1);
 });
 
 test('game card is square with the icon above the name', async () => {

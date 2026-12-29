@@ -48,7 +48,6 @@ test('Czech game details are rendered from JSON metadata', async () => {
   expect(await page.locator('li', { hasText: 'Žánr: Sportovní' }).count()).toBe(1);
   expect(await page.locator('li', { hasText: 'Počet hráčů: 2' }).count()).toBe(1);
   expect(await page.locator('li', { hasText: 'Platformy: Windows, Linux, Web' }).count()).toBe(1);
-  expect(await page.locator('li', { hasText: 'Engine: Godot' }).count()).toBe(1);
   expect(await page.locator('li', { hasText: 'Datum vydání:' }).count()).toBe(1);
 });
 

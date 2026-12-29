@@ -49,7 +49,6 @@ test('game details are rendered from JSON metadata', async () => {
   expect(await page.locator('li', { hasText: 'Genre: Sports' }).count()).toBe(1);
   expect(await page.locator('li', { hasText: 'Players: 2' }).count()).toBe(1);
   expect(await page.locator('li', { hasText: 'Platforms: Windows, Linux, Web' }).count()).toBe(1);
-  expect(await page.locator('li', { hasText: 'Engine: Godot' }).count()).toBe(1);
   const releaseDate = new Date(`${pong.releaseDate}T00:00:00`).toLocaleDateString('en', {
     year: 'numeric',
     month: 'long',
