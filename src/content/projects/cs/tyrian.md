@@ -39,10 +39,10 @@ screenshots:
 
 ### Parametry
 
-- Žánr: Shoot 'em up (střílečka)
-- Hráči: pro jednoho hráče
-- Platformy: Windows, Linux a Android
-- Herní engine: Unity
+- **Žánr:** Shoot 'em up (střílečka)
+- **Hráči:** pro jednoho hráče
+- **Platformy:** Windows, Linux a Android
+- **Herní engine:** Unity
 
 ### Popis
 

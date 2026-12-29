@@ -17,5 +17,6 @@
   "load-error": "The game could not be loaded.",
   "fullscreen": "Fullscreen",
   "minimize": "Minimize",
-  "not-announced": "Not announced"
+  "not-announced": "Not announced",
+  "parameters": "Parametry"
 }

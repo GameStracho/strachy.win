@@ -17,5 +17,6 @@
   "load-error": "Hru se nepodařilo načíst.",
   "fullscreen": "Celá obrazovka",
   "minimize": "Zmenšit",
-  "not-announced": "Nepotvrzeno"
+  "not-announced": "Nepotvrzeno",
+  "parameters": "Parametry"
 }

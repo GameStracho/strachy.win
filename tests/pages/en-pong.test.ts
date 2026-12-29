@@ -24,7 +24,7 @@ test('has exactly one h1 reading "Pong"', async () => {
 });
 
 test('"Description" section heading is present', async () => {
-  expect(await page.locator('h2', { hasText: 'Description' }).count()).toBe(1);
+  expect(await page.locator('h3', { hasText: 'Description' }).count()).toBe(1);
 });
 
 test('English description is present', async () => {
@@ -32,7 +32,7 @@ test('English description is present', async () => {
 });
 
 test('"Controls" section heading is present', async () => {
-  expect(await page.locator('h2', { hasText: 'Controls' }).count()).toBe(1);
+  expect(await page.locator('h3', { hasText: 'Controls' }).count()).toBe(1);
 });
 
 test('W/S player 1 control is listed', async () => {
@@ -48,7 +48,7 @@ test('arrow key player 2 control is listed', async () => {
 test('game details are rendered from JSON metadata', async () => {
   expect(await page.locator('li', { hasText: 'Genre: Sports' }).count()).toBe(1);
   expect(await page.locator('li', { hasText: 'Players: 2' }).count()).toBe(1);
-  expect(await page.locator('li', { hasText: 'Platforms: Web' }).count()).toBe(1);
+  expect(await page.locator('li', { hasText: 'Platforms: Windows, Linux, Web' }).count()).toBe(1);
   expect(await page.locator('li', { hasText: 'Engine: Godot' }).count()).toBe(1);
   const releaseDate = new Date(`${pong.releaseDate}T00:00:00`).toLocaleDateString('en', {
     year: 'numeric',
@@ -56,6 +56,37 @@ test('game details are rendered from JSON metadata', async () => {
     day: 'numeric',
   });
   expect(await page.locator('li', { hasText: `Release date: ${releaseDate}` }).count()).toBe(1);
+});
+
+test('game information matches the rendered Markdown typography', async () => {
+  const markdownPage = await page.context().newPage();
+  try {
+    await markdownPage.goto(`${BASE_URL}/en/blog/web-v1-0-0/`);
+    const gameArticle = page.locator('article > .prose');
+    const markdownArticle = markdownPage.locator('article.prose');
+
+    const getTextStyle = (element: Element) => {
+      const style = getComputedStyle(element);
+      return {
+        color: style.color,
+        fontSize: style.fontSize,
+        lineHeight: style.lineHeight,
+        listStyleType: style.listStyleType,
+      };
+    };
+
+    expect(await gameArticle.locator('p').first().evaluate(getTextStyle)).toEqual(
+      await markdownArticle.locator('p').first().evaluate(getTextStyle)
+    );
+    expect(await gameArticle.locator('ul').first().evaluate(getTextStyle)).toEqual(
+      await markdownArticle.locator('ul').first().evaluate(getTextStyle)
+    );
+    expect(await gameArticle.locator('li').first().evaluate(getTextStyle)).toEqual(
+      await markdownArticle.locator('li').first().evaluate(getTextStyle)
+    );
+  } finally {
+    await markdownPage.close();
+  }
 });
 
 test('canvas has width=1152 and height=648', async () => {
@@ -94,14 +125,63 @@ test('game assets load only after Play and fullscreen can be minimized', async (
   await minimizeButton.click();
   expect(
     await page.locator('#game-wrapper').evaluate((wrapper) => wrapper.parentElement?.tagName)
-  ).toBe('SECTION');
+  ).toBe('DIV');
 });
 
 test('game icon sits beside the left-aligned title', async () => {
-  const header = page.locator('article > header');
+  const header = page.locator('article > .prose > header');
   expect(await header.locator('img[src="/images/games/game.svg"]').count()).toBe(1);
   expect(await header.locator('h1').count()).toBe(1);
   expect(await header.locator('div.flex > img + h1').count()).toBe(1);
+  const centerOffset = await header.locator('div.flex').evaluate((row) => {
+    const icon = row.querySelector('img');
+    const title = row.querySelector('h1');
+    if (!icon || !title) throw new Error('Game icon or title is missing.');
+    const iconRect = icon.getBoundingClientRect();
+    const titleRect = title.getBoundingClientRect();
+    return Math.abs(iconRect.top + iconRect.height / 2 - (titleRect.top + titleRect.height / 2));
+  });
+  expect(centerOffset).toBeLessThan(1);
+  const iconMargins = await header.locator('img').evaluate((icon) => {
+    const style = getComputedStyle(icon);
+    return [style.marginTop, style.marginBottom];
+  });
+  expect(iconMargins).toEqual(['0px', '0px']);
+});
+
+test('game page sections use consistent mb-8 spacing', async () => {
+  const article = page.locator('article > .prose');
+  expect(await article.locator('h3').count()).toBe(4);
+
+  const headings = await article
+    .locator('h3')
+    .evaluateAll((elements) => elements.map((element) => element.getAttribute('class')));
+  expect(headings).toEqual(Array(4).fill('!mt-0 !mb-8'));
+
+  const sections = article.locator(':scope > section');
+  expect(await sections.count()).toBe(4);
+  expect(await sections.nth(0).getAttribute('class')).toBe('mb-8');
+  expect(await sections.nth(1).getAttribute('class')).toBe('mb-8');
+  expect(await sections.nth(2).getAttribute('class')).toBe('mb-8');
+
+  const spacing = await article.evaluate((root) => {
+    const header = root.querySelector('header');
+    const parametersHeading = root.querySelector('section h3');
+    if (!header || !parametersHeading)
+      throw new Error('Game header or Parameters heading is missing.');
+    const headingStyle = getComputedStyle(parametersHeading);
+    return {
+      gapAfterHeader:
+        parametersHeading.getBoundingClientRect().top - header.getBoundingClientRect().bottom,
+      headingMarginTop: headingStyle.marginTop,
+      headingMarginBottom: headingStyle.marginBottom,
+    };
+  });
+  expect(spacing).toEqual({
+    gapAfterHeader: 0,
+    headingMarginTop: '0px',
+    headingMarginBottom: '32px',
+  });
 });
 
 test('back link points to /en/games/ with label "← Games"', async () => {

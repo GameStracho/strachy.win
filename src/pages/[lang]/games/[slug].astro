@@ -52,118 +52,119 @@ const playerCount =
   backLabel={translate('games.index.title')}
 >
   <article class="mx-auto max-w-4xl text-left">
-    <header class="mb-10">
-      <div class="flex items-center gap-5">
-        <img
-          src={icon}
-          alt=""
-          width="80"
-          height="80"
-          class="h-16 w-16 shrink-0 object-contain sm:h-20 sm:w-20"
-        />
-        <h1 class="text-3xl font-bold text-brand-text-accent sm:text-4xl">{name}</h1>
-      </div>
-
-      <ul class="mt-6 list-disc space-y-2 pl-6 text-brand-text-secondary sm:columns-2">
-        <li><strong>{translate('games.index.genre')}:</strong> {gameInfo.genre}</li>
-        <li><strong>{translate('games.index.players')}:</strong> {playerCount}</li>
-        <li><strong>{translate('games.index.platforms')}:</strong> {platforms.join(', ')}</li>
-        <li><strong>{translate('games.index.engine')}:</strong> {engine}</li>
-        <li><strong>{translate('games.index.release-date')}:</strong> {formattedReleaseDate}</li>
-      </ul>
-    </header>
-
-    <section class="mb-8">
-      <h2 class="mb-3 text-xl font-semibold text-brand-text-primary">
-        {translate('games.index.description-heading')}
-      </h2>
-      <p class="leading-relaxed text-brand-text-secondary">{gameInfo.description}</p>
-    </section>
-
-    <section class="mb-10">
-      <h2 class="mb-3 text-xl font-semibold text-brand-text-primary">
-        {translate('games.index.controls')}
-      </h2>
-      <ul class="list-disc space-y-1 pl-6 leading-relaxed text-brand-text-secondary">
-        {gameInfo.controls.map((control) => <li>{control}</li>)}
-      </ul>
-    </section>
-
-    <section>
-      <h2 class="mb-4 text-xl font-semibold text-brand-text-primary">
-        {translate('games.index.play-game')}
-      </h2>
-
-      <div
-        id="game-wrapper"
-        class="relative w-full overflow-hidden rounded-2xl border border-brand-border-primary bg-black shadow-md"
-        style={`max-width:${viewportWidth}px;aspect-ratio:${viewportWidth}/${viewportHeight};`}
-        data-game-player
-        data-game-engine={engine}
-        data-game-slug={slug}
-        data-game-width={viewportWidth}
-        data-engine-js={engineJs}
-        data-init-js={initJs}
-        data-unity-config={JSON.stringify(unityConfig ?? null)}
-        data-load-error={translate('games.index.load-error')}
-        data-loading={translate('games.index.loading')}
-        data-minimize-label={translate('games.index.minimize')}
-      >
-        <canvas
-          id="canvas"
-          width={viewportWidth}
-          height={viewportHeight}
-          class="hidden h-full w-full"
-          tabindex="0"
-          aria-label={name}
-        ></canvas>
-
-        <div
-          id="game-start-overlay"
-          class="absolute inset-0 flex items-center justify-center bg-black/70"
-        >
-          <button
-            id="game-play"
-            type="button"
-            class="inline-flex items-center gap-3 rounded-xl border border-brand-border-primary bg-brand-bg-secondary px-6 py-3 text-lg font-semibold text-brand-text-primary shadow-lg transition-colors hover:border-brand-border-accent hover:text-brand-text-accent-hover"
-          >
-            <svg class="h-6 w-6 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M8 5v14l11-7z" />
-            </svg>
-            <span>{translate('games.index.play')}</span>
-          </button>
+    <div class="prose dark:prose-invert lg:prose-lg max-w-none prose-a:text-brand-text-accent hover:prose-a:text-brand-text-accent-hover prose-code:bg-brand-bg-secondary prose-code:text-brand-text-accent">
+      <header class="mt-0 mb-0">
+        <div class="flex items-center gap-5">
+          <img
+            src={icon}
+            alt=""
+            width="80"
+            height="80"
+            class="!my-0 h-16 w-16 shrink-0 object-contain sm:h-20 sm:w-20"
+          />
+          <h1 class="!my-0">{name}</h1>
         </div>
+      </header>
 
-        <div
-          id="status"
-          class="hidden invisible absolute inset-0 flex flex-col items-center justify-center gap-4 bg-black/70 p-6 text-center"
-        >
-          <progress id="status-progress" class="w-1/2 accent-sky-400"></progress>
-          <div id="status-notice" class="hidden text-white"></div>
-        </div>
-      </div>
+      <section class="mb-8">
+        <h3 class="!mt-4">{translate('games.index.parameters')}</h3>
+        <ul>
+          <li><strong>{translate('games.index.genre')}:</strong> {gameInfo.genre}</li>
+          <li><strong>{translate('games.index.players')}:</strong> {playerCount}</li>
+          <li><strong>{translate('games.index.platforms')}:</strong> {platforms.join(', ')}</li>
+          <li><strong>{translate('games.index.engine')}:</strong> {engine}</li>
+          <li><strong>{translate('games.index.release-date')}:</strong> {formattedReleaseDate}</li>
+        </ul>
+      </section>
 
-      <div class="mt-3 flex justify-end">
-        <button
-          id="game-fullscreen"
-          type="button"
-          class="hidden inline-flex items-center gap-2 rounded-lg border border-brand-border-primary bg-brand-bg-secondary px-3 py-2 text-sm font-medium text-brand-text-secondary transition-colors hover:border-brand-border-accent hover:text-brand-text-accent-hover"
-          aria-label={translate('games.index.fullscreen')}
-        >
-          <svg
-            class="h-5 w-5"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            viewBox="0 0 24 24"
-            aria-hidden="true"
+      <section class="mb-8">
+        <h3>{translate('games.index.description-heading')}</h3>
+        <p>{gameInfo.description}</p>
+      </section>
+
+      <section class="mb-8">
+        <h3>{translate('games.index.controls')}</h3>
+        <ul>
+          {gameInfo.controls.map((control) => <li>{control}</li>)}
+        </ul>
+      </section>
+
+      <section>
+        <h3>{translate('games.index.play-game')}</h3>
+
+        <div class="not-prose">
+          <div
+            id="game-wrapper"
+            class="relative w-full overflow-hidden rounded-2xl border border-brand-border-primary bg-black shadow-md"
+            style={`max-width:${viewportWidth}px;aspect-ratio:${viewportWidth}/${viewportHeight};`}
+            data-game-player
+            data-game-engine={engine}
+            data-game-slug={slug}
+            data-game-width={viewportWidth}
+            data-engine-js={engineJs}
+            data-init-js={initJs}
+            data-unity-config={JSON.stringify(unityConfig ?? null)}
+            data-load-error={translate('games.index.load-error')}
+            data-loading={translate('games.index.loading')}
+            data-minimize-label={translate('games.index.minimize')}
           >
-            <path stroke-linecap="round" stroke-linejoin="round" d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m13-5v3a2 2 0 0 1-2 2h-3" />
-          </svg>
-          <span>{translate('games.index.fullscreen')}</span>
-        </button>
-      </div>
-    </section>
+            <canvas
+              id="canvas"
+              width={viewportWidth}
+              height={viewportHeight}
+              class="hidden h-full w-full"
+              tabindex="0"
+              aria-label={name}
+            ></canvas>
+
+            <div
+              id="game-start-overlay"
+              class="absolute inset-0 flex items-center justify-center bg-black/70"
+            >
+              <button
+                id="game-play"
+                type="button"
+                class="inline-flex items-center gap-3 rounded-xl border border-brand-border-primary bg-brand-bg-secondary px-6 py-3 text-lg font-semibold text-brand-text-primary shadow-lg transition-colors hover:border-brand-border-accent hover:text-brand-text-accent-hover"
+              >
+                <svg class="h-6 w-6 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M8 5v14l11-7z" />
+                </svg>
+                <span>{translate('games.index.play')}</span>
+              </button>
+            </div>
+
+            <div
+              id="status"
+              class="hidden invisible absolute inset-0 flex flex-col items-center justify-center gap-4 bg-black/70 p-6 text-center"
+            >
+              <progress id="status-progress" class="w-1/2 accent-sky-400"></progress>
+              <div id="status-notice" class="hidden text-white"></div>
+            </div>
+          </div>
+
+          <div class="mt-3 flex justify-end">
+            <button
+              id="game-fullscreen"
+              type="button"
+              class="hidden inline-flex items-center gap-2 rounded-lg border border-brand-border-primary bg-brand-bg-secondary px-3 py-2 text-sm font-medium text-brand-text-secondary transition-colors hover:border-brand-border-accent hover:text-brand-text-accent-hover"
+              aria-label={translate('games.index.fullscreen')}
+            >
+              <svg
+                class="h-5 w-5"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m13-5v3a2 2 0 0 1-2 2h-3" />
+              </svg>
+              <span>{translate('games.index.fullscreen')}</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
   </article>
 </Base>
 

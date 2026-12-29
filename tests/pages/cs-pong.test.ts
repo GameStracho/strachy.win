@@ -23,7 +23,7 @@ test('has exactly one h1 reading "Pong"', async () => {
 });
 
 test('"Popis" section heading is present', async () => {
-  expect(await page.locator('h2', { hasText: 'Popis' }).count()).toBe(1);
+  expect(await page.locator('h3', { hasText: 'Popis' }).count()).toBe(1);
 });
 
 test('Czech description is present', async () => {
@@ -31,7 +31,7 @@ test('Czech description is present', async () => {
 });
 
 test('"Ovládání" section heading is present', async () => {
-  expect(await page.locator('h2', { hasText: 'Ovládání' }).count()).toBe(1);
+  expect(await page.locator('h3', { hasText: 'Ovládání' }).count()).toBe(1);
 });
 
 test('W/S player 1 Czech control is listed', async () => {
@@ -47,7 +47,7 @@ test('arrow key player 2 Czech control is listed', async () => {
 test('Czech game details are rendered from JSON metadata', async () => {
   expect(await page.locator('li', { hasText: 'Žánr: Sportovní' }).count()).toBe(1);
   expect(await page.locator('li', { hasText: 'Počet hráčů: 2' }).count()).toBe(1);
-  expect(await page.locator('li', { hasText: 'Platformy: Web' }).count()).toBe(1);
+  expect(await page.locator('li', { hasText: 'Platformy: Windows, Linux, Web' }).count()).toBe(1);
   expect(await page.locator('li', { hasText: 'Engine: Godot' }).count()).toBe(1);
   expect(await page.locator('li', { hasText: 'Datum vydání:' }).count()).toBe(1);
 });

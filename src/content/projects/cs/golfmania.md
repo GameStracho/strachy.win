@@ -33,10 +33,10 @@ screenshots:
 
 ### Parametry
 
-- Žánr: Nenáročné
-- Hráči: Pro jednoho hráče
-- Platformy: Windows a Linux
-- Herní engine: [Visitlab Common Framework](https://visitlab.fi.muni.cz/)
+- **Žánr:** Nenáročné
+- **Hráči:** Pro jednoho hráče
+- **Platformy:** Windows a Linux
+- **Herní engine:** [Visitlab Common Framework](https://visitlab.fi.muni.cz/)
 
 ### Popis
 
