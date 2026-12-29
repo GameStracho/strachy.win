@@ -75,24 +75,20 @@ StrachyDotWin/
     │   ├── Footer.astro      # Copyright footer
     │   ├── ProjectCard.astro # Card component for project listings
     │   ├── CardLink.astro    # Link row inside a ProjectCard
-    │   └── GameListRow.astro # Ordered game list entry on the challenge hub page
+    │   └── games/
+    │       ├── GamesList.tsx # Searchable game catalog grouped by engine
+    │       └── GameCard.tsx  # Linked game card with SVG icon
     ├── content/
     │   ├── config.ts         # Astro content collection schema (games)
     │   └── games/            # One JSON file per game (content collection entries)
     │       └── {slug}.json   # e.g. pong.json
     └── pages/
-        ├── en/
-        │   ├── index.astro                    # EN landing page
-        │   └── 20-games-challenge/
-        │       ├── index.astro                # EN challenge hub (game list)
-        │       └── [slug]/
-        │           └── index.astro            # EN dynamic game page
-        └── cs/
-            ├── index.astro                    # CS landing page
-            └── 20-games-challenge/
-                ├── index.astro                # CS challenge hub
-                └── [slug]/
-                    └── index.astro            # CS dynamic game page
+        ├── index.astro                        # Root locale redirect
+        └── [lang]/
+            ├── index.astro                    # Localized landing page
+            └── games/
+                ├── index.astro                # Games catalog
+                └── [slug].astro               # Dynamic game page
 ```
 
 ---
@@ -170,15 +166,15 @@ Astro's file-based routing under `src/pages/` directly produces the desired URL 
 
 | URL | Source file |
 |---|---|
-| `/en/` | `src/pages/en/index.astro` |
-| `/en/20-games-challenge/` | `src/pages/en/20-games-challenge/index.astro` |
-| `/en/20-games-challenge/{slug}/` | `src/pages/en/20-games-challenge/[slug]/index.astro` |
-| `/cs/` | `src/pages/cs/index.astro` |
-| `/cs/20-games-challenge/` | `src/pages/cs/20-games-challenge/index.astro` |
-| `/cs/20-games-challenge/{slug}/` | `src/pages/cs/20-games-challenge/[slug]/index.astro` |
+| `/en/` | `src/pages/[lang]/index.astro` |
+| `/en/games/` | `src/pages/[lang]/games/index.astro` |
+| `/en/games/{slug}/` | `src/pages/[lang]/games/[slug].astro` |
+| `/cs/` | `src/pages/[lang]/index.astro` |
+| `/cs/games/` | `src/pages/[lang]/games/index.astro` |
+| `/cs/games/{slug}/` | `src/pages/[lang]/games/[slug].astro` |
 | `/games/{slug}/…` | `public/games/{slug}/…` (served verbatim from `public/`) |
 
-Dynamic game pages use `getStaticPaths()` driven by the `games` content collection, so one static HTML file is emitted per game at build time.
+Dynamic game pages are driven by the `games` content collection. Legacy `/20-games-challenge/` URLs redirect to their corresponding `/games/` route.
 
 ---
 
@@ -233,11 +229,9 @@ Card article with title + badges (year, optional WIP), description, `border-t` d
 
 A link row inside a `ProjectCard`. Applies hover highlight (`sky-50` / `sky-950`) via group classes.
 
-### `GameListRow.astro`
+### `GamesList.tsx` and `GameCard.tsx`
 
-**Props:** `number: number`, `name: string`, `href: string`
-
-A `<li><a>` list entry for the challenge hub page, rendering `#{number} – {name}` with an `→` arrow.
+The searchable games catalog groups SVG game cards under Native, Godot, or Unity headings. Sections with no matching cards are hidden.
 
 ---
 
@@ -250,6 +244,7 @@ Defined in `src/content/config.ts` with `type: 'data'`.
 | Field | Type | Description |
 |---|---|---|
 | `name` | `string` | Display name (e.g. `"Pong"`) |
+| `engine` | `"Native" \| "Godot" \| "Unity"` | Game technology, defaults to Godot |
 | `number` | `number` (int, positive) | Challenge entry number |
 | `engineJs` | `string` | Filename of the Godot Engine JS file (e.g. `"pong.js"`) |
 | `triviaEn` | `string` | About / trivia paragraph (English) |
@@ -294,12 +289,12 @@ Dark mode is toggled by adding/removing the `dark` class on `<html>`, persisted 
 
 ## Bilingualism
 
-Every page under `src/pages/` has an exact Czech counterpart under `src/pages/cs/`. The language switcher in `Nav.astro` dynamically constructs the equivalent URL.
+Localized pages under `src/pages/[lang]/` use the `lang` route parameter. The language switcher in `Nav.astro` dynamically constructs the equivalent URL.
 
 Rules:
-- EN pages are served under `/en/` (e.g. `/en/20-games-challenge/`).
-- CS pages are served under `/cs/` (e.g. `/cs/20-games-challenge/`).
-- `src/pages/en/` and `src/pages/cs/` mirror each other exactly in structure.
+- EN pages are served under `/en/` (e.g. `/en/games/`).
+- CS pages are served under `/cs/` (e.g. `/cs/games/`).
+- Both languages share the same page structure under `src/pages/[lang]/`.
 - Content and structure are identical across languages; only visible text differs.
 - Czech translations keep proper diacritics.
 - No Astro built-in i18n routing is used — the manual page structure is simpler for this site's scale.
@@ -308,13 +303,13 @@ Rules:
 
 ## 20 Games Challenge
 
-A dedicated subsite documenting participation in the 20 Games Challenge. Each entry is a classic game remade in Godot Engine (HTML5 export).
+The games page includes playable games, including entries from the 20 Games Challenge. Each game is grouped by its Native, Godot, or Unity engine.
 
 ### Content structure
 
 ```
 src/content/games/
-└── {slug}.json        ← game metadata (name, number, trivia, controls, engineJs)
+└── {slug}.json        ← game metadata (name, engine, number, trivia, controls, engineJs)
 
 public/games/
 └── {slug}/
@@ -442,16 +437,16 @@ tests/
 ├── setup.ts              # Preloaded: global server + browser lifecycle
 ├── helpers.ts            # BASE_URL constant, newPage() factory
 ├── content.test.ts       # Unit: validates every game JSON against the schema
-├── redirects.test.ts     # Redirect chain (/, /20-games-challenge/, dynamic slug) + 404
+├── redirects.test.ts     # Redirect chain (/, legacy game routes, dynamic slug) + 404
 ├── ui.test.ts            # Dark mode toggle, localStorage persistence, lang-switcher hrefs, footer year, aria-labels
 ├── navigation.test.ts    # Click-through flows (home → list → game → back → lang switch)
 └── pages/
     ├── en-home.test.ts         # /en/
     ├── cs-home.test.ts         # /cs/
-    ├── en-games-list.test.ts   # /en/20-games-challenge/
-    ├── cs-games-list.test.ts   # /cs/20-games-challenge/
-    ├── en-pong.test.ts         # /en/20-games-challenge/pong/
-    └── cs-pong.test.ts         # /cs/20-games-challenge/pong/
+    ├── en-games-list.test.ts   # /en/games/
+    ├── cs-games-list.test.ts   # /cs/games/
+    ├── en-pong.test.ts         # /en/games/pong/
+    └── cs-pong.test.ts         # /cs/games/pong/
 ```
 
 ### Test coverage
@@ -461,13 +456,13 @@ tests/
 | `content.test.ts` | Schema types, positive integers, non-empty strings, array fields, viewport dimensions |
 | `pages/en-home.test.ts` | `lang`, title, meta description, h1, 5 cards, WIP badge, links, nav state, footer text |
 | `pages/cs-home.test.ts` | Same as EN home but in Czech |
-| `pages/en-games-list.test.ts` | Title, h1, h2, back link, Pong row text + href |
-| `pages/cs-games-list.test.ts` | Same in Czech (h2 = "Hry", back label = "Projekty") |
+| `pages/en-games-list.test.ts` | Title, h1, Godot section, Pong card/icon, navbar order, search filtering |
+| `pages/cs-games-list.test.ts` | Same in Czech, including the Pong page's games back link |
 | `pages/en-pong.test.ts` | Title, h1, About/Controls headings, trivia, control list items, canvas dimensions, script srcs, back link, game-wrapper style |
 | `pages/cs-pong.test.ts` | Same in Czech (O hře / Ovládání headings, Czech control text) |
-| `redirects.test.ts` | `/` → `/en/`, `/20-games-challenge/` → `/en/20-games-challenge/`, `/20-games-challenge/pong/` → `/en/20-games-challenge/pong/`, unknown route → 404 |
+| `redirects.test.ts` | `/` → `/en/`, legacy `/20-games-challenge/` routes redirect to `/games/`, unknown route → 404 |
 | `ui.test.ts` | Dark mode add/remove, localStorage persistence across navigation, lang-switcher href patching on all 6 routes, footer year, aria-labels |
-| `navigation.test.ts` | Home → games list → game page → back → back → lang switch |
+| `navigation.test.ts` | Home → project → game page → games list → language switches |
 
 ### CI
 
