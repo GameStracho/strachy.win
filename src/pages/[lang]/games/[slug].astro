@@ -32,6 +32,7 @@ const {
 } = entry.data;
 
 const translate = useTranslations(lang as 'en' | 'cs');
+const gameUiIcons = `${import.meta.env.BASE_URL}images/games/icons`;
 const gameInfo = lang === 'cs' ? cs : en;
 const formattedReleaseDate = releaseDate
   ? new Date(`${releaseDate}T00:00:00`).toLocaleDateString(lang, {
@@ -104,6 +105,7 @@ const playerCount =
             data-engine-js={engineJs}
             data-init-js={initJs}
             data-unity-config={JSON.stringify(unityConfig ?? null)}
+            data-minimize-icon={`${gameUiIcons}/minimize.svg#icon`}
             data-load-error={translate('games.index.load-error')}
             data-loading={translate('games.index.loading')}
             data-minimize-label={translate('games.index.minimize')}
@@ -127,7 +129,7 @@ const playerCount =
                 class="inline-flex items-center gap-3 rounded-xl border border-brand-border-primary bg-brand-bg-secondary px-6 py-3 text-lg font-semibold text-brand-text-primary shadow-lg transition-colors hover:border-brand-border-accent hover:text-brand-text-accent-hover"
               >
                 <svg class="h-6 w-6 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M8 5v14l11-7z" />
+                  <use href={`${gameUiIcons}/play.svg#icon`} />
                 </svg>
                 <span>{translate('games.index.play')}</span>
               </button>
@@ -157,7 +159,7 @@ const playerCount =
                 viewBox="0 0 24 24"
                 aria-hidden="true"
               >
-                <path stroke-linecap="round" stroke-linejoin="round" d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m13-5v3a2 2 0 0 1-2 2h-3" />
+                <use href={`${gameUiIcons}/fullscreen.svg#icon`} />
               </svg>
               <span>{translate('games.index.fullscreen')}</span>
             </button>
@@ -248,6 +250,51 @@ const playerCount =
     let modal: HTMLDivElement | undefined;
     let unityInstance: UnityInstance | undefined;
     let isLoading = false;
+    let restorePageIdentity: (() => void) | undefined;
+
+    function protectPageIdentity() {
+      const pageTitle = document.title;
+      const faviconSelector =
+        'link[rel~="icon"], link[rel~="apple-touch-icon"], link[rel~="mask-icon"]';
+      const favicons = Array.from(
+        document.head.querySelectorAll<HTMLLinkElement>(faviconSelector)
+      ).map((element) => ({
+        element,
+        attributes: Array.from(element.attributes, ({ name, value }) => [name, value] as const),
+      }));
+      const originalFavicons = new Set(favicons.map(({ element }) => element));
+
+      const restore = () => {
+        if (document.title !== pageTitle) document.title = pageTitle;
+
+        for (const element of document.head.querySelectorAll<HTMLLinkElement>(faviconSelector)) {
+          if (!originalFavicons.has(element)) element.remove();
+        }
+
+        for (const { element, attributes } of favicons) {
+          if (!element.isConnected) document.head.append(element);
+
+          for (const attribute of Array.from(element.attributes)) {
+            if (!attributes.some(([name]) => name === attribute.name)) {
+              element.removeAttribute(attribute.name);
+            }
+          }
+          for (const [name, value] of attributes) {
+            if (element.getAttribute(name) !== value) element.setAttribute(name, value);
+          }
+        }
+      };
+
+      const observer = new MutationObserver(restore);
+      observer.observe(document.head, {
+        attributes: true,
+        attributeFilter: ['href', 'rel', 'sizes', 'type'],
+        characterData: true,
+        childList: true,
+        subtree: true,
+      });
+      return () => observer.disconnect();
+    }
 
     function loadScript(src: string): Promise<void> {
       return new Promise((resolve, reject) => {
@@ -317,6 +364,7 @@ const playerCount =
       status.classList.remove('hidden');
       status.classList.remove('invisible');
       status.style.visibility = 'visible';
+      restorePageIdentity = protectPageIdentity();
 
       try {
         const engine = wrapper.dataset.gameEngine;
@@ -381,9 +429,21 @@ const playerCount =
       minimizeButton.setAttribute('aria-label', wrapper.dataset.minimizeLabel ?? 'Minimize');
       minimizeButton.className =
         'absolute right-4 top-4 z-10 flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-sm font-medium text-white shadow-lg transition-colors hover:border-brand-border-accent hover:text-brand-text-accent-hover';
-      minimizeButton.innerHTML =
-        '<svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8 3v5H3m13-5h5v5M3 16v5h5m13-5v5h-5M8 8l-5-5m13 5 5-5M3 16l5 5m13-5-5 5" /></svg>' +
-        `<span>${wrapper.dataset.minimizeLabel ?? 'Minimize'}</span>`;
+      const minimizeIcon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      minimizeIcon.setAttribute('class', 'h-5 w-5');
+      minimizeIcon.setAttribute('fill', 'none');
+      minimizeIcon.setAttribute('stroke', 'currentColor');
+      minimizeIcon.setAttribute('stroke-width', '2');
+      minimizeIcon.setAttribute('viewBox', '0 0 24 24');
+      minimizeIcon.setAttribute('aria-hidden', 'true');
+      const minimizeUse = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+      const minimizeIconPath = wrapper.dataset.minimizeIcon;
+      if (!minimizeIconPath) throw new Error('Minimize icon is missing from the game page.');
+      minimizeUse.setAttribute('href', minimizeIconPath);
+      minimizeIcon.append(minimizeUse);
+      const minimizeLabel = document.createElement('span');
+      minimizeLabel.textContent = wrapper.dataset.minimizeLabel ?? 'Minimize';
+      minimizeButton.append(minimizeIcon, minimizeLabel);
       minimizeButton.addEventListener('click', minimizeGame);
       modal.appendChild(minimizeButton);
       window.addEventListener('resize', resizeFullscreenGame);
@@ -394,6 +454,7 @@ const playerCount =
 
     cleanupActiveGame = () => {
       controller.abort();
+      restorePageIdentity?.();
       minimizeGame();
       if (unityInstance) {
         void unityInstance.Quit().catch((error) => console.error('Failed to stop Unity game:', error));

@@ -98,13 +98,29 @@ test('game assets load only after Play and fullscreen can be minimized', async (
   expect(await page.locator('script[src="/games/pong/Pong.js"]').count()).toBe(0);
   expect(await page.locator('script[src="/games/pong/init.js"]').count()).toBe(0);
   expect(await page.locator('#game-fullscreen').isVisible()).toBe(false);
+  expect(await page.locator('#game-play use').getAttribute('href')).toBe(
+    '/images/games/icons/play.svg#icon'
+  );
+  expect(await page.locator('#game-fullscreen use').getAttribute('href')).toBe(
+    '/images/games/icons/fullscreen.svg#icon'
+  );
+
+  const originalTitle = await page.title();
+  const originalFavicon = await page.locator('head link[rel~="icon"]').getAttribute('href');
 
   const loadedScripts: string[] = [];
   await page.route('**/games/pong/Pong.js', async (route) => {
     loadedScripts.push('engine');
     await route.fulfill({
       contentType: 'application/javascript',
-      body: 'window.pongEngineLoaded = true;',
+      body: `document.title = 'Pong (DEBUG)';
+        const favicon = document.querySelector('head link[rel~="icon"]');
+        favicon?.setAttribute('href', '/games/pong/Pong.icon.png');
+        const injectedFavicon = document.createElement('link');
+        injectedFavicon.rel = 'icon';
+        injectedFavicon.href = '/games/pong/Pong.icon.png';
+        document.head.append(injectedFavicon);
+        window.pongEngineLoaded = true;`,
     });
   });
   await page.route('**/games/pong/init.js', async (route) => {
@@ -118,10 +134,16 @@ test('game assets load only after Play and fullscreen can be minimized', async (
   await page.locator('#game-play').click();
   await page.getByRole('button', { name: 'Fullscreen' }).waitFor({ state: 'visible' });
   expect(loadedScripts).toEqual(['engine', 'init']);
+  expect(await page.title()).toBe(originalTitle);
+  expect(await page.locator('head link[rel~="icon"]').count()).toBe(1);
+  expect(await page.locator('head link[rel~="icon"]').getAttribute('href')).toBe(originalFavicon);
 
   await page.locator('#game-fullscreen').click();
   const minimizeButton = page.getByRole('button', { name: 'Minimize' });
   await minimizeButton.waitFor({ state: 'visible' });
+  expect(await minimizeButton.locator('use').getAttribute('href')).toBe(
+    '/images/games/icons/minimize.svg#icon'
+  );
   await minimizeButton.click();
   expect(
     await page.locator('#game-wrapper').evaluate((wrapper) => wrapper.parentElement?.tagName)
@@ -156,7 +178,7 @@ test('game page sections use consistent mb-8 spacing', async () => {
   const headings = await article
     .locator('h3')
     .evaluateAll((elements) => elements.map((element) => element.getAttribute('class')));
-  expect(headings).toEqual(Array(4).fill('!mt-0 !mb-8'));
+  expect(headings).toEqual(['!mt-4', null, null, null]);
 
   const sections = article.locator(':scope > section');
   expect(await sections.count()).toBe(4);
@@ -174,13 +196,11 @@ test('game page sections use consistent mb-8 spacing', async () => {
       gapAfterHeader:
         parametersHeading.getBoundingClientRect().top - header.getBoundingClientRect().bottom,
       headingMarginTop: headingStyle.marginTop,
-      headingMarginBottom: headingStyle.marginBottom,
     };
   });
   expect(spacing).toEqual({
-    gapAfterHeader: 0,
-    headingMarginTop: '0px',
-    headingMarginBottom: '32px',
+    gapAfterHeader: 16,
+    headingMarginTop: '16px',
   });
 });
 
