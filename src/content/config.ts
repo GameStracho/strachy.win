@@ -1,16 +1,41 @@
 import { defineCollection, z } from 'astro:content';
 
+const localizedGameInfo = z.object({
+  genre: z.string().min(1),
+  description: z.string(),
+  controls: z.array(z.string())
+})
+
 const gamesCollection = defineCollection({
   type: 'data',
   schema: z.object({
     name: z.string(),
     engine: z.enum(['Native', 'Godot', 'Unity']),
     number: z.number().int().positive(),
+    icon: z.string().min(1),
+    en: localizedGameInfo,
+    cs: localizedGameInfo,
+    players: z
+      .object({
+        min: z.number().int().positive(),
+        max: z.number().int().positive(),
+      })
+      .refine(({ min, max }) => max >= min),
+    platforms: z.array(z.string().min(1)).min(1),
+    releaseDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
     engineJs: z.string(),
-    triviaEn: z.string(),
-    triviaCs: z.string(),
-    controlsEn: z.array(z.string()),
-    controlsCs: z.array(z.string()),
+    initJs: z.string().default('init.js'),
+    unityConfig: z
+      .object({
+        dataFile: z.string().min(1),
+        frameworkFile: z.string().min(1),
+        wasmFile: z.string().min(1),
+        streamingAssetsDir: z.string().default('StreamingAssets'),
+        companyName: z.string(),
+        productName: z.string(),
+        productVersion: z.string(),
+      })
+      .optional(),
     viewportWidth: z.number().int().positive().default(1152),
     viewportHeight: z.number().int().positive().default(864),
   }),

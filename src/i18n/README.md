@@ -11,14 +11,12 @@ i18n/
 │   ├── index.json                         # Global/home page strings
 │   ├── 20-games-challenge.json            # Challenge overview strings
 │   └── games/
-│       ├── index.json                     # Games page and shared game strings
-│       └── {slug}.json                    # Game-specific strings (e.g., pong.json)
+│       └── index.json                     # Games page and shared game strings
 └── cs/
     ├── index.json
     ├── 20-games-challenge.json
     └── games/
-        ├── index.json
-        └── {slug}.json
+        └── index.json
 ```
 
 Both `en/` and `cs/` have identical directory structures — only content differs.
@@ -30,7 +28,7 @@ The `utils.ts` file uses Vite's `import.meta.glob()` to:
 1. **Load all JSON files** from `en/` and `cs/` directories at build time
 2. **Flatten the folder structure** into dot-notation keys:
    - `en/index.json` → keys like `index.title`, `index.description`
-   - `en/games/pong.json` → keys like `games.pong.trivia`, `games.pong.controls`
+   - `en/games/index.json` → keys like `games.index.title`, `games.index.controls`
 3. **Build language dictionaries** where English serves as a fallback
 4. **Export `useTranslations(lang)`** — a function that returns a translator
 
@@ -91,7 +89,7 @@ The key prefix is automatically derived from the folder path and filename (with 
 - Use **lowercase** with **hyphens** for file and key names: `my-key`, `my-file.json`
 - Use **dot notation** in the key prefix to reflect folder structure
 - Keep keys **semantic**: `index.title` not `index.page_heading_1`
-- Group related strings in the same file: all game-specific strings in `games/{slug}.json`
+- Keep game-specific metadata, descriptions, and controls in `src/content/games/{slug}.json`
 
 ## Fallback behavior
 

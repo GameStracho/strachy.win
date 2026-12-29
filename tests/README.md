@@ -72,8 +72,8 @@ config/
 | `pages/cs-project.test.ts` | Same as EN project page in Czech |
 | `pages/en-games-list.test.ts` | Title, h1, Godot section, Pong card and icon, navbar ordering, search filtering |
 | `pages/cs-games-list.test.ts` | Same in Czech, including the Pong page's games back link |
-| `pages/en-pong.test.ts` | Title, h1, About/Controls headings, trivia text, control list items, canvas dimensions, game script srcs, back link, `#game-wrapper` inline style |
-| `pages/cs-pong.test.ts` | Same in Czech (O hře / Ovládání, Czech control text) |
+| `pages/en-pong.test.ts` | Title, JSON metadata/description/controls, lazy game loading, fullscreen/minimize behavior, icon/title layout, canvas dimensions, back link |
+| `pages/cs-pong.test.ts` | Same in Czech with localized metadata labels, description, controls, and back link |
 | `redirects.test.ts` | `/` → `/en/`, legacy `/20-games-challenge/` routes redirect to `/games/`, unknown route → HTTP 404 |
 | `ui.test.ts` | Dark class absent on fresh load; toggle adds dark + localStorage; toggle twice reverts; dark persists across navigation; lang-switcher `href` patched correctly on all 6 routes; footer year; toggle `aria-label` in EN and CS |
 | `navigation.test.ts` | Home → Pong project → game page → games list; EN ↔ CS via nav lang link |

@@ -20,6 +20,10 @@ Run from the project root. The script will prompt for:
 |---|---|
 | Path to Godot HTML5 export directory | `~/exports/pong` |
 | Game display name | `Pong` |
+| Genre in English and Czech | `Sports` / `Sportovní` |
+| Minimum and maximum players | `1` / `2` |
+| Platforms | `Web` |
+| Release date (optional) | `2026-12-22` |
 | URL slug (default: auto-generated) | `pong` |
 | English trivia paragraph | `Pong is …` |
 | Czech trivia paragraph | `Pong je …` |
@@ -34,7 +38,7 @@ Run from the project root. The script will prompt for:
 | Engine init script | `public/games/{slug}/init.js` |
 | Game content entry | `src/content/games/{slug}.json` |
 
-The script sets `canvasResizePolicy: 0` in the Godot engine init script for fixed-size rendering. The game page is generated automatically at build time by the dynamic Astro route — no HTML editing required.
+The generated JSON entry includes the game's display metadata, descriptions, controls, and engine assets. The script sets `canvasResizePolicy: 0` in the Godot engine init script for fixed-size rendering. The game page is generated automatically at build time by the dynamic Astro route — no HTML editing required.
 
 ### After running
 

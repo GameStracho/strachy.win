@@ -2,7 +2,7 @@
 
 One JSON file per playable game. Each file is an entry in the `games` content collection and drives a card on the games page and a playable game route.
 
-See [`../README.md`](../README.md) for the collection schema, and [SPEC.md — 20 Games Challenge](../../../SPEC.md#20-games-challenge) for the full feature description.
+See [`../README.md`](../README.md) for the collection schema, and [SPEC.md — Games](../../../SPEC.md#20-games-challenge) for the full feature description.
 
 ## File naming
 
@@ -17,22 +17,32 @@ src/content/games/pong.json  →  /en/games/pong/
 
 ```jsonc
 {
-  "name": "Pong",           // Display name shown in headings and the game list
-  "engine": "Godot",        // Native, Godot, or Unity (defaults to Godot)
-  "number": 1,              // Challenge entry number (used for ordering)
-  "engineJs": "pong.js",    // Godot Engine JS filename under public/games/{slug}/
-  "triviaEn": "…",          // About paragraph — English
-  "triviaCs": "…",          // About paragraph — Czech
-  "controlsEn": ["W / S — player 1", "↑ / ↓ — player 2"],  // Controls — English
-  "controlsCs": ["W / S — hráč 1",   "↑ / ↓ — hráč 2"]    // Controls — Czech
+  "name": "Pong",
+  "engine": "Godot", // Godot, Unity, or Native
+  "number": 1,
+  "icon": "/images/games/game.svg",
+  "genre": { "en": "Sports", "cs": "Sportovní" },
+  "players": { "min": 2, "max": 2 },
+  "platforms": ["Web"],
+  "releaseDate": "2026-12-22",
+  "engineJs": "Pong.js",
+  "initJs": "init.js",
+  "triviaEn": "…",
+  "triviaCs": "…",
+  "controlsEn": ["W / S — player 1"],
+  "controlsCs": ["W / S — hráč 1"],
+  "viewportWidth": 1152,
+  "viewportHeight": 648
 }
 ```
 
-All fields except `engine` are required. `controlsEn` / `controlsCs` are arrays of strings rendered as `<li>` items on the game page.
+Game details, descriptions, and controls live in this JSON file. Required fields are name, engine, number, icon, genre, players, platforms, engineJs, descriptions, controls, and viewport dimensions; `releaseDate` is an optional ISO date. Godot entries use `engineJs` and `initJs` (defaults to `init.js`). Unity entries use `engineJs` for the WebGL loader and include a `unityConfig` object with `dataFile`, `frameworkFile`, `wasmFile`, `companyName`, `productName`, and `productVersion`.
+
+`controlsEn` / `controlsCs` are arrays of strings rendered as bullet points on the game page. `players` supports a single count (`min` = `max`) or a range.
 
 ## Adding a game
 
-Do **not** create these files manually. Use the interactive generator:
+Use the interactive generator for Godot HTML5 exports:
 
 ```bash
 python3 scripts/new_game.py

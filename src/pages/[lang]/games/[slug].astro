@@ -15,44 +15,395 @@ if (!entry) {
   });
 }
 
-const { name, engineJs, viewportWidth, viewportHeight } = entry.data;
+const {
+  name,
+  engine,
+  icon,
+  cs,
+  en,
+  players,
+  platforms,
+  releaseDate,
+  engineJs,
+  initJs,
+  unityConfig,
+  viewportWidth,
+  viewportHeight,
+} = entry.data;
 
 const translate = useTranslations(lang as 'en' | 'cs');
-
-// Fetch the game specific copies from the global translation dictionaries
-const trivia = translate(`games.${slug}.trivia`);
-const controls = translate<string[]>(`games.${slug}.controls`) || [];
+const gameInfo = lang === 'cs' ? cs : en;
+const formattedReleaseDate = releaseDate
+  ? new Date(`${releaseDate}T00:00:00`).toLocaleDateString(lang, {
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric',
+    })
+  : translate('games.index.not-announced');
+const playerCount =
+  players.min === players.max ? `${players.min}` : `${players.min}–${players.max}`;
 ---
 
-<Base lang={lang} title={`${name}`} description={trivia.substring(0, 160)}
-  backHref={`/${lang}/games/`} backLabel={translate('games.index.title')} includeTitle>
-  <section class="max-w-2xl mx-auto mb-10">
-    <h2 class="text-sm font-semibold uppercase tracking-widest text-brand-text-ternary mb-3">
-      {translate('games.index.about')}
-    </h2>
-    <p class="text-brand-text-secondary leading-relaxed">{trivia}</p>
-  </section>
-
-    <section class="mb-10 flex flex-col items-center">
-    <div id="game-wrapper" class="relative w-full rounded-2xl border border-brand-border-primary shadow-md bg-black overflow-hidden"
-         style={`max-width:${viewportWidth}px;`}>
-      <canvas id="canvas" width={viewportWidth} height={viewportHeight} class="block w-full h-auto"></canvas>
-      
-      <div id="status" class="absolute inset-0 flex flex-col justify-center items-center invisible bg-black/70">
-        <progress id="status-progress" class="w-1/2"></progress>
-        <div id="status-notice" class="hidden text-white text-center p-4"></div>
+<Base
+  lang={lang}
+  title={name}
+  description={gameInfo.description.substring(0, 160)}
+  backHref={`/${lang}/games/`}
+  backLabel={translate('games.index.title')}
+>
+  <article class="mx-auto max-w-4xl text-left">
+    <header class="mb-10">
+      <div class="flex items-center gap-5">
+        <img
+          src={icon}
+          alt=""
+          width="80"
+          height="80"
+          class="h-16 w-16 shrink-0 object-contain sm:h-20 sm:w-20"
+        />
+        <h1 class="text-3xl font-bold text-brand-text-accent sm:text-4xl">{name}</h1>
       </div>
-    </div>
-    <script is:inline src={`/games/${slug}/${engineJs}`}></script>
-    <script is:inline src={`/games/${slug}/init.js`}></script>
-  </section>
 
-  <section class="max-w-2xl mx-auto">
-    <h2 class="text-sm font-semibold uppercase tracking-widest text-brand-text-ternary mb-3">
-      {translate('games.index.controls')}
-    </h2>
-    <ul class="space-y-1 text-brand-text-secondary leading-relaxed">
-      {controls.map((item: string) => <li>{item}</li>)}
-    </ul>
-  </section>
+      <ul class="mt-6 list-disc space-y-2 pl-6 text-brand-text-secondary sm:columns-2">
+        <li><strong>{translate('games.index.genre')}:</strong> {gameInfo.genre}</li>
+        <li><strong>{translate('games.index.players')}:</strong> {playerCount}</li>
+        <li><strong>{translate('games.index.platforms')}:</strong> {platforms.join(', ')}</li>
+        <li><strong>{translate('games.index.engine')}:</strong> {engine}</li>
+        <li><strong>{translate('games.index.release-date')}:</strong> {formattedReleaseDate}</li>
+      </ul>
+    </header>
+
+    <section class="mb-8">
+      <h2 class="mb-3 text-xl font-semibold text-brand-text-primary">
+        {translate('games.index.description-heading')}
+      </h2>
+      <p class="leading-relaxed text-brand-text-secondary">{gameInfo.description}</p>
+    </section>
+
+    <section class="mb-10">
+      <h2 class="mb-3 text-xl font-semibold text-brand-text-primary">
+        {translate('games.index.controls')}
+      </h2>
+      <ul class="list-disc space-y-1 pl-6 leading-relaxed text-brand-text-secondary">
+        {gameInfo.controls.map((control) => <li>{control}</li>)}
+      </ul>
+    </section>
+
+    <section>
+      <h2 class="mb-4 text-xl font-semibold text-brand-text-primary">
+        {translate('games.index.play-game')}
+      </h2>
+
+      <div
+        id="game-wrapper"
+        class="relative w-full overflow-hidden rounded-2xl border border-brand-border-primary bg-black shadow-md"
+        style={`max-width:${viewportWidth}px;aspect-ratio:${viewportWidth}/${viewportHeight};`}
+        data-game-player
+        data-game-engine={engine}
+        data-game-slug={slug}
+        data-game-width={viewportWidth}
+        data-engine-js={engineJs}
+        data-init-js={initJs}
+        data-unity-config={JSON.stringify(unityConfig ?? null)}
+        data-load-error={translate('games.index.load-error')}
+        data-loading={translate('games.index.loading')}
+        data-minimize-label={translate('games.index.minimize')}
+      >
+        <canvas
+          id="canvas"
+          width={viewportWidth}
+          height={viewportHeight}
+          class="hidden h-full w-full"
+          tabindex="0"
+          aria-label={name}
+        ></canvas>
+
+        <div
+          id="game-start-overlay"
+          class="absolute inset-0 flex items-center justify-center bg-black/70"
+        >
+          <button
+            id="game-play"
+            type="button"
+            class="inline-flex items-center gap-3 rounded-xl border border-brand-border-primary bg-brand-bg-secondary px-6 py-3 text-lg font-semibold text-brand-text-primary shadow-lg transition-colors hover:border-brand-border-accent hover:text-brand-text-accent-hover"
+          >
+            <svg class="h-6 w-6 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M8 5v14l11-7z" />
+            </svg>
+            <span>{translate('games.index.play')}</span>
+          </button>
+        </div>
+
+        <div
+          id="status"
+          class="hidden invisible absolute inset-0 flex flex-col items-center justify-center gap-4 bg-black/70 p-6 text-center"
+        >
+          <progress id="status-progress" class="w-1/2 accent-sky-400"></progress>
+          <div id="status-notice" class="hidden text-white"></div>
+        </div>
+      </div>
+
+      <div class="mt-3 flex justify-end">
+        <button
+          id="game-fullscreen"
+          type="button"
+          class="hidden inline-flex items-center gap-2 rounded-lg border border-brand-border-primary bg-brand-bg-secondary px-3 py-2 text-sm font-medium text-brand-text-secondary transition-colors hover:border-brand-border-accent hover:text-brand-text-accent-hover"
+          aria-label={translate('games.index.fullscreen')}
+        >
+          <svg
+            class="h-5 w-5"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m13-5v3a2 2 0 0 1-2 2h-3" />
+          </svg>
+          <span>{translate('games.index.fullscreen')}</span>
+        </button>
+      </div>
+    </section>
+  </article>
 </Base>
+
+<script>
+  type UnityConfig = {
+    dataFile: string;
+    frameworkFile: string;
+    wasmFile: string;
+    streamingAssetsDir: string;
+    companyName: string;
+    productName: string;
+    productVersion: string;
+  };
+
+  type UnityInstance = {
+    Quit: () => Promise<void>;
+  };
+
+  declare global {
+    interface Window {
+      createUnityInstance?: (
+        canvas: HTMLCanvasElement,
+        config: {
+          dataUrl: string;
+          frameworkUrl: string;
+          codeUrl: string;
+          streamingAssetsUrl: string;
+          companyName: string;
+          productName: string;
+          productVersion: string;
+        },
+        onProgress: (progress: number) => void
+      ) => Promise<UnityInstance>;
+    }
+  }
+
+  let cleanupActiveGame: (() => void) | undefined;
+
+  function requireGameElement<T extends Element>(element: T | null, description: string): T {
+    if (!element) throw new Error(`Game player is missing its ${description}.`);
+    return element;
+  }
+
+  function initializeGamePlayer() {
+    const gamePlayer = document.querySelector<HTMLElement>('[data-game-player]');
+    if (!gamePlayer || gamePlayer.dataset.initialized === 'true') return;
+    const wrapper = gamePlayer;
+    wrapper.dataset.initialized = 'true';
+
+    const canvas = requireGameElement(
+      wrapper.querySelector<HTMLCanvasElement>('#canvas'),
+      'canvas'
+    );
+    const startOverlay = requireGameElement(
+      wrapper.querySelector<HTMLElement>('#game-start-overlay'),
+      'start overlay'
+    );
+    const playButton = requireGameElement(
+      wrapper.querySelector<HTMLButtonElement>('#game-play'),
+      'Play button'
+    );
+    const fullscreenButton = requireGameElement(
+      document.querySelector<HTMLButtonElement>('#game-fullscreen'),
+      'fullscreen button'
+    );
+    const status = requireGameElement(wrapper.querySelector<HTMLElement>('#status'), 'status overlay');
+    const progress = requireGameElement(
+      wrapper.querySelector<HTMLProgressElement>('#status-progress'),
+      'loading progress bar'
+    );
+    const notice = requireGameElement(
+      wrapper.querySelector<HTMLElement>('#status-notice'),
+      'error notice'
+    );
+
+    const controller = new AbortController();
+    const signal = controller.signal;
+    const originalStyle = wrapper.getAttribute('style');
+    const originalBodyOverflow = document.body.style.overflow;
+    const placeholder = document.createComment('game window');
+    let modal: HTMLDivElement | undefined;
+    let unityInstance: UnityInstance | undefined;
+    let isLoading = false;
+
+    function loadScript(src: string): Promise<void> {
+      return new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        script.src = src;
+        script.onload = () => resolve();
+        script.onerror = () => {
+          script.remove();
+          reject(new Error(`Failed to load ${src}`));
+        };
+        document.body.appendChild(script);
+      });
+    }
+
+    function showError(error: unknown) {
+      console.error('Failed to start game:', error);
+      const message = error instanceof Error ? error.message : String(error);
+      status.classList.remove('hidden');
+      status.classList.remove('invisible');
+      status.style.visibility = 'visible';
+      progress.classList.add('hidden');
+      notice.classList.remove('hidden');
+      notice.textContent = `${wrapper.dataset.loadError} ${message}`;
+    }
+
+    function markReady() {
+      status.remove();
+      fullscreenButton.classList.remove('hidden');
+    }
+
+    function getGameAssetPath(file: string) {
+      return file.startsWith('/') ? file : `/games/${wrapper.dataset.gameSlug}/${file}`;
+    }
+
+    async function startUnityGame() {
+      const config = JSON.parse(wrapper.dataset.unityConfig ?? 'null') as UnityConfig | null;
+      if (!config) throw new Error('Unity WebGL configuration is missing from the game JSON.');
+      if (!window.createUnityInstance) throw new Error('Unity WebGL loader did not initialize.');
+
+      unityInstance = await window.createUnityInstance(
+        canvas,
+        {
+          dataUrl: getGameAssetPath(config.dataFile),
+          frameworkUrl: getGameAssetPath(config.frameworkFile),
+          codeUrl: getGameAssetPath(config.wasmFile),
+          streamingAssetsUrl: getGameAssetPath(config.streamingAssetsDir),
+          companyName: config.companyName,
+          productName: config.productName,
+          productVersion: config.productVersion,
+        },
+        (value) => {
+          progress.value = value;
+          progress.max = 1;
+        }
+      );
+      markReady();
+    }
+
+    async function startGame() {
+      if (isLoading) return;
+      isLoading = true;
+      playButton.disabled = true;
+      const playLabel = playButton.querySelector('span');
+      if (playLabel) playLabel.textContent = wrapper.dataset.loading ?? '';
+      startOverlay.classList.add('hidden');
+      canvas.classList.remove('hidden');
+      status.classList.remove('hidden');
+      status.classList.remove('invisible');
+      status.style.visibility = 'visible';
+
+      try {
+        const engine = wrapper.dataset.gameEngine;
+        const engineJs = wrapper.dataset.engineJs;
+        if (!engineJs) throw new Error('Game engine script is missing from the game JSON.');
+
+        if (engine === 'Godot') {
+          const observer = new MutationObserver(() => {
+            if (!wrapper.contains(status)) {
+              observer.disconnect();
+              markReady();
+            }
+          });
+          observer.observe(wrapper, { childList: true });
+          await loadScript(getGameAssetPath(engineJs));
+          const initJs = wrapper.dataset.initJs;
+          if (!initJs) throw new Error('Godot initialization script is missing from the game JSON.');
+          await loadScript(getGameAssetPath(initJs));
+        } else if (engine === 'Unity') {
+          await loadScript(getGameAssetPath(engineJs));
+          await startUnityGame();
+        } else {
+          throw new Error(`Unsupported game engine: ${engine ?? 'unknown'}`);
+        }
+      } catch (error) {
+        isLoading = false;
+        showError(error);
+      }
+    }
+
+    function resizeFullscreenGame() {
+      if (!modal) return;
+      const aspectRatio = canvas.width / canvas.height;
+      wrapper.style.width = `${Math.min(window.innerWidth * 0.96, window.innerHeight * 0.88 * aspectRatio)}px`;
+    }
+
+    function minimizeGame() {
+      if (!modal || !placeholder.parentNode) return;
+      placeholder.replaceWith(wrapper);
+      modal.remove();
+      modal = undefined;
+      document.body.style.overflow = originalBodyOverflow;
+      if (originalStyle === null) wrapper.removeAttribute('style');
+      else wrapper.setAttribute('style', originalStyle);
+      window.removeEventListener('resize', resizeFullscreenGame);
+    }
+
+    function showFullscreenGame() {
+      if (modal) return;
+      modal = document.createElement('div');
+      modal.className =
+        'fixed inset-0 z-[100] flex items-center justify-center bg-black/90 p-4 backdrop-blur-sm sm:p-8';
+      wrapper.parentNode?.insertBefore(placeholder, wrapper);
+      document.body.appendChild(modal);
+      modal.appendChild(wrapper);
+      document.body.style.overflow = 'hidden';
+      wrapper.style.maxWidth = `${wrapper.dataset.gameWidth}px`;
+      resizeFullscreenGame();
+
+      const minimizeButton = document.createElement('button');
+      minimizeButton.type = 'button';
+      minimizeButton.setAttribute('aria-label', wrapper.dataset.minimizeLabel ?? 'Minimize');
+      minimizeButton.className =
+        'absolute right-4 top-4 z-10 flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-sm font-medium text-white shadow-lg transition-colors hover:border-brand-border-accent hover:text-brand-text-accent-hover';
+      minimizeButton.innerHTML =
+        '<svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8 3v5H3m13-5h5v5M3 16v5h5m13-5v5h-5M8 8l-5-5m13 5 5-5M3 16l5 5m13-5-5 5" /></svg>' +
+        `<span>${wrapper.dataset.minimizeLabel ?? 'Minimize'}</span>`;
+      minimizeButton.addEventListener('click', minimizeGame);
+      modal.appendChild(minimizeButton);
+      window.addEventListener('resize', resizeFullscreenGame);
+    }
+
+    playButton.addEventListener('click', () => void startGame(), { signal });
+    fullscreenButton.addEventListener('click', showFullscreenGame, { signal });
+
+    cleanupActiveGame = () => {
+      controller.abort();
+      minimizeGame();
+      if (unityInstance) {
+        void unityInstance.Quit().catch((error) => console.error('Failed to stop Unity game:', error));
+      }
+    };
+  }
+
+  document.addEventListener('astro:page-load', initializeGamePlayer);
+  document.addEventListener('astro:before-swap', () => {
+    cleanupActiveGame?.();
+    cleanupActiveGame = undefined;
+  });
+  initializeGamePlayer();
+</script>

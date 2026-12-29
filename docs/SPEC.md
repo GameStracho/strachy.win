@@ -244,9 +244,16 @@ Defined in `src/content/config.ts` with `type: 'data'`.
 | Field | Type | Description |
 |---|---|---|
 | `name` | `string` | Display name (e.g. `"Pong"`) |
-| `engine` | `"Native" \| "Godot" \| "Unity"` | Game technology, defaults to Godot |
+| `engine` | `"Native" \| "Godot" \| "Unity"` | Game technology |
 | `number` | `number` (int, positive) | Challenge entry number |
-| `engineJs` | `string` | Filename of the Godot Engine JS file (e.g. `"pong.js"`) |
+| `icon` | `string` | Game icon URL |
+| `genre` | `{ en: string, cs: string }` | Localized game genre |
+| `players` | `{ min: number, max: number }` | Supported player count or range |
+| `platforms` | `string[]` | Supported platforms |
+| `releaseDate` | `string` (ISO date, optional) | Game release date |
+| `engineJs` | `string` | Godot runtime JS or Unity WebGL loader |
+| `initJs` | `string` (defaults to `"init.js"`) | Godot initialization script |
+| `unityConfig` | `object` (Unity only) | Unity WebGL asset names and product metadata |
 | `triviaEn` | `string` | About / trivia paragraph (English) |
 | `triviaCs` | `string` | About / trivia paragraph (Czech) |
 | `controlsEn` | `string[]` | Controls list (English) — one entry per control |
@@ -303,13 +310,13 @@ Rules:
 
 ## 20 Games Challenge
 
-The games page includes playable games, including entries from the 20 Games Challenge. Each game is grouped by its Native, Godot, or Unity engine.
+The games page includes playable games, including entries from the 20 Games Challenge. Each game is grouped by its Native, Godot, or Unity engine. Game metadata, localized descriptions, and controls are read from each game's JSON file.
 
 ### Content structure
 
 ```
 src/content/games/
-└── {slug}.json        ← game metadata (name, engine, number, trivia, controls, engineJs)
+└── {slug}.json        ← game details, localized description/controls, engine assets/config
 
 public/games/
 └── {slug}/
@@ -322,16 +329,11 @@ public/games/
 ### Individual game page layout
 
 ```
-<h1> Game name
-
-[About section]    <p> trivia paragraph
-
-[Game section]     styled container (rounded-2xl border bg-black overflow-hidden)
-                     <canvas id="canvas" style="width:800px;height:600px;">
-                   <script src="/games/{slug}/{engineJs}">
-                   <script src="/games/{slug}/init.js">
-
-[Controls section] <p> controls description
+<header>           icon + title, followed by game parameters
+[Description]      localized description from JSON
+[Controls]         localized bullet list from JSON
+[Game window]      disabled play overlay; load the engine only after Play
+[Fullscreen]       enlarge the loaded game with a minimize control
 ```
 
 ### Adding a new game

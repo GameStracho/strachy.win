@@ -22,11 +22,11 @@ test('has exactly one h1 reading "Pong"', async () => {
   expect(await page.locator('h1').textContent()).toContain('Pong');
 });
 
-test('"O hře" section heading is present', async () => {
-  expect(await page.locator('h2', { hasText: 'O hře' }).count()).toBe(1);
+test('"Popis" section heading is present', async () => {
+  expect(await page.locator('h2', { hasText: 'Popis' }).count()).toBe(1);
 });
 
-test('Czech trivia text is present', async () => {
+test('Czech description is present', async () => {
   expect(await page.locator('p', { hasText: 'Pong je jednou z prvních' }).count()).toBe(1);
 });
 
@@ -44,17 +44,23 @@ test('arrow key player 2 Czech control is listed', async () => {
   expect(await page.locator('li', { hasText: 'pohyb hráče 2' }).count()).toBe(1);
 });
 
+test('Czech game details are rendered from JSON metadata', async () => {
+  expect(await page.locator('li', { hasText: 'Žánr: Sportovní' }).count()).toBe(1);
+  expect(await page.locator('li', { hasText: 'Počet hráčů: 2' }).count()).toBe(1);
+  expect(await page.locator('li', { hasText: 'Platformy: Web' }).count()).toBe(1);
+  expect(await page.locator('li', { hasText: 'Engine: Godot' }).count()).toBe(1);
+  expect(await page.locator('li', { hasText: 'Datum vydání:' }).count()).toBe(1);
+});
+
 test('canvas has width=1152 and height=648', async () => {
   expect(await page.getAttribute('canvas#canvas', 'width')).toBe('1152');
   expect(await page.getAttribute('canvas#canvas', 'height')).toBe('648');
 });
 
-test('game engine script is present in the DOM', async () => {
-  expect(await page.locator('script[src="/games/pong/Pong.js"]').count()).toBe(1);
-});
-
-test('game init script is present in the DOM', async () => {
-  expect(await page.locator('script[src="/games/pong/init.js"]').count()).toBe(1);
+test('game assets are not loaded before pressing Play', async () => {
+  expect(await page.locator('script[src="/games/pong/Pong.js"]').count()).toBe(0);
+  expect(await page.locator('script[src="/games/pong/init.js"]').count()).toBe(0);
+  expect(await page.locator('#game-fullscreen').isVisible()).toBe(false);
 });
 
 test('back link points to /cs/games/ with label "← Hry"', async () => {

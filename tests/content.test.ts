@@ -19,6 +19,16 @@ describe('pong.json schema', () => {
     expect(pong.engineJs).toBe('Pong.js');
   });
 
+  test('game display metadata is present in JSON', () => {
+    expect(pong.icon).toBe('/images/games/game.svg');
+    expect(pong.en.genre).toBe('Sports');
+    expect(pong.players).toEqual({ min: 2, max: 2 });
+    expect(pong.platforms).toEqual(['Windows', 'Linux', 'Web']);
+    expect(pong.releaseDate).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    expect(pong.en.description.length).toBeGreaterThan(0);
+    expect(pong.en.controls.length).toBeGreaterThan(0);
+  });
+
   test('viewportWidth is a positive integer equal to 1152', () => {
     expect(Number.isInteger(pong.viewportWidth)).toBe(true);
     expect(pong.viewportWidth).toBeGreaterThan(0);

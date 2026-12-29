@@ -2,11 +2,34 @@
   "name": "Pong",
   "engine": "Godot",
   "number": 1,
+  "icon": "/images/games/game.svg",
+  "en": {
+    "genre": "Sports",
+    "description": "Pong is one of the earliest arcade video games, featuring two-dimensional table tennis where players control paddles on opposing sides of the screen. It was released by Atari in 1972 and became the first commercially successful video game.",
+    "controls": [
+      "W / S — player 1 movement",
+      "↑ / ↓ — player 2 movement"
+    ]
+  },
+  "cs": {
+    "genre": "Sportovní",
+    "description": "Pong je jednou z prvních arkádových videoher, ve které hráči ovládají pálky na protilehlých stranách obrazovky v dvourozměrném stolním tenisu. Vydal ji Atari v roce 1972 a stala se první komerčně úspěšnou videohrou.",
+    "controls": [
+      "W / S — pohyb hráče 1",
+      "↑ / ↓ — pohyb hráče 2"
+    ]
+  },
+  "genre": {
+    "en": "Sports",
+    "cs": "Sportovní"
+  },
+  "players": {
+    "min": 2,
+    "max": 2
+  },
+  "platforms": ["Windows", "Linux", "Web"],
+  "releaseDate": "2026-07-05",
   "engineJs": "Pong.js",
-  "triviaEn": "Pong is one of the earliest arcade video games, featuring two-dimensional table tennis where players control paddles on opposing sides of the screen. It was released by Atari in 1972 and became the first commercially successful video game.",
-  "triviaCs": "Pong je jednou z prvních arkádových videoher, ve které hráči ovládají pálky na protilehlých stranách obrazovky v dvourozměrném stolním tenisu. Vydal ji Atari v roce 1972 a stala se první komerčně úspěšnou videohrou.",
-  "controlsEn": ["W / S — player 1 movement", "↑ / ↓ — player 2 movement"],
-  "controlsCs": ["W / S — pohyb hráče 1", "↑ / ↓ — pohyb hráče 2"],
   "viewportWidth": 1152,
   "viewportHeight": 648
 }

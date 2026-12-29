@@ -4,5 +4,18 @@
   "search": "Hledat hry",
   "not-found": "Nebyly nalezeny žádné hry.",
   "about": "O hře",
-  "controls": "Ovládání"
+  "controls": "Ovládání",
+  "genre": "Žánr",
+  "players": "Počet hráčů",
+  "platforms": "Platformy",
+  "engine": "Engine",
+  "release-date": "Datum vydání",
+  "description-heading": "Popis",
+  "play-game": "Hra",
+  "play": "Hrát",
+  "loading": "Načítání hry...",
+  "load-error": "Hru se nepodařilo načíst.",
+  "fullscreen": "Celá obrazovka",
+  "minimize": "Zmenšit",
+  "not-announced": "Nepotvrzeno"
 }

@@ -15,6 +15,7 @@ import json
 import re
 import shutil
 import sys
+from datetime import date
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -174,7 +175,7 @@ def is_game_asset(path: Path) -> bool:
 
 def main():
     print("=" * 60)
-    print("  new_game.py — 20 Games Challenge subpage generator")
+    print("  new_game.py — Godot web game generator")
     print("=" * 60)
     print()
 
@@ -206,6 +207,39 @@ def main():
     default_slug = slugify(name)
     slug = prompt("URL slug", default=default_slug)
 
+    genre_en = prompt("Genre (English)")
+    genre_cs = prompt("Genre (Czech)")
+    if not genre_en or not genre_cs:
+        print("Error: genre names in both languages are required.", file=sys.stderr)
+        sys.exit(1)
+
+    player_min_str = prompt("Minimum number of players", default="1")
+    player_max_str = prompt("Maximum number of players", default=player_min_str)
+    try:
+        player_min = int(player_min_str)
+        player_max = int(player_max_str)
+        if player_min < 1 or player_max < player_min:
+            raise ValueError
+    except ValueError:
+        print("Error: player counts must be positive integers and maximum must be >= minimum.", file=sys.stderr)
+        sys.exit(1)
+
+    platform_input = prompt("Platforms (comma-separated)", default="Web")
+    platforms = [platform.strip() for platform in platform_input.split(",") if platform.strip()]
+    if not platforms:
+        print("Error: at least one platform is required.", file=sys.stderr)
+        sys.exit(1)
+
+    release_date = prompt("Release date (YYYY-MM-DD; blank if unknown)")
+    if release_date:
+        try:
+            date.fromisoformat(release_date)
+        except ValueError:
+            print("Error: release date must use YYYY-MM-DD format.", file=sys.stderr)
+            sys.exit(1)
+
+    icon = prompt("Game icon URL", default="/images/games/game.svg")
+
     print()
     trivia_en = prompt_multiline("Trivia / about text (English)")
     controls_en = prompt_list("Controls (English)")
@@ -232,9 +266,13 @@ def main():
     parser.feed(godot_html.read_text(encoding="utf-8"))
 
     if not parser.script_sources:
-        print("Warning: no external script tags found in the export HTML.")
+        print("Error: no external engine script tags found in the export HTML.", file=sys.stderr)
+        sys.exit(1)
     if not parser.init_script:
-        print("Warning: could not locate the Engine initialisation script block.")
+        print("Error: could not locate the Engine initialisation script block.", file=sys.stderr)
+        sys.exit(1)
+
+    engine_js = Path(parser.script_sources[0]).name
 
     # --- Copy game assets to public/games/{slug}/ ---------------------------
 
@@ -265,8 +303,27 @@ def main():
     # --- Write Content Collection Data (Metadata Only) ---------------------
     game_metadata = {
         "name": name,
+        "engine": "Godot",
         "number": game_number,
+        "icon": icon,
+        "en": {
+            "genre": genre_en,
+            "description": trivia_en,
+            "controls": controls_en
+        },
+        "cs": {
+            "genre": genre_cs,
+            "description": trivia_cs,
+            "controls": controls_cs
+        },
+        "players": {
+            "min": player_min,
+            "max": player_max,
+        },
+        "platforms": platforms,
+        **({"releaseDate": release_date} if release_date else {}),
         "engineJs": engine_js,
+        "initJs": "init.js",
         "viewportWidth": viewport_width,
         "viewportHeight": viewport_height,
     }
@@ -278,32 +335,9 @@ def main():
         encoding="utf-8",
     )
 
-    # --- Write Unified Localization Entries --------------------------------
-    I18N_DIR = SRC_DIR / "i18n"
-    
-    # English localization payload
-    en_payload = {
-        f"games.{slug}.trivia": trivia_en,
-        f"games.{slug}.controls": controls_en
-    }
-    en_i18n_path = I18N_DIR / "en" / f"{slug}.json"
-    en_i18n_path.parent.mkdir(parents=True, exist_ok=True)
-    en_i18n_path.write_text(json.dumps(en_payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-
-    # Czech localization payload
-    cs_payload = {
-        f"games.{slug}.trivia": trivia_cs,
-        f"games.{slug}.controls": controls_cs
-    }
-    cs_i18n_path = I18N_DIR / "cs" / f"{slug}.json"
-    cs_i18n_path.parent.mkdir(parents=True, exist_ok=True)
-    cs_i18n_path.write_text(json.dumps(cs_payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-
     print()
     print("Created:")
     print(f"  {json_path.relative_to(PROJECT_ROOT)}")
-    print(f"  {en_i18n_path.relative_to(PROJECT_ROOT)}")
-    print(f"  {cs_i18n_path.relative_to(PROJECT_ROOT)}")
     print(f"  public/games/{slug}/ ({len(copied)} game asset(s) + init.js)")
 
 if __name__ == "__main__":
