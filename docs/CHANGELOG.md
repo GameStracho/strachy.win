@@ -1,14 +1,31 @@
+## [1.1.1] Game Pages Remastered - 2026-12-29
+
+### Added
+- Games page with Native, Godot, and Unity sections and searchable game cards
+- Play and fullscreen buttons to pages for exported games
+
+### Changed
+- Updated visuals of pages for exported games
+
+### Fixed
+- Page title and favicon are now restored after a game is loaded
+
+### Removed
+- `20-games-challenge` pages
+
+---
+
 ## [1.1.0] Web Must Grow - 2026-12-22
 
 ### Added
 - Blog posts with an interactive search bar and image showcase
 - Finished games showcase with interactive filters 
 - Slide transition between pages
-- Blog gallery, select, checkbox and multi select components
+- Blog gallery, select, checkbox, and multi-select components
 - Project cards for `strachy.win` and `StrachyBot` projects
 - Hamburger menu to navbar for small screens
-- Automatic redirect from `/` to `/en` or `/cs` pages based on browser's `Accept-Language` header
-- Current year indicator to the footer
+- Automatic redirect from `/` to `/en` or `/cs` pages based on the browser's `Accept-Language` header
+- Current year indicator in the footer
 - Linter and type checks to CI
 - Website logo
 - Automatic theme detection based on browser settings
@@ -21,17 +38,17 @@
 - Unified colors across pages
 - Renamed `WIP` project badge to `Active`
 - Replaced language links with a switch button
-- Default focus border color of all elements
+- Default focus border color for all elements
 - Overhauled project page
   - Replaced individual links with tech stack badges
   - Added emojis to project cards
-  - Added links to detailed project pages with features, gallery, links and tech stack
+  - Added links to detailed project pages with features, gallery, links, and tech stack
 - Restructured components
 - Moved version indicator to a comment in the `Base` layout
 - Moved config files to `config` and documentation to `docs`
 
 ### Fixed
-- Ofset header anchors for on-page navigation
+- Offset header anchors for on-page navigation
 
 ### Removed
 - CI/CD pipeline restrictions to `main` branch
