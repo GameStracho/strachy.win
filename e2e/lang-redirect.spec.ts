@@ -73,10 +73,22 @@ test.describe('Paths with no locale prefix redirect to /en/', () => {
     expect(res.headers()['location']).toBe('/en/finished-games/');
   });
 
-  test('/20-games-challenge/ → /en/20-games-challenge/', async ({ request }) => {
+  test('/20-games-challenge/ → /en/games/', async ({ request }) => {
     const res = await fetchNoFollow(request, '/20-games-challenge/');
     expect(res.status()).toBe(302);
-    expect(res.headers()['location']).toBe('/en/20-games-challenge/');
+    expect(res.headers()['location']).toBe('/en/games/');
+  });
+
+  test('/20-games-challenge/pong/ → /en/games/pong/', async ({ request }) => {
+    const res = await fetchNoFollow(request, '/20-games-challenge/pong/');
+    expect(res.status()).toBe(302);
+    expect(res.headers()['location']).toBe('/en/games/pong/');
+  });
+
+  test('/cs/20-games-challenge/pong/ → /cs/games/pong/', async ({ request }) => {
+    const res = await fetchNoFollow(request, '/cs/20-games-challenge/pong/');
+    expect(res.status()).toBe(302);
+    expect(res.headers()['location']).toBe('/cs/games/pong/');
   });
 });
 

@@ -19,31 +19,25 @@ test('Home → Pong project → Pong game', async () => {
   await page.locator('a[href="/en/projects/pong/"]').click();
   await page.waitForURL('**/en/projects/pong/');
   expect(new URL(page.url()).pathname).toBe('/en/projects/pong/');
-  await page.locator('a[href="/en/20-games-challenge/pong/"]').click();
-  await page.waitForURL('**/en/20-games-challenge/pong/');
-  expect(new URL(page.url()).pathname).toBe('/en/20-games-challenge/pong/');
+  await page.locator('a[href="/en/games/pong/"]').click();
+  await page.waitForURL('**/en/games/pong/');
+  expect(new URL(page.url()).pathname).toBe('/en/games/pong/');
 });
 
 test('Pong page → back to games list via back link', async () => {
-  await page.locator('a', { hasText: '← 20 Games Challenge' }).click();
-  await page.waitForURL('**/en/20-games-challenge/');
-  expect(new URL(page.url()).pathname).toBe('/en/20-games-challenge/');
+  await page.locator('a', { hasText: '← Games' }).click();
+  await page.waitForURL('**/en/games/');
+  expect(new URL(page.url()).pathname).toBe('/en/games/');
 });
 
-test('Games list → back to home via back link', async () => {
-  await page.locator('a', { hasText: '← Projects' }).click();
-  await page.waitForURL('**/en/');
-  expect(new URL(page.url()).pathname).toBe('/en/');
-});
-
-test('/en/ → switch to Czech via language switch', async () => {
+test('Games list → switch to Czech via language switch', async () => {
   await page.locator('#language-switch').click();
-  await page.waitForURL('**/cs/');
-  expect(new URL(page.url()).pathname).toBe('/cs/');
+  await page.waitForURL('**/cs/games/');
+  expect(new URL(page.url()).pathname).toBe('/cs/games/');
 });
 
-test('/cs/ → switch back to English via language switch', async () => {
+test('Switch back to English via language switch', async () => {
   await page.locator('#language-switch').click();
-  await page.waitForURL('**/en/');
-  expect(new URL(page.url()).pathname).toBe('/en/');
+  await page.waitForURL('**/en/games/');
+  expect(new URL(page.url()).pathname).toBe('/en/games/');
 });

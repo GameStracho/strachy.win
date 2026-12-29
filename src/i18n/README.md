@@ -11,7 +11,7 @@ i18n/
 │   ├── index.json                         # Global/home page strings
 │   ├── 20-games-challenge.json            # Challenge overview strings
 │   └── games/
-│       ├── index.json                     # Games list shared strings
+│       ├── index.json                     # Games page and shared game strings
 │       └── {slug}.json                    # Game-specific strings (e.g., pong.json)
 └── cs/
     ├── index.json

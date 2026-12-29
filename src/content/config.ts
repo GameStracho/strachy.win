@@ -4,6 +4,7 @@ const gamesCollection = defineCollection({
   type: 'data',
   schema: z.object({
     name: z.string(),
+    engine: z.enum(['Native', 'Godot', 'Unity']),
     number: z.number().int().positive(),
     engineJs: z.string(),
     triviaEn: z.string(),

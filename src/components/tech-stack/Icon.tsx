@@ -9,7 +9,7 @@ interface TechIconProps {
 
 // Custom SVGs for technologies taken from https://thesvg.org/
 // Frameworks
-const AstroIcon: React.FC<{ size?: number; className?: string }> = ({
+export const AstroIcon: React.FC<{ size?: number; className?: string }> = ({
   size = 16,
   className = '',
 }) => {
@@ -102,7 +102,7 @@ const TailwindIcon: React.FC<{ size?: number; className?: string }> = ({
   );
 };
 
-const GodotIcon: React.FC<{ size?: number; className?: string }> = ({
+export const GodotIcon: React.FC<{ size?: number; className?: string }> = ({
   size = 16,
   className = '',
 }) => (
@@ -734,7 +734,7 @@ const PostgreSQLIcon: React.FC<{ size?: number; className?: string }> = ({
   </svg>
 );
 
-const UnityIcon: React.FC<{ size?: number; className?: string }> = ({
+export const UnityIcon: React.FC<{ size?: number; className?: string }> = ({
   size = 16,
   className = '',
 }) => (

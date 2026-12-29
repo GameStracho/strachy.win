@@ -13,7 +13,7 @@ techStack:
   - name: "beepbox"
 links:
   - label: "Živá ukázka"
-    url: "/cs/20-games-challenge/pong/"
+    url: "/cs/games/pong/"
     indicator: "pong"
   - label: "Repozitář"
     url: "https://github.com/GameStracho/pong"

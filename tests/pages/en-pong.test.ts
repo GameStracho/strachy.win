@@ -6,7 +6,7 @@ let page: Page;
 
 beforeAll(async () => {
   page = await newPage();
-  await page.goto(`${BASE_URL}/en/20-games-challenge/pong/`);
+  await page.goto(`${BASE_URL}/en/games/pong/`);
 }, 15_000);
 
 afterAll(async () => {
@@ -57,10 +57,10 @@ test('game init script is present in the DOM', async () => {
   expect(await page.locator('script[src="/games/pong/init.js"]').count()).toBe(1);
 });
 
-test('back link points to /en/20-games-challenge/ with label "← 20 Games Challenge"', async () => {
-  const backLink = page.locator('a', { hasText: '← 20 Games Challenge' });
+test('back link points to /en/games/ with label "← Games"', async () => {
+  const backLink = page.locator('a', { hasText: '← Games' });
   expect(await backLink.count()).toBe(1);
-  expect(await backLink.getAttribute('href')).toBe('/en/20-games-challenge/');
+  expect(await backLink.getAttribute('href')).toBe('/en/games/');
 });
 
 test('#game-wrapper has max-width:1152px inline style', async () => {

@@ -44,10 +44,10 @@ tests/
     ├── en-home.test.ts       # /en/
     ├── en-project.test.ts    # /en/projects/20-games-challenge/
     ├── cs-project.test.ts    # /cs/projects/20-games-challenge/
-    ├── en-games-list.test.ts # /en/20-games-challenge/
-    ├── cs-games-list.test.ts # /cs/20-games-challenge/
-    ├── en-pong.test.ts       # /en/20-games-challenge/pong/
-    └── cs-pong.test.ts       # /cs/20-games-challenge/pong/
+    ├── en-games-list.test.ts # /en/games/
+    ├── cs-games-list.test.ts # /cs/games/
+    ├── en-pong.test.ts       # /en/games/pong/
+    └── cs-pong.test.ts       # /cs/games/pong/
 
 e2e/
 └── lang-redirect.spec.ts     # Playwright tests for locale redirects
@@ -70,13 +70,13 @@ config/
 | `pages/cs-home.test.ts` | Same as EN home in Czech |
 | `pages/en-project.test.ts` | Title with emoji, h1, Year/Active badge, tech stack badges with icons, project links, back link, screenshot gallery |
 | `pages/cs-project.test.ts` | Same as EN project page in Czech |
-| `pages/en-games-list.test.ts` | Title, h1, h2 = "Games", back link href + label, Pong row text + href |
-| `pages/cs-games-list.test.ts` | Same in Czech (h2 = "Hry", back label = "Projekty") |
+| `pages/en-games-list.test.ts` | Title, h1, Godot section, Pong card and icon, navbar ordering, search filtering |
+| `pages/cs-games-list.test.ts` | Same in Czech, including the Pong page's games back link |
 | `pages/en-pong.test.ts` | Title, h1, About/Controls headings, trivia text, control list items, canvas dimensions, game script srcs, back link, `#game-wrapper` inline style |
 | `pages/cs-pong.test.ts` | Same in Czech (O hře / Ovládání, Czech control text) |
-| `redirects.test.ts` | `/` → `/en/`, `/20-games-challenge/` → `/en/20-games-challenge/`, `/20-games-challenge/pong/` → `/en/20-games-challenge/pong/`, unknown route → HTTP 404 |
+| `redirects.test.ts` | `/` → `/en/`, legacy `/20-games-challenge/` routes redirect to `/games/`, unknown route → HTTP 404 |
 | `ui.test.ts` | Dark class absent on fresh load; toggle adds dark + localStorage; toggle twice reverts; dark persists across navigation; lang-switcher `href` patched correctly on all 6 routes; footer year; toggle `aria-label` in EN and CS |
-| `navigation.test.ts` | Home → games list (click); games list → Pong (click); Pong → back to list; list → back to home; EN ↔ CS via nav lang link |
+| `navigation.test.ts` | Home → Pong project → game page → games list; EN ↔ CS via nav lang link |
 
 ## Adding tests for a new game
 

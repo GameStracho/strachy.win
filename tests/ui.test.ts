@@ -57,7 +57,7 @@ describe('Dark mode', () => {
       await page.goto(`${BASE_URL}/en/`);
       await page.evaluate(() => localStorage.setItem('theme', 'dark'));
       // Navigate to a different page; the inline init script must restore dark mode
-      await page.goto(`${BASE_URL}/en/20-games-challenge/`);
+      await page.goto(`${BASE_URL}/en/games/`);
       const hasDark = await page.evaluate(() =>
         document.documentElement.classList.contains('dark')
       );
@@ -123,7 +123,7 @@ describe('Dark mode', () => {
       expect(await page.evaluate(() => localStorage.getItem('theme'))).toBe('light');
 
       // Reloading or navigating preserves the button override
-      await page.goto(`${BASE_URL}/en/20-games-challenge/`);
+      await page.goto(`${BASE_URL}/en/games/`);
       expect(await page.evaluate(() => document.documentElement.classList.contains('dark'))).toBe(
         false
       );
@@ -137,7 +137,7 @@ describe('Dark mode', () => {
     try {
       await page.goto(`${BASE_URL}/en/`);
       await page.evaluate(() => localStorage.setItem('theme', 'light'));
-      await page.goto(`${BASE_URL}/en/20-games-challenge/`);
+      await page.goto(`${BASE_URL}/en/games/`);
       const hasDark = await page.evaluate(() =>
         document.documentElement.classList.contains('dark')
       );
@@ -167,11 +167,9 @@ describe('Language switcher', () => {
 
   test('/cs/ → switch is checked', () => assertLanguageState('/cs/', 'true'));
 
-  test('/en/20-games-challenge/ → switch starts unchecked', () =>
-    assertLanguageState('/en/20-games-challenge/', 'false'));
+  test('/en/games/ → switch starts unchecked', () => assertLanguageState('/en/games/', 'false'));
 
-  test('/cs/20-games-challenge/ → switch starts checked', () =>
-    assertLanguageState('/cs/20-games-challenge/', 'true'));
+  test('/cs/games/ → switch starts checked', () => assertLanguageState('/cs/games/', 'true'));
 });
 
 // ─── Footer ──────────────────────────────────────────────────────────────────

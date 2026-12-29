@@ -1,6 +1,6 @@
 # src/content/games/
 
-One JSON file per game in the **20 Games Challenge**. Each file is an entry in the `games` content collection and drives the generation of a static game page at build time.
+One JSON file per playable game. Each file is an entry in the `games` content collection and drives a card on the games page and a playable game route.
 
 See [`../README.md`](../README.md) for the collection schema, and [SPEC.md — 20 Games Challenge](../../../SPEC.md#20-games-challenge) for the full feature description.
 
@@ -9,8 +9,8 @@ See [`../README.md`](../README.md) for the collection schema, and [SPEC.md — 2
 The filename (without `.json`) becomes the **URL slug**:
 
 ```
-src/content/games/pong.json  →  /en/20-games-challenge/pong/
-                              →  /cs/20-games-challenge/pong/
+src/content/games/pong.json  →  /en/games/pong/
+                              →  /cs/games/pong/
 ```
 
 ## JSON schema
@@ -18,6 +18,7 @@ src/content/games/pong.json  →  /en/20-games-challenge/pong/
 ```jsonc
 {
   "name": "Pong",           // Display name shown in headings and the game list
+  "engine": "Godot",        // Native, Godot, or Unity (defaults to Godot)
   "number": 1,              // Challenge entry number (used for ordering)
   "engineJs": "pong.js",    // Godot Engine JS filename under public/games/{slug}/
   "triviaEn": "…",          // About paragraph — English
@@ -27,7 +28,7 @@ src/content/games/pong.json  →  /en/20-games-challenge/pong/
 }
 ```
 
-All fields are required. `controlsEn` / `controlsCs` are arrays of strings rendered as `<li>` items on the game page.
+All fields except `engine` are required. `controlsEn` / `controlsCs` are arrays of strings rendered as `<li>` items on the game page.
 
 ## Adding a game
 

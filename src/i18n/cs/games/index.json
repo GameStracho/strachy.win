@@ -1,4 +1,8 @@
 {
+  "title": "Hry",
+  "description": "Prohlédněte si a zahrajte všechny dostupné hry.",
+  "search": "Hledat hry",
+  "not-found": "Nebyly nalezeny žádné hry.",
   "about": "O hře",
   "controls": "Ovládání"
 }

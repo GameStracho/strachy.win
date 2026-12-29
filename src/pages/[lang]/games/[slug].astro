@@ -1,7 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import { useTranslations } from '../../../i18n/utils';
-import Base from '../../..//layouts/Base.astro';
+import Base from '../../../layouts/Base.astro';
 
 const { lang = 'en', slug } = Astro.params;
 const entry = (await getCollection('games')).find((game) => game.id === slug);
@@ -25,7 +25,7 @@ const controls = translate<string[]>(`games.${slug}.controls`) || [];
 ---
 
 <Base lang={lang} title={`${name}`} description={trivia.substring(0, 160)}
-  backHref={`/${lang}/20-games-challenge/`} backLabel="20 Games Challenge" includeTitle>
+  backHref={`/${lang}/games/`} backLabel={translate('games.index.title')} includeTitle>
   <section class="max-w-2xl mx-auto mb-10">
     <h2 class="text-sm font-semibold uppercase tracking-widest text-brand-text-ternary mb-3">
       {translate('games.index.about')}

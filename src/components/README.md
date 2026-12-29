@@ -90,19 +90,19 @@ A single link row inside a `ProjectCard`.
 
 ---
 
-### `GameListRow.astro`
+### `GamesList.tsx`
 
-Ordered list entry on the 20 Games Challenge hub page.
+Searchable catalog of playable games grouped by engine.
 
-**Props:**
+**Props:** game summaries, search placeholder, and no-results message.
 
-| Prop | Type | Required | Description |
-|---|---|---|---|
-| `number` | `number` | ✓ | Challenge entry number |
-| `name` | `string` | ✓ | Game display name |
-| `href` | `string` | ✓ | Link to the game page |
+Renders sections with engine icons and hides sections that contain no search results.
 
-Renders as `#{number} – {name} →`.
+### `GameCard.tsx`
+
+A linked game card with an SVG icon and hover glow.
+
+**Props:** `name: string`, `href: string`, `icon: string`
 
 ## Design tokens
 

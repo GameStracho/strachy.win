@@ -1,0 +1,33 @@
+---
+import { getCollection } from 'astro:content';
+import GamesList from '../../../components/games/GamesList';
+import { useTranslations } from '../../../i18n/utils';
+import Base from '../../../layouts/Base.astro';
+
+const { lang = 'en' } = Astro.params;
+const translate = useTranslations(lang as 'en' | 'cs');
+
+const games = (await getCollection('games'))
+  .sort((a, b) => a.data.number - b.data.number)
+  .map((game) => ({
+    name: game.data.name,
+    engine: game.data.engine,
+    href: `/${lang}/games/${game.id}/`,
+    icon: `${import.meta.env.BASE_URL}images/games/game.svg`,
+  }));
+---
+
+<Base
+  lang={lang}
+  title={translate('games.index.title')}
+  description={translate('games.index.description')}
+  includeTitle
+  includeDescription
+>
+  <GamesList
+    client:load
+    games={games}
+    searchPlaceholder={`${translate('games.index.search')}...`}
+    noGamesFound={translate('games.index.not-found')}
+  />
+</Base>
