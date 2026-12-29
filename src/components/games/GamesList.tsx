@@ -56,7 +56,7 @@ export default function GamesList({ games, searchPlaceholder, noGamesFound }: Ga
             <section key={name}>
               <div className="mb-6 flex items-center gap-4">
                 <h2 className="flex items-center gap-3 text-2xl font-semibold text-brand-text-secondary">
-                  <Icon size={28} className="text-brand-text-accent" />
+                  <Icon size={28} />
                   {name}
                 </h2>
                 <div className="h-px flex-1 bg-brand-bg-ternary" />

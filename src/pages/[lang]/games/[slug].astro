@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import { useTranslations } from '../../../i18n/utils';
 import Base from '../../../layouts/Base.astro';
+import { AstroIcon, GodotIcon, UnityIcon } from '../../../components/tech-stack/Icon';
 
 const { lang = 'en', slug } = Astro.params;
 const entry = (await getCollection('games')).find((game) => game.id === slug);
@@ -43,6 +44,9 @@ const formattedReleaseDate = releaseDate
   : translate('games.index.not-announced');
 const playerCount =
   players.min === players.max ? `${players.min}` : `${players.min}–${players.max}`;
+
+const EngineIcon = engine === 'Godot' ? GodotIcon : engine === 'Unity' ? UnityIcon : AstroIcon;
+
 ---
 
 <Base
@@ -64,6 +68,10 @@ const playerCount =
             class="!my-0 h-16 w-16 shrink-0 object-contain sm:h-20 sm:w-20"
           />
           <h1 class="!my-0">{name}</h1>
+          <span class="inline-flex items-center text-sm font-medium px-2.5 py-0.5 rounded-full bg-brand-bg-secondary text-brand-text-secondary">
+            <EngineIcon size={28} className='mr-1'/>
+            {engine}
+          </span>
         </div>
       </header>
 
@@ -73,7 +81,6 @@ const playerCount =
           <li><strong>{translate('games.index.genre')}:</strong> {gameInfo.genre}</li>
           <li><strong>{translate('games.index.players')}:</strong> {playerCount}</li>
           <li><strong>{translate('games.index.platforms')}:</strong> {platforms.join(', ')}</li>
-          <li><strong>{translate('games.index.engine')}:</strong> {engine}</li>
           <li><strong>{translate('games.index.release-date')}:</strong> {formattedReleaseDate}</li>
         </ul>
       </section>
