@@ -46,13 +46,17 @@ Game details, localized descriptions, and controls live in this JSON file. `rele
 
 ## Adding a game
 
-Use the interactive importer for Godot web exports:
+Use the matching interactive importer for Godot or Unity Web - Desktop builds:
 
 ```bash
+# Godot
 python3 scripts/import-godot.py
+
+# Unity Web - Desktop
+python3 scripts/import-unity.py
 ```
 
-The script copies only the engine and matching runtime assets to `public/games/{slug}/`, writes `init.js`, and creates the JSON entry here if it does not exist. On re-import, it refreshes the JSON runtime file references while preserving the rest of the game metadata. See [`scripts/README.md`](../../../scripts/README.md) for details.
+The importers copy only the engine runtime assets to `public/games/{slug}/` and create the JSON entry here if it does not exist. On re-import, they refresh their runtime references while preserving the rest of the game metadata. See [`scripts/README.md`](../../../scripts/README.md) for details.
 
 ## Existing games
 

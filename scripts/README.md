@@ -40,8 +40,24 @@ Only the referenced engine `.js`, matching `.wasm` and `.pck` runtime files, and
 
 The generated JSON includes valid starter values for localized genre, description, controls, player count, platform, icon, engine, game ID, runtime script, and resolution. Edit the JSON to fill in the game’s real metadata. When re-importing an existing game, the script updates only its `engineJs` and `initJs` references; all other JSON metadata is preserved.
 
+## `import-unity.py`
+
+Interactive CLI for importing a Unity **Web - Desktop** build.
+
+**Requirements:** Python 3.9+ (standard library only).
+
+```bash
+python3 scripts/import-unity.py
+```
+
+Provide the Unity build directory containing its `.loader.js` file. The importer finds the matching `.data`, `.framework.js`, and `.wasm` files by their shared filename stem; compressed `.br`, `.gz`, and `.unityweb` variants are supported. It copies those runtime files and the `StreamingAssets` directory when present, while skipping the HTML shell, `TemplateData`, symbols, and unrelated files.
+
+The script reads company, product, version, and StreamingAssets settings from the build HTML when available, then writes them with the runtime paths into `unityConfig`. Missing product metadata uses editable defaults in the generated JSON. When re-importing, it refreshes the Unity engine/runtime config while preserving other game metadata.
+
+The prompts match the Godot importer: game name, build directory, positive game ID, URL slug, and resolution (default `1920x1080`).
+
 ### Tests
 
 ```bash
-python3 -B -m unittest discover -s tests -p 'test_import_godot.py'
+python3 -B -m unittest discover -s tests -p 'test_import_*.py'
 ```

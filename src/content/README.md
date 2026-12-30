@@ -62,4 +62,4 @@ TypeScript will report a build-time error if any game JSON file violates this sc
 2. Create the data files in a new subdirectory (e.g. `src/content/posts/`).
 3. Import and query the collection with `getCollection('name')` in any page.
 
-For Godot HTML5 games, use the [`scripts/import-godot.py`](../../scripts/README.md) importer. Unity entries must include the fields documented in [`games/README.md`](games/README.md).
+For Godot web games, use [`scripts/import-godot.py`](../../scripts/README.md); for Unity Web - Desktop games, use [`scripts/import-unity.py`](../../scripts/README.md). Both importers create the engine-specific fields documented in [`games/README.md`](games/README.md).

@@ -34,5 +34,5 @@ The former `/20-games-challenge/` routes redirect to `/games/` and preserve game
 | Task | Where to look |
 |---|---|
 | Add a new project card | `pages/en/index.astro` **and** `pages/cs/index.astro` |
-| Add a new game | Run `python3 scripts/import-godot.py` — see [`scripts/README.md`](../scripts/README.md) |
+| Add a new game | Run `scripts/import-godot.py` or `scripts/import-unity.py` — see [`scripts/README.md`](../scripts/README.md) |
 | Add a new standalone page | `pages/en/{slug}/index.astro` + `pages/cs/{slug}/index.astro` |

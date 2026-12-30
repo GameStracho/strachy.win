@@ -49,7 +49,7 @@ src/
 └── styles/
     └── global.css               # Tailwind CSS entry point
 public/
-└── games/                       # Godot web runtime assets (one subdirectory per game)
+└── games/                       # Godot and Unity web runtime assets (one subdirectory per game)
 tests/                           # Test suite — run with `bun test`
 ├── setup.ts / helpers.ts        # Global server + browser lifecycle
 ├── content.test.ts              # Schema unit tests

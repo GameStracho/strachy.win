@@ -27,10 +27,10 @@ bun test tests/content.test.ts
 bunx playwright test --config=config/playwright.config.ts
 ```
 
-The Godot importer also has standard-library Python tests, run separately:
+The game importers also have standard-library Python tests, run separately:
 
 ```bash
-python3 -B -m unittest discover -s tests -p 'test_import_godot.py'
+python3 -B -m unittest discover -s tests -p 'test_import_*.py'
 ```
 
 By default the test suite starts `astro preview` on port **4322** (separate from the dev server's 4321). Override with `BASE_URL`.
@@ -43,6 +43,8 @@ tests/
 ├── setup.ts                  # Preloaded globally: spawns astro preview, launches Chromium
 ├── helpers.ts                # BASE_URL constant, newPage() — creates an isolated browser context
 ├── content.test.ts           # Unit: JSON schema validation (no browser needed)
+├── test_import_godot.py      # Godot web build importer unit tests
+├── test_import_unity.py      # Unity Web - Desktop importer unit tests
 ├── redirects.test.ts         # Redirect chain + 404 (Playwright + fetch)
 ├── ui.test.ts                # Dark mode toggle, lang-switcher hrefs, footer year, aria-labels
 ├── navigation.test.ts        # E2E click-through flows
@@ -72,7 +74,8 @@ config/
 | File | Scenarios covered |
 |---|---|
 | `content.test.ts` | `pong.json`: field types, positive integers, non-empty strings, string arrays, viewport dimensions |
-| `test_import_godot.py` | Godot export import: suffix-based asset selection, metadata defaults, and preserving existing JSON |
+| `test_import_godot.py` | Godot export import: suffix-based asset selection, metadata defaults, and refreshing runtime references |
+| `test_import_unity.py` | Unity Web - Desktop import: build asset discovery, StreamingAssets copying, Unity config metadata, and preserving game details |
 | `pages/en-home.test.ts` | `lang`, title, meta description, single h1, project cards, Active badge placement, card links, nav active state, no back link, footer text |
 | `pages/cs-home.test.ts` | Same as EN home in Czech |
 | `pages/en-project.test.ts` | Title with emoji, h1, Year/Active badge, tech stack badges with icons, project links, back link, screenshot gallery |
@@ -87,7 +90,7 @@ config/
 
 ## Adding tests for a new game
 
-When `scripts/import-godot.py` adds a game with slug `{slug}`:
+When an importer adds a game with slug `{slug}`:
 
 1. Copy `tests/pages/en-pong.test.ts` → `tests/pages/en-{slug}.test.ts`.
    - Update the `page.goto` URL.
