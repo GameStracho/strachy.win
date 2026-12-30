@@ -15,9 +15,13 @@ from typing import Optional
 from urllib.parse import unquote, urlsplit
 
 SCRIPT_DIR = Path(__file__).resolve().parent
-PROJECT_ROOT = SCRIPT_DIR.parent
-PUBLIC_GAMES_DIR = PROJECT_ROOT / "public" / "games"
-CONTENT_GAMES_DIR = PROJECT_ROOT / "src" / "content" / "games"
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
+
+from helpers import import_helpers
+
+PUBLIC_GAMES_DIR = import_helpers.PUBLIC_GAMES_DIR
+CONTENT_GAMES_DIR = import_helpers.CONTENT_GAMES_DIR
 
 WASM_SUFFIXES = {
     ".wasm",
@@ -66,35 +70,6 @@ class GodotExportParser(HTMLParser):
     def handle_data(self, data: str) -> None:
         if self._in_inline_script:
             self._inline_buffer.append(data)
-
-
-def prompt(label: str, default: Optional[str] = None) -> str:
-    hint = f" [{default}]" if default is not None else ""
-    value = input(f"{label}{hint}: ").strip()
-    return value if value else (default or "")
-
-
-def slugify(text: str) -> str:
-    slug = re.sub(r"[^\w-]+", "-", text.lower().strip())
-    return re.sub(r"[-_]+", "-", slug).strip("-")
-
-
-def validate_slug(slug: str) -> str:
-    normalized = slugify(slug)
-    if not normalized or normalized in {".", ".."}:
-        raise ValueError("The game slug must contain at least one letter or number.")
-    return normalized
-
-
-def parse_resolution(value: str) -> tuple[int, int]:
-    match = re.fullmatch(r"\s*(\d+)\s*[xX×]\s*(\d+)\s*", value)
-    if not match:
-        raise ValueError("Resolution must use WIDTHxHEIGHT, for example 1920x1080.")
-
-    width, height = (int(part) for part in match.groups())
-    if width < 1 or height < 1:
-        raise ValueError("Resolution width and height must be positive integers.")
-    return width, height
 
 
 def find_export_html(build_path: Path) -> Path:
@@ -219,37 +194,6 @@ def patch_executable_path(init_script: str, slug: str, executable: str) -> str:
     return patched
 
 
-def default_game_data(
-    name: str,
-    game_id: int,
-    engine_js: str,
-    width: int,
-    height: int,
-) -> dict[str, object]:
-    return {
-        "name": name,
-        "engine": "Godot",
-        "number": game_id,
-        "icon": "/images/games/game.svg",
-        "en": {
-            "genre": "Genre to be set",
-            "description": "Add an English description.",
-            "controls": ["Add controls here."],
-        },
-        "cs": {
-            "genre": "Žánr není nastaven",
-            "description": "Doplňte český popis.",
-            "controls": ["Doplňte ovládání."],
-        },
-        "players": {"min": 1, "max": 1},
-        "platforms": ["Web"],
-        "engineJs": engine_js,
-        "initJs": "init.js",
-        "viewportWidth": width,
-        "viewportHeight": height,
-    }
-
-
 def import_export(
     export_html: Path,
     name: str,
@@ -260,13 +204,7 @@ def import_export(
     public_games_dir: Path = PUBLIC_GAMES_DIR,
     content_games_dir: Path = CONTENT_GAMES_DIR,
 ) -> dict[str, object]:
-    slug = validate_slug(slug)
-    if not name.strip():
-        raise ValueError("Game name is required.")
-    if game_id < 1:
-        raise ValueError("Game ID must be a positive integer.")
-    if width < 1 or height < 1:
-        raise ValueError("Resolution width and height must be positive integers.")
+    slug = import_helpers.validate_game_inputs(name, game_id, slug, width, height)
 
     export_html = export_html.resolve()
     if not export_html.is_file() or export_html.suffix.lower() != ".html":
@@ -293,33 +231,19 @@ def import_export(
 
     content_games_dir.mkdir(parents=True, exist_ok=True)
     json_path = content_games_dir / f"{slug}.json"
-    json_created = False
-    if json_path.exists() and not json_path.is_file():
-        raise ValueError(f"Game JSON path exists but is not a file: '{json_path}'.")
-    try:
-        with json_path.open("x", encoding="utf-8") as game_json:
-            json.dump(
-                default_game_data(name.strip(), game_id, engine_js, width, height),
-                game_json,
-                indent=2,
-                ensure_ascii=False,
-            )
-            game_json.write("\n")
-        json_created = True
-    except FileExistsError:
-        try:
-            game_data = json.loads(json_path.read_text(encoding="utf-8"))
-        except json.JSONDecodeError as error:
-            raise ValueError(f"Existing game JSON is not valid JSON: '{json_path}'.") from error
-        if not isinstance(game_data, dict):
-            raise ValueError(f"Existing game JSON must contain an object: '{json_path}'.")
-
-        game_data["engineJs"] = engine_js
-        game_data["initJs"] = "init.js"
-        json_path.write_text(
-            json.dumps(game_data, indent=2, ensure_ascii=False) + "\n",
-            encoding="utf-8",
-        )
+    json_created = import_helpers.save_game_json(
+        json_path,
+        import_helpers.default_game_data(
+            name.strip(),
+            game_id,
+            "Godot",
+            engine_js,
+            width,
+            height,
+            {"initJs": "init.js"},
+        ),
+        {"engineJs": engine_js, "initJs": "init.js"},
+    )
 
     return {
         "engine_js": engine_js,
@@ -337,25 +261,14 @@ def main() -> int:
     print()
 
     try:
-        name = prompt("Game name")
-        if not name:
-            raise ValueError("Game name is required.")
+        name = import_helpers.prompt_required("Game name")
 
-        build_path_text = prompt("Path to Godot web build directory or .html file")
+        build_path_text = import_helpers.prompt("Path to Godot web build directory or .html file")
         if not build_path_text:
             raise ValueError("Path to Godot web build is required.")
         build_path = Path(build_path_text).expanduser().resolve()
 
-        game_id_text = prompt("Game ID (positive integer)")
-        try:
-            game_id = int(game_id_text)
-        except ValueError as error:
-            raise ValueError("Game ID must be a positive integer.") from error
-        if game_id < 1:
-            raise ValueError("Game ID must be a positive integer.")
-
-        slug = validate_slug(prompt("URL slug", default=slugify(name)))
-        width, height = parse_resolution(prompt("Resolution", default="1920x1080"))
+        game_id, slug, width, height = import_helpers.prompt_game_details(name)
         export_html = find_export_html(build_path)
         result = import_export(export_html, name, game_id, slug, width, height)
     except (OSError, ValueError) as error:

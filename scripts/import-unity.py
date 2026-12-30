@@ -5,17 +5,19 @@ Usage:
     python3 scripts/import-unity.py
 """
 
-import json
 import re
 import shutil
 import sys
 from pathlib import Path
-from typing import Optional
 
 SCRIPT_DIR = Path(__file__).resolve().parent
-PROJECT_ROOT = SCRIPT_DIR.parent
-PUBLIC_GAMES_DIR = PROJECT_ROOT / "public" / "games"
-CONTENT_GAMES_DIR = PROJECT_ROOT / "src" / "content" / "games"
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
+
+from helpers import import_helpers
+
+PUBLIC_GAMES_DIR = import_helpers.PUBLIC_GAMES_DIR
+CONTENT_GAMES_DIR = import_helpers.CONTENT_GAMES_DIR
 
 ASSET_SUFFIXES = {
     "data": (".data", ".data.br", ".data.gz", ".data.unityweb"),
@@ -27,35 +29,6 @@ ASSET_SUFFIXES = {
     ),
     "wasm": (".wasm", ".wasm.br", ".wasm.gz", ".wasm.unityweb"),
 }
-
-
-def prompt(label: str, default: Optional[str] = None) -> str:
-    hint = f" [{default}]" if default is not None else ""
-    value = input(f"{label}{hint}: ").strip()
-    return value if value else (default or "")
-
-
-def slugify(text: str) -> str:
-    slug = re.sub(r"[^\w-]+", "-", text.lower().strip())
-    return re.sub(r"[-_]+", "-", slug).strip("-")
-
-
-def validate_slug(slug: str) -> str:
-    normalized = slugify(slug)
-    if not normalized or normalized in {".", ".."}:
-        raise ValueError("The game slug must contain at least one letter or number.")
-    return normalized
-
-
-def parse_resolution(value: str) -> tuple[int, int]:
-    match = re.fullmatch(r"\s*(\d+)\s*[xX×]\s*(\d+)\s*", value)
-    if not match:
-        raise ValueError("Resolution must use WIDTHxHEIGHT, for example 1920x1080.")
-
-    width, height = (int(part) for part in match.groups())
-    if width < 1 or height < 1:
-        raise ValueError("Resolution width and height must be positive integers.")
-    return width, height
 
 
 def find_build_directory(build_path: Path) -> Path:
@@ -166,38 +139,6 @@ def safe_relative_path(value: str, default: str) -> str:
     return path.as_posix()
 
 
-def default_game_data(
-    name: str,
-    game_id: int,
-    engine_js: str,
-    unity_config: dict[str, str],
-    width: int,
-    height: int,
-) -> dict[str, object]:
-    return {
-        "name": name,
-        "engine": "Unity",
-        "number": game_id,
-        "icon": "/images/games/game.svg",
-        "en": {
-            "genre": "Genre to be set",
-            "description": "Add an English description.",
-            "controls": ["Add controls here."],
-        },
-        "cs": {
-            "genre": "Žánr není nastaven",
-            "description": "Doplňte český popis.",
-            "controls": ["Doplňte ovládání."],
-        },
-        "players": {"min": 1, "max": 1},
-        "platforms": ["Web"],
-        "engineJs": engine_js,
-        "unityConfig": unity_config,
-        "viewportWidth": width,
-        "viewportHeight": height,
-    }
-
-
 def import_build(
     build_dir: Path,
     name: str,
@@ -208,13 +149,7 @@ def import_build(
     public_games_dir: Path = PUBLIC_GAMES_DIR,
     content_games_dir: Path = CONTENT_GAMES_DIR,
 ) -> dict[str, object]:
-    slug = validate_slug(slug)
-    if not name.strip():
-        raise ValueError("Game name is required.")
-    if game_id < 1:
-        raise ValueError("Game ID must be a positive integer.")
-    if width < 1 or height < 1:
-        raise ValueError("Resolution width and height must be positive integers.")
+    slug = import_helpers.validate_game_inputs(name, game_id, slug, width, height)
 
     build_dir = find_build_directory(build_dir)
     loader_script = find_loader_script(build_dir)
@@ -257,34 +192,24 @@ def import_build(
 
     content_games_dir.mkdir(parents=True, exist_ok=True)
     json_path = content_games_dir / f"{slug}.json"
-    json_created = False
-    if json_path.exists() and not json_path.is_file():
-        raise ValueError(f"Game JSON path exists but is not a file: '{json_path}'.")
-    try:
-        with json_path.open("x", encoding="utf-8") as game_json:
-            json.dump(
-                default_game_data(name.strip(), game_id, engine_js, unity_config, width, height),
-                game_json,
-                indent=2,
-                ensure_ascii=False,
-            )
-            game_json.write("\n")
-        json_created = True
-    except FileExistsError:
-        try:
-            game_data = json.loads(json_path.read_text(encoding="utf-8"))
-        except json.JSONDecodeError as error:
-            raise ValueError(f"Existing game JSON is not valid JSON: '{json_path}'.") from error
-        if not isinstance(game_data, dict):
-            raise ValueError(f"Existing game JSON must contain an object: '{json_path}'.")
-
-        game_data["engine"] = "Unity"
-        game_data["engineJs"] = engine_js
-        game_data["unityConfig"] = unity_config
-        json_path.write_text(
-            json.dumps(game_data, indent=2, ensure_ascii=False) + "\n",
-            encoding="utf-8",
-        )
+    runtime_updates = {
+        "engine": "Unity",
+        "engineJs": engine_js,
+        "unityConfig": unity_config,
+    }
+    json_created = import_helpers.save_game_json(
+        json_path,
+        import_helpers.default_game_data(
+            name.strip(),
+            game_id,
+            "Unity",
+            engine_js,
+            width,
+            height,
+            {"unityConfig": unity_config},
+        ),
+        runtime_updates,
+    )
 
     return {
         "engine_js": engine_js,
@@ -303,25 +228,14 @@ def main() -> int:
     print()
 
     try:
-        name = prompt("Game name")
-        if not name:
-            raise ValueError("Game name is required.")
+        name = import_helpers.prompt_required("Game name")
 
-        build_path_text = prompt("Path to Unity Web - Desktop build directory")
+        build_path_text = import_helpers.prompt("Path to Unity Web - Desktop build directory")
         if not build_path_text:
             raise ValueError("Unity build directory is required.")
         build_dir = find_build_directory(Path(build_path_text).expanduser().resolve())
 
-        game_id_text = prompt("Game ID (positive integer)")
-        try:
-            game_id = int(game_id_text)
-        except ValueError as error:
-            raise ValueError("Game ID must be a positive integer.") from error
-        if game_id < 1:
-            raise ValueError("Game ID must be a positive integer.")
-
-        slug = validate_slug(prompt("URL slug", default=slugify(name)))
-        width, height = parse_resolution(prompt("Resolution", default="1920x1080"))
+        game_id, slug, width, height = import_helpers.prompt_game_details(name)
         result = import_build(build_dir, name, game_id, slug, width, height)
     except (OSError, ValueError) as error:
         print(f"Error: {error}", file=sys.stderr)

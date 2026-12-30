@@ -14,10 +14,10 @@ SPEC.loader.exec_module(import_godot)
 
 class ImportGodotTests(unittest.TestCase):
     def test_parse_resolution(self) -> None:
-        self.assertEqual(import_godot.parse_resolution("1920x1080"), (1920, 1080))
-        self.assertEqual(import_godot.parse_resolution("1280 × 720"), (1280, 720))
+        self.assertEqual(import_godot.import_helpers.parse_resolution("1920x1080"), (1920, 1080))
+        self.assertEqual(import_godot.import_helpers.parse_resolution("1280 × 720"), (1280, 720))
         with self.assertRaises(ValueError):
-            import_godot.parse_resolution("0x720")
+            import_godot.import_helpers.parse_resolution("0x720")
 
     def test_import_uses_file_suffixes_and_refreshes_existing_runtime_references(self) -> None:
         with tempfile.TemporaryDirectory() as temporary_directory:

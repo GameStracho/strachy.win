@@ -2,6 +2,8 @@
 
 Developer utilities for the strachy.win project.
 
+The two game importers share prompts, validation, default metadata, and JSON persistence through [`helpers/import.py`](helpers/import.py); engine-specific asset discovery stays in each importer.
+
 ## `import-godot.py`
 
 Interactive CLI for importing a Godot web export into the games collection.
