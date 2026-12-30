@@ -16,7 +16,7 @@ describe('pong.json schema', () => {
   test('engineJs is a non-empty string', () => {
     expect(typeof pong.engineJs).toBe('string');
     expect(pong.engineJs.length).toBeGreaterThan(0);
-    expect(pong.engineJs).toBe('Pong.js');
+    expect(pong.engineJs).toBe('index.js');
   });
 
   test('game display metadata is present in JSON', () => {

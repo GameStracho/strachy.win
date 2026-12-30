@@ -27,6 +27,12 @@ bun test tests/content.test.ts
 bunx playwright test --config=config/playwright.config.ts
 ```
 
+The Godot importer also has standard-library Python tests, run separately:
+
+```bash
+python3 -B -m unittest discover -s tests -p 'test_import_godot.py'
+```
+
 By default the test suite starts `astro preview` on port **4322** (separate from the dev server's 4321). Override with `BASE_URL`.
 `bun test` only discovers tests in `tests/`; Playwright specs in `e2e/` run separately with `bunx playwright test --config=config/playwright.config.ts`.
 
@@ -66,6 +72,7 @@ config/
 | File | Scenarios covered |
 |---|---|
 | `content.test.ts` | `pong.json`: field types, positive integers, non-empty strings, string arrays, viewport dimensions |
+| `test_import_godot.py` | Godot export import: suffix-based asset selection, metadata defaults, and preserving existing JSON |
 | `pages/en-home.test.ts` | `lang`, title, meta description, single h1, project cards, Active badge placement, card links, nav active state, no back link, footer text |
 | `pages/cs-home.test.ts` | Same as EN home in Czech |
 | `pages/en-project.test.ts` | Title with emoji, h1, Year/Active badge, tech stack badges with icons, project links, back link, screenshot gallery |
@@ -80,7 +87,7 @@ config/
 
 ## Adding tests for a new game
 
-When `scripts/new_game.py` adds a game with slug `{slug}`:
+When `scripts/import-godot.py` adds a game with slug `{slug}`:
 
 1. Copy `tests/pages/en-pong.test.ts` → `tests/pages/en-{slug}.test.ts`.
    - Update the `page.goto` URL.

@@ -94,7 +94,7 @@ test('canvas has width=1152 and height=648', async () => {
 });
 
 test('game assets load only after Play and fullscreen can be minimized', async () => {
-  expect(await page.locator('script[src="/games/pong/Pong.js"]').count()).toBe(0);
+  expect(await page.locator(`script[src="/games/pong/${pong.engineJs}"]`).count()).toBe(0);
   expect(await page.locator('script[src="/games/pong/init.js"]').count()).toBe(0);
   expect(await page.locator('#game-fullscreen').isVisible()).toBe(false);
   expect(await page.locator('#game-play use').getAttribute('href')).toBe(
@@ -108,11 +108,12 @@ test('game assets load only after Play and fullscreen can be minimized', async (
   const originalFavicon = await page.locator('head link[rel~="icon"]').getAttribute('href');
 
   const loadedScripts: string[] = [];
-  await page.route('**/games/pong/Pong.js', async (route) => {
+  await page.route(`**/games/pong/${pong.engineJs}`, async (route) => {
     loadedScripts.push('engine');
     await route.fulfill({
       contentType: 'application/javascript',
       body: `document.title = 'Pong (DEBUG)';
+        const Engine = function () {};
         const favicon = document.querySelector('head link[rel~="icon"]');
         favicon?.setAttribute('href', '/games/pong/Pong.icon.png');
         const injectedFavicon = document.createElement('link');
@@ -126,7 +127,8 @@ test('game assets load only after Play and fullscreen can be minimized', async (
     loadedScripts.push('init');
     await route.fulfill({
       contentType: 'application/javascript',
-      body: "document.getElementById('status')?.remove();",
+      body: `if (typeof Engine !== 'function') throw new Error('Engine was not loaded before init');
+        document.getElementById('status')?.remove();`,
     });
   });
 
@@ -231,7 +233,7 @@ test('Unity WebGL loader receives asset URLs from the game JSON config', async (
       })
     );
   });
-  await page.route('**/games/pong/Pong.js', async (route) => {
+  await page.route(`**/games/pong/${pong.engineJs}`, async (route) => {
     await route.fulfill({
       contentType: 'application/javascript',
       body: `window.createUnityInstance = async (_canvas, config, progress) => {

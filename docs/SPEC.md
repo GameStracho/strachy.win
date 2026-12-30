@@ -47,7 +47,7 @@ StrachyDotWin/
 │   ├── playwright.config.ts  # Playwright E2E configuration
 │   └── tailwind.config.js    # Tailwind theme and content paths
 ├── scripts/
-│   └── new_game.py          # Interactive generator: Godot export → content JSON + init.js
+│   └── import-godot.py      # Godot web export importer → runtime assets + content JSON
 ├── tests/                   # Test suite (bun test)
 │   ├── setup.ts             # Global preview server + Chromium lifecycle (preloaded)
 │   ├── helpers.ts           # Shared BASE_URL and newPage() factory
@@ -63,8 +63,8 @@ StrachyDotWin/
 │       ├── en-pong.test.ts
 │       └── cs-pong.test.ts
 ├── public/
-│   └── games/               # Godot HTML5 export assets, one subdirectory per game
-│       └── {slug}/          # e.g. pong/ — .js, .wasm, .pck, init.js, …
+│   └── games/               # Godot web runtime assets, one subdirectory per game
+│       └── {slug}/          # e.g. pong/ — engine .js, paired .wasm/.pck, init.js, …
 └── src/
     ├── styles/
     │   └── global.css       # Tailwind entry point (@tailwind base/components/utilities)
@@ -338,12 +338,12 @@ public/games/
 
 ### Adding a new game
 
-1. Export the game from Godot as **HTML5** (Web export template).
-2. Run `python3 scripts/new_game.py` from the project root and follow the prompts.
+1. Export the game from Godot using the Web export template.
+2. Run `python3 scripts/import-godot.py` from the project root and follow the prompts.
 3. The script:
-   - Copies game assets (`.js`, `.wasm`, `.pck`, etc.) to `public/games/{slug}/`
+   - Discovers the engine `.js` from the export HTML and copies it with matching `.wasm`, `.pck`, and optional worklet/worker assets to `public/games/{slug}/`
    - Writes the patched Engine init script to `public/games/{slug}/init.js`
-   - Creates `src/content/games/{slug}.json` with all metadata
+   - Creates `src/content/games/{slug}.json` with editable default metadata if it does not exist
 4. Rebuild the Docker image to deploy: `docker compose --project-directory . -f config/docker-compose.yml up --build`
 
 The game page is generated automatically by the `[slug]/index.astro` dynamic route — no manual HTML editing required.
@@ -399,8 +399,8 @@ bun run preview
 # Full Docker build (develop profile) — same build as production
 docker compose --project-directory . -f config/docker-compose.yml up --build
 
-# Generate a new game content entry
-python3 scripts/new_game.py
+# Import a Godot web export
+python3 scripts/import-godot.py
 ```
 
 ---
@@ -472,7 +472,7 @@ Tests run in a dedicated **`test`** GitHub Actions job (parallel to `build`) usi
 
 ### Adding tests for a new game
 
-When a new game is added via `scripts/new_game.py`:
+When a new game is added via `scripts/import-godot.py`:
 
 1. Copy `tests/pages/en-pong.test.ts` → `tests/pages/en-{slug}.test.ts` and update the URL, title, trivia snippet, control strings, and canvas dimensions.
 2. Copy `tests/pages/cs-pong.test.ts` → `tests/pages/cs-{slug}.test.ts` similarly.

@@ -1,5 +1,6 @@
 import { afterAll, beforeAll, expect, test } from 'bun:test';
 import type { Page } from 'playwright';
+import pong from '../../src/content/games/pong.json';
 import { BASE_URL, newPage } from '../helpers';
 
 let page: Page;
@@ -57,7 +58,7 @@ test('canvas has width=1152 and height=648', async () => {
 });
 
 test('game assets are not loaded before pressing Play', async () => {
-  expect(await page.locator('script[src="/games/pong/Pong.js"]').count()).toBe(0);
+  expect(await page.locator(`script[src="/games/pong/${pong.engineJs}"]`).count()).toBe(0);
   expect(await page.locator('script[src="/games/pong/init.js"]').count()).toBe(0);
   expect(await page.locator('#game-fullscreen').isVisible()).toBe(false);
 });
