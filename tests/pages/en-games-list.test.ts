@@ -26,7 +26,9 @@ test('Pong is shown in the Godot section with an SVG icon', async () => {
   const section = page.locator('section', { has: page.getByRole('heading', { name: 'Godot' }) });
   expect(await section.count()).toBe(1);
   expect(await section.locator('a[href="/en/games/pong/"]').textContent()).toContain('Pong');
-  expect(await section.locator('img[src="/images/games/game.svg"]').count()).toBeGreaterThanOrEqual(1);
+  expect(await section.locator('img[src="/images/games/game.svg"]').count()).toBeGreaterThanOrEqual(
+    1
+  );
 });
 
 test('game card is square with the icon above the name', async () => {
@@ -81,4 +83,23 @@ test('search hides sections without matching games', async () => {
   expect(await page.getByText('No games found.').count()).toBe(1);
   await search.fill('Pong');
   expect(await page.locator('section').count()).toBe(1);
+});
+
+test('search query is initialized from and synchronized to the q URL parameter', async () => {
+  await page.goto(`${BASE_URL}/en/games/?q=Pong&keep=me`);
+  const search = page.locator('input[name="search"]');
+  await search.waitFor({ state: 'visible' });
+  expect(await search.inputValue()).toBe('Pong');
+
+  const query = 'Pong & friends';
+  await search.fill(query);
+  await page.waitForFunction(
+    (expected) => new URL(window.location.href).searchParams.get('q') === expected,
+    query
+  );
+  expect(new URL(page.url()).searchParams.get('keep')).toBe('me');
+
+  await search.fill('');
+  await page.waitForFunction(() => !new URL(window.location.href).searchParams.has('q'));
+  expect(new URL(page.url()).searchParams.get('keep')).toBe('me');
 });
