@@ -13,6 +13,9 @@ techStack:
   - name: "jsfxr"
   - name: "beepbox"
 links:
+  - label: "Živá ukázka"
+    url: "/cs/games/tyrian/"
+    indicator: "Hry"
   - label: "Vydané verze"
     url: "https://drive.google.com/file/d/1ltnX7DHVYlzfpFXKW1vqu4-fwTjDCBVG/view?usp=sharing"
     indicator: "Google Disk"

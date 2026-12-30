@@ -14,7 +14,7 @@ techStack:
 links:
   - label: "Živá ukázka"
     url: "/cs/games/pong/"
-    indicator: "pong"
+    indicator: "Hry"
   - label: "Repozitář"
     url: "https://github.com/GameStracho/pong"
     indicator: "GitHub"

@@ -1,0 +1,47 @@
+{
+  "name": "Tyrian",
+  "engine": "Unity",
+  "number": 2,
+  "icon": "/images/games/Tyrian.png",
+  "en": {
+    "genre": "Shoot ‘em up",
+    "description": "In this game you go on a journey across the universe in you spaceship. Your goal is to avoid incoming meteors and alien vessels and survive until you destroy a sufficient amount of enemies in the level. You can destroy the meteors and aliens by shooting them with your weapon(s). The final level in the game also features a boss - a more difficult enemy with more complex movement and attacks.",
+    "controls": [
+      "W, A, S, D - move",
+      "Space - shoot",
+      "Esc - pause"
+    ]
+  },
+  "cs": {
+    "genre": "Shoot ‘em up (střílečka)",
+    "description": "V této hře se vydáváte na cestu vesmírem ve své kosmické lodi. Vaším cílem je vyhýbat se přilétajícím meteoritům a nepřátelským plavidlům a přežít, dokud v dané úrovni nezničíte dostatečný počet nepřátel. Na meteority a nepřátele můžete střílet ze své zbraně a udělovat jim tak poškození. Závěrečná úroveň navíc obsahuje bosse - náročnějšího protivníka s pokročilejším pohybem a útoky.",
+    "controls": [
+      "W, A, S, D - pohyb",
+      "Mezerník - střelba",
+      "Esc - pauza"
+    ]
+  },
+  "players": {
+    "min": 1,
+    "max": 1
+  },
+  "platforms": [
+    "Windows",
+    "Linux",
+    "Android",
+    "Web"
+  ],
+  "engineJs": "Build/Tyrian.loader.js",
+  "releaseDate": "2026-11-15",
+  "unityConfig": {
+    "dataFile": "Build/Tyrian.data.br",
+    "frameworkFile": "Build/Tyrian.framework.js.br",
+    "wasmFile": "Build/Tyrian.wasm.br",
+    "streamingAssetsDir": "StreamingAssets",
+    "companyName": "Tomáš Strachoň",
+    "productName": "Tyrian",
+    "productVersion": "1.0.0"
+  },
+  "viewportWidth": 1920,
+  "viewportHeight": 1080
+}

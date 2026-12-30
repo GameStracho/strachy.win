@@ -14,7 +14,7 @@ techStack:
 links:
   - label: "Live Demo"
     url: "/en/games/pong/"
-    indicator: "pong"
+    indicator: "Games"
   - label: "Repository"
     url: "https://github.com/GameStracho/pong"
     indicator: "GitHub"
