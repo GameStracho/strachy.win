@@ -1,4 +1,4 @@
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy": 0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"/games/pong/Pong","experimentalVK":false,"fileSizes":{"Pong.pck":18296,"Pong.wasm":35749181},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"/games/pong/index","experimentalVK":false,"fileSizes":{"index.pck":2060484,"index.wasm":32196286},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 

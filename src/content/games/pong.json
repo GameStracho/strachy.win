@@ -29,7 +29,7 @@
   },
   "platforms": ["Windows", "Linux", "Web"],
   "releaseDate": "2026-07-05",
-  "engineJs": "Pong.js",
+  "engineJs": "index.js",
   "viewportWidth": 1152,
   "viewportHeight": 648
 }
