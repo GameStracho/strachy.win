@@ -62,3 +62,19 @@ jobs:
 
       - name: Test
         run: bun test
+
+  python-test:
+    name: Python Tests 🐍
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run Python tests
+        run: python3 -B -m unittest discover -s tests -p 'test_import_*.py' -v
