@@ -16,6 +16,7 @@
 ### Fixed
 - Page title and favicon are now restored after a game is loaded
 - Godot initialization scripts no longer leak top-level declarations
+- Stringified back href paths
 
 ### Removed
 - `20-games-challenge` pages
