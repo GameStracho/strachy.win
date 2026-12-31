@@ -1,73 +1,41 @@
 import { defineCollection, z } from 'astro:content';
 
 const localizedGameInfo = z.object({
-  genre: z.string().min(1),
+  genre: z.string(),
   description: z.string(),
   controls: z.array(z.string()),
 });
 
-const gameBuild = z.object({
-  engineJs: z.string().min(1),
-  initJs: z.string().min(1).optional(),
-  unityConfig: z
-    .object({
-      dataFile: z.string().min(1),
-      frameworkFile: z.string().min(1),
-      wasmFile: z.string().min(1),
-      streamingAssetsDir: z.string().default('StreamingAssets'),
-      companyName: z.string(),
-      productName: z.string(),
-      productVersion: z.string(),
-    })
-    .optional(),
-  viewportWidth: z.number().int().positive().default(1152),
-  viewportHeight: z.number().int().positive().default(864),
+const buildSchema = z.object({
+  entryHtml: z.string(),
+  viewportWidth: z.number().int().positive(),
+  viewportHeight: z.number().int().positive(),
 });
 
 const gamesCollection = defineCollection({
-  type: 'data',
-  schema: z.object({
-    name: z.string(),
-    engine: z.enum(['Native', 'Godot', 'Unity']),
-    number: z.number().int().positive(),
-    icon: z.string().min(1),
-    en: localizedGameInfo,
-    cs: localizedGameInfo,
-    players: z
-      .object({
+    type: 'data',
+    schema: z.object({
+      name: z.string(),
+      engine: z.enum(['Godot', 'Unity']),
+      id: z.number().int().positive(),
+      icon: z.string(),
+      en: localizedGameInfo,
+      cs: localizedGameInfo,
+      players: z.object({
         min: z.number().int().positive(),
         max: z.number().int().positive(),
-      })
-      .refine(({ min, max }) => max >= min),
-    platforms: z.array(z.string().min(1)).min(1),
-    releaseDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
-    webBuilds: z
-      .object({
-        desktop: gameBuild.optional(),
-        mobile: gameBuild.optional(),
-      })
-      .refine(({ desktop, mobile }) => desktop !== undefined || mobile !== undefined, {
-        message: 'At least one desktop or mobile web build is required.',
       }),
-  }).superRefine((game, context) => {
-    for (const [variant, build] of Object.entries(game.webBuilds)) {
-      if (!build) continue;
-      if (game.engine === 'Godot' && !build.initJs) {
-        context.addIssue({
-          code: 'custom',
-          path: ['webBuilds', variant, 'initJs'],
-          message: 'Godot builds require an initialization script.',
-        });
-      }
-      if (game.engine === 'Unity' && !build.unityConfig) {
-        context.addIssue({
-          code: 'custom',
-          path: ['webBuilds', variant, 'unityConfig'],
-          message: 'Unity builds require a Unity WebGL configuration.',
-        });
-      }
-    }
-  }),
+      platforms: z.array(z.string()),
+      releaseDate: z.string().optional(),
+      webBuilds: z
+        .object({
+          desktop: buildSchema.optional(),
+          mobile: buildSchema.optional(),
+        })
+        .refine((builds) => Boolean(builds.desktop || builds.mobile), {
+          message: 'At least one web build (desktop or mobile) is required.',
+        }),
+    }),
 });
 
 const blogCollection = defineCollection({

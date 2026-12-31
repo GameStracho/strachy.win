@@ -19,8 +19,13 @@ if (!entry) {
 const { name, engine, icon, cs, en, players, platforms, releaseDate, webBuilds } = entry.data;
 
 const translate = useTranslations(lang as 'en' | 'cs');
-const gameUiIcons = `${import.meta.env.BASE_URL}images/games/icons`;
+const baseUrl = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+const gameUiIcons = `${baseUrl}images/games/icons`;
+const resolvedIcon = icon.startsWith('/') ? `${baseUrl}${icon.slice(1)}` : icon;
 const gameInfo = lang === 'cs' ? cs : en;
+
 const availableBuilds = (['desktop', 'mobile'] as const).flatMap((variant) => {
   const build = webBuilds[variant];
   return build ? [{ variant, build }] : [];
@@ -51,10 +56,10 @@ const EngineIcon = engine === 'Godot' ? GodotIcon : engine === 'Unity' ? UnityIc
 >
   <article class="mx-auto max-w-4xl text-left">
     <div class="prose dark:prose-invert lg:prose-lg max-w-none prose-a:text-brand-text-accent hover:prose-a:text-brand-text-accent-hover prose-code:bg-brand-bg-secondary prose-code:text-brand-text-accent">
-      <header class="mt-0 mb-0">
+      <header class="mt-0 mb-8">
         <div class="flex items-center gap-5">
           <img
-            src={icon}
+            src={resolvedIcon}
             alt=""
             width="80"
             height="80"
@@ -62,30 +67,13 @@ const EngineIcon = engine === 'Godot' ? GodotIcon : engine === 'Unity' ? UnityIc
           />
           <h1 class="!my-0">{name}</h1>
           <span class="inline-flex items-center text-sm font-medium px-2.5 py-0.5 rounded-full bg-brand-bg-secondary text-brand-text-secondary">
-            <EngineIcon size={28} className='mr-1'/>
+            <EngineIcon size={28} className="mr-1" />
             {engine}
           </span>
         </div>
       </header>
 
-      <section class="mb-8">
-        <h3 class="!mt-4">{translate('games.index.parameters')}</h3>
-        <ul>
-          <li><strong>{translate('games.index.genre')}:</strong> {gameInfo.genre}</li>
-          <li><strong>{translate('games.index.players')}:</strong> {playerCount}</li>
-          <li><strong>{translate('games.index.platforms')}:</strong> {platforms.join(', ')}</li>
-          <li><strong>{translate('games.index.release-date')}:</strong> {formattedReleaseDate}</li>
-        </ul>
-      </section>
-
-      <section class="mb-8">
-        <h3>{translate('games.index.description-heading')}</h3>
-        <p>{gameInfo.description}</p>
-      </section>
-
       <section>
-        <h3>{translate('games.index.play-game')}</h3>
-
         <div class="not-prose">
           <div
             class="mb-4 flex gap-2 border-b border-brand-border-primary"
@@ -117,6 +105,9 @@ const EngineIcon = engine === 'Godot' ? GodotIcon : engine === 'Unity' ? UnityIc
 
           {availableBuilds.map(({ variant, build }) => {
             const isActive = variant === initialVariant;
+            const entryUrl = build.entryHtml.startsWith('/')
+              ? `${baseUrl}${build.entryHtml.slice(1)}`
+              : `${baseUrl}games/${slug}/${build.entryHtml}`;
             return (
               <div
                 id={`game-build-panel-${variant}`}
@@ -125,63 +116,63 @@ const EngineIcon = engine === 'Godot' ? GodotIcon : engine === 'Unity' ? UnityIc
                 data-build-panel={variant}
                 hidden={!isActive}
               >
-                <div
-                  id={`game-wrapper-${variant}`}
-                  class="relative w-full overflow-hidden rounded-2xl border border-brand-border-primary bg-black shadow-md"
-                  style={`max-width:${build.viewportWidth}px;aspect-ratio:${build.viewportWidth}/${build.viewportHeight};`}
-                  data-game-player
-                  data-game-engine={engine}
-                  data-game-slug={slug}
-                  data-game-variant={variant}
-                  data-game-width={build.viewportWidth}
-                  data-engine-js={build.engineJs}
-                  data-init-js={build.initJs ?? ''}
-                  data-unity-config={JSON.stringify(build.unityConfig ?? null)}
-                  data-minimize-icon={`${gameUiIcons}/minimize.svg#icon`}
-                  data-load-error={translate('games.index.load-error')}
-                  data-loading={translate('games.index.loading')}
-                  data-minimize-label={translate('games.index.minimize')}
-                >
-                  <canvas
-                    id={`game-canvas-${variant}`}
-                    data-game-canvas
-                    width={build.viewportWidth}
-                    height={build.viewportHeight}
-                    class="hidden h-full w-full"
-                    tabindex="0"
-                    aria-label={name}
-                  ></canvas>
-
+                <div data-game-stage class="relative">
                   <div
-                    data-game-start-overlay
-                    class="absolute inset-0 flex items-center justify-center bg-black/70"
+                    id={`game-wrapper-${variant}`}
+                    class="relative w-full overflow-hidden rounded-2xl border border-brand-border-primary bg-black shadow-md"
+                    style={`max-width:${build.viewportWidth}px;aspect-ratio:${build.viewportWidth}/${build.viewportHeight};`}
+                    data-game-player
+                    data-game-name={name}
+                    data-game-width={build.viewportWidth}
+                    data-game-height={build.viewportHeight}
+                    data-entry-url={entryUrl}
+                    data-play-label={translate('games.index.play')}
+                    data-loading={translate('games.index.loading')}
                   >
-                    <button
-                      data-game-play
-                      type="button"
-                      class="inline-flex items-center gap-3 rounded-xl border border-brand-border-primary bg-brand-bg-secondary px-6 py-3 text-lg font-semibold text-brand-text-primary shadow-lg transition-colors hover:border-brand-border-accent hover:text-brand-text-accent-hover"
+                    <div data-game-frame-slot class="h-full w-full"></div>
+
+                    <div
+                      data-game-start-overlay
+                      class="absolute inset-0 flex items-center justify-center bg-black/70"
                     >
-                      <svg class="h-6 w-6 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-                        <use href={`${gameUiIcons}/play.svg#icon`} />
-                      </svg>
-                      <span>{translate('games.index.play')}</span>
-                    </button>
+                      <button
+                        data-game-play
+                        type="button"
+                        class="inline-flex items-center gap-3 rounded-xl border border-brand-border-primary bg-brand-bg-secondary px-6 py-3 text-lg font-semibold text-brand-text-primary shadow-lg transition-colors hover:border-brand-border-accent hover:text-brand-text-accent-hover"
+                      >
+                        <svg class="h-6 w-6 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                          <use href={`${gameUiIcons}/play.svg#icon`} />
+                        </svg>
+                        <span>{translate('games.index.play')}</span>
+                      </button>
+                    </div>
                   </div>
 
-                  <div
-                    data-game-status
-                    class="hidden invisible absolute inset-0 flex flex-col items-center justify-center gap-4 bg-black/70 p-6 text-center"
+                  <button
+                    data-game-minimize
+                    type="button"
+                    aria-label={translate('games.index.minimize')}
+                    class="hidden absolute right-4 top-4 z-10 items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-sm font-medium text-white shadow-lg transition-colors hover:border-brand-border-accent hover:text-brand-text-accent-hover"
                   >
-                    <progress data-game-progress class="w-1/2 accent-sky-400"></progress>
-                    <div data-game-notice class="hidden text-white"></div>
-                  </div>
+                    <svg
+                      class="h-5 w-5"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      viewBox="0 0 24 24"
+                      aria-hidden="true"
+                    >
+                      <use href={`${gameUiIcons}/minimize.svg#icon`} />
+                    </svg>
+                    <span>{translate('games.index.minimize')}</span>
+                  </button>
                 </div>
 
                 <div class="mt-3 flex justify-end">
                   <button
                     data-game-fullscreen
                     type="button"
-                    class="hidden inline-flex items-center gap-2 rounded-lg border border-brand-border-primary bg-brand-bg-secondary px-3 py-2 text-sm font-medium text-brand-text-secondary transition-colors hover:border-brand-border-accent hover:text-brand-text-accent-hover"
+                    class="hidden items-center gap-2 rounded-lg border border-brand-border-primary bg-brand-bg-secondary px-3 py-2 text-sm font-medium text-brand-text-secondary transition-colors hover:border-brand-border-accent hover:text-brand-text-accent-hover"
                     aria-label={translate('games.index.fullscreen')}
                   >
                     <svg
@@ -203,84 +194,49 @@ const EngineIcon = engine === 'Godot' ? GodotIcon : engine === 'Unity' ? UnityIc
         </div>
       </section>
 
-      {initialVariant === 'desktop' && (
-        <section class="mb-8">
+      {webBuilds.desktop && (
+        <section class="mb-8" data-controls-section hidden={initialVariant !== 'desktop'}>
           <h3>{translate('games.index.controls')}</h3>
           <ul>
             {gameInfo.controls.map((control) => <li>{control}</li>)}
           </ul>
         </section>
       )}
+
+      <section class="mb-8">
+        <h3>{translate('games.index.description-heading')}</h3>
+        <p>{gameInfo.description}</p>
+      </section>
+
+      <section class="mb-8">
+        <h3 class="!mt-4">{translate('games.index.parameters')}</h3>
+        <ul>
+          <li><strong>{translate('games.index.genre')}:</strong> {gameInfo.genre}</li>
+          <li><strong>{translate('games.index.players')}:</strong> {playerCount}</li>
+          <li><strong>{translate('games.index.platforms')}:</strong> {platforms.join(', ')}</li>
+          <li><strong>{translate('games.index.release-date')}:</strong> {formattedReleaseDate}</li>
+        </ul>
+      </section>
     </div>
   </article>
 </Base>
 
 <script>
-  type UnityConfig = {
-    dataFile: string;
-    frameworkFile: string;
-    wasmFile: string;
-    streamingAssetsDir: string;
-    companyName: string;
-    productName: string;
-    productVersion: string;
-  };
-
-  type UnityInstance = {
-    Quit: () => Promise<void>;
-    Module?: {
-      audioContext?: AudioContext;
-    };
-  };
-
-  declare global {
-    interface Window {
-      createUnityInstance?: (
-        canvas: HTMLCanvasElement,
-        config: {
-          dataUrl: string;
-          frameworkUrl: string;
-          codeUrl: string;
-          streamingAssetsUrl: string;
-          companyName: string;
-          productName: string;
-          productVersion: string;
-        },
-        onProgress: (progress: number) => void
-      ) => Promise<UnityInstance>;
-    }
-  }
-
   let cleanupActiveGame: (() => void) | undefined;
-  const unityAudioContexts = new Set<AudioContext>();
 
-  function captureUnityAudioContexts() {
-    const originalAudioContext = window.AudioContext;
-    if (typeof originalAudioContext !== 'function') {
-      throw new Error('The Web Audio API is not available in this browser.');
-    }
-    const trackedAudioContext = new Proxy(originalAudioContext, {
-      construct(target, argumentsList, newTarget) {
-        const context = Reflect.construct(target, argumentsList, newTarget) as AudioContext;
-        unityAudioContexts.add(context);
-        return context;
-      },
-    });
-    window.AudioContext = trackedAudioContext;
-
-    return () => {
-      if (window.AudioContext === trackedAudioContext) {
-        window.AudioContext = originalAudioContext;
-      }
-    };
-  }
-
-  function requireGameElement<T extends Element>(element: T | null, description: string): T {
+  function requireElement<T extends Element>(element: T | null, description: string): T {
     if (!element) throw new Error(`Game player is missing its ${description}.`);
     return element;
   }
 
+  function syncControlsSection(variant: string) {
+    const controlsSection = document.querySelector<HTMLElement>('[data-controls-section]');
+    if (controlsSection) controlsSection.hidden = variant !== 'desktop';
+  }
+
   function selectBuild(variant: string, updateHistory: boolean) {
+    syncControlsSection(variant);
+
     const tabList = document.querySelector<HTMLElement>('[data-build-tabs]');
     const tabs = tabList
       ? Array.from(tabList.querySelectorAll<HTMLButtonElement>('[data-build-tab]'))
@@ -300,15 +256,9 @@ const EngineIcon = engine === 'Godot' ? GodotIcon : engine === 'Unity' ? UnityIc
       window.history.pushState(window.history.state, '', url);
     }
 
-    const gameStarted =
-      activePanel?.querySelector<HTMLElement>('[data-game-player]')?.dataset.started === 'true';
-    if (gameStarted) {
-      cleanupActiveGame?.();
-      window.location.reload();
-      return;
-    }
-
     cleanupActiveGame?.();
+    cleanupActiveGame = undefined;
+
     for (const tab of tabs) {
       const isSelected = tab === selectedTab;
       tab.setAttribute('aria-selected', String(isSelected));
@@ -363,282 +313,157 @@ const EngineIcon = engine === 'Godot' ? GodotIcon : engine === 'Unity' ? UnityIc
 
   function initializeGamePlayer() {
     const activePanel = document.querySelector<HTMLElement>('[data-build-panel]:not([hidden])');
-    const gamePlayer = activePanel?.querySelector<HTMLElement>('[data-game-player]');
-    if (!gamePlayer || gamePlayer.dataset.initialized === 'true') return;
-    const wrapper = gamePlayer;
+    const wrapper = activePanel?.querySelector<HTMLElement>('[data-game-player]');
+    if (!wrapper || wrapper.dataset.initialized === 'true') return;
     wrapper.dataset.initialized = 'true';
 
-    const canvas = requireGameElement(
-      wrapper.querySelector<HTMLCanvasElement>('[data-game-canvas]'),
-      'canvas'
+    const stage = requireElement(
+      activePanel?.querySelector<HTMLElement>('[data-game-stage]') ?? null,
+      'stage'
     );
-    const startOverlay = requireGameElement(
+    const frameSlot = requireElement(
+      wrapper.querySelector<HTMLElement>('[data-game-frame-slot]'),
+      'iframe container'
+    );
+    const startOverlay = requireElement(
       wrapper.querySelector<HTMLElement>('[data-game-start-overlay]'),
       'start overlay'
     );
-    const playButton = requireGameElement(
+    const playButton = requireElement(
       wrapper.querySelector<HTMLButtonElement>('[data-game-play]'),
       'Play button'
     );
-    const fullscreenButton = requireGameElement(
+    const fullscreenButton = requireElement(
       activePanel?.querySelector<HTMLButtonElement>('[data-game-fullscreen]') ?? null,
       'fullscreen button'
     );
-    const status = requireGameElement(
-      wrapper.querySelector<HTMLElement>('[data-game-status]'),
-      'status overlay'
-    );
-    const progress = requireGameElement(
-      wrapper.querySelector<HTMLProgressElement>('[data-game-progress]'),
-      'loading progress bar'
-    );
-    const notice = requireGameElement(
-      wrapper.querySelector<HTMLElement>('[data-game-notice]'),
-      'error notice'
+    const minimizeButton = requireElement(
+      stage.querySelector<HTMLButtonElement>('[data-game-minimize]'),
+      'minimize button'
     );
 
     const controller = new AbortController();
     const signal = controller.signal;
-    const originalStyle = wrapper.getAttribute('style');
+    const originalWrapperStyle = wrapper.getAttribute('style');
     const originalBodyOverflow = document.body.style.overflow;
-    const placeholder = document.createComment('game window');
-    let modal: HTMLDivElement | undefined;
-    let unityInstance: UnityInstance | undefined;
-    let restoreUnityAudioContext: (() => void) | undefined;
-    let isLoading = false;
-    let restorePageIdentity: (() => void) | undefined;
+    const main = stage.closest('main');
+    const originalMainZIndex = main?.style.zIndex ?? '';
+    const width = Number(wrapper.dataset.gameWidth) || 1152;
+    const height = Number(wrapper.dataset.gameHeight) || 648;
+    const aspectRatio = width / height;
+    const fullscreenStageClasses = [
+      'fixed',
+      'inset-0',
+      'z-[100]',
+      'flex',
+      'items-center',
+      'justify-center',
+      'bg-black/95',
+      'p-4',
+      'backdrop-blur-sm',
+      'sm:p-8',
+    ];
 
-    function protectPageIdentity() {
-      const pageTitle = document.title;
-      const faviconSelector =
-        'link[rel~="icon"], link[rel~="apple-touch-icon"], link[rel~="mask-icon"]';
-      const favicons = Array.from(
-        document.head.querySelectorAll<HTMLLinkElement>(faviconSelector)
-      ).map((element) => ({
-        element,
-        attributes: Array.from(element.attributes, ({ name, value }) => [name, value] as const),
-      }));
-      const originalFavicons = new Set(favicons.map(({ element }) => element));
+    let activeIframe: HTMLIFrameElement | undefined;
+    let isFullscreen = false;
 
-      const restore = () => {
-        if (document.title !== pageTitle) document.title = pageTitle;
-
-        for (const element of document.head.querySelectorAll<HTMLLinkElement>(faviconSelector)) {
-          if (!originalFavicons.has(element)) element.remove();
-        }
-
-        for (const { element, attributes } of favicons) {
-          if (!element.isConnected) document.head.append(element);
-
-          for (const attribute of Array.from(element.attributes)) {
-            if (!attributes.some(([name]) => name === attribute.name)) {
-              element.removeAttribute(attribute.name);
-            }
-          }
-          for (const [name, value] of attributes) {
-            if (element.getAttribute(name) !== value) element.setAttribute(name, value);
-          }
-        }
-      };
-
-      const observer = new MutationObserver(restore);
-      observer.observe(document.head, {
-        attributes: true,
-        attributeFilter: ['href', 'rel', 'sizes', 'type'],
-        characterData: true,
-        childList: true,
-        subtree: true,
-      });
-      return () => observer.disconnect();
-    }
-
-    function loadScript(src: string): Promise<void> {
-      return new Promise((resolve, reject) => {
-        const script = document.createElement('script');
-        script.src = src;
-        script.onload = () => resolve();
-        script.onerror = () => {
-          script.remove();
-          reject(new Error(`Failed to load ${src}`));
-        };
-        document.body.appendChild(script);
-      });
-    }
-
-    function showError(error: unknown) {
-      console.error('Failed to start game:', error);
-      const message = error instanceof Error ? error.message : String(error);
-      status.classList.remove('hidden');
-      status.classList.remove('invisible');
-      status.style.visibility = 'visible';
-      progress.classList.add('hidden');
-      notice.classList.remove('hidden');
-      notice.textContent = `${wrapper.dataset.loadError} ${message}`;
-    }
-
-    function markReady() {
-      status.remove();
-      fullscreenButton.classList.remove('hidden');
-    }
-
-    function getGameAssetPath(file: string) {
-      return file.startsWith('/') ? file : `/games/${wrapper.dataset.gameSlug}/${file}`;
-    }
-
-    function resumeUnityAudio() {
-      const moduleAudioContext = unityInstance?.Module?.audioContext;
-      if (moduleAudioContext) unityAudioContexts.add(moduleAudioContext);
-
-      for (const audioContext of unityAudioContexts) {
-        if (audioContext.state !== 'running' && audioContext.state !== 'closed') {
-          void audioContext
-            .resume()
-            .catch((error) => console.error('Failed to resume Unity Web audio:', error));
-        }
-      }
-    }
-
-    async function startUnityGame() {
-      const config = JSON.parse(wrapper.dataset.unityConfig ?? 'null') as UnityConfig | null;
-      if (!config) throw new Error('Unity WebGL configuration is missing from the game JSON.');
-      if (!window.createUnityInstance) throw new Error('Unity WebGL loader did not initialize.');
-
-      unityInstance = await window.createUnityInstance(
-        canvas,
-        {
-          dataUrl: getGameAssetPath(config.dataFile),
-          frameworkUrl: getGameAssetPath(config.frameworkFile),
-          codeUrl: getGameAssetPath(config.wasmFile),
-          streamingAssetsUrl: getGameAssetPath(config.streamingAssetsDir),
-          companyName: config.companyName,
-          productName: config.productName,
-          productVersion: config.productVersion,
-        },
-        (value) => {
-          progress.value = value;
-          progress.max = 1;
-        }
-      );
-      resumeUnityAudio();
-      markReady();
-    }
-
-    async function startGame() {
-      if (isLoading) return;
-      isLoading = true;
-      wrapper.dataset.started = 'true';
-      playButton.disabled = true;
-      const playLabel = playButton.querySelector('span');
-      if (playLabel) playLabel.textContent = wrapper.dataset.loading ?? '';
-      startOverlay.classList.add('hidden');
-      canvas.classList.remove('hidden');
-      status.classList.remove('hidden');
-      status.classList.remove('invisible');
-      status.style.visibility = 'visible';
-      restorePageIdentity = protectPageIdentity();
-
+    function focusGame() {
+      if (!activeIframe) return;
+      activeIframe.focus();
       try {
-        const engine = wrapper.dataset.gameEngine;
-        const engineJs = wrapper.dataset.engineJs;
-        if (!engineJs) throw new Error('Game engine script is missing from the game JSON.');
-
-        if (engine === 'Godot') {
-          const observer = new MutationObserver(() => {
-            if (!wrapper.contains(status)) {
-              observer.disconnect();
-              markReady();
-            }
-          });
-          observer.observe(wrapper, { childList: true });
-          await loadScript(getGameAssetPath(engineJs));
-          const initJs = wrapper.dataset.initJs;
-          if (!initJs) throw new Error('Godot initialization script is missing from the game JSON.');
-          await loadScript(getGameAssetPath(initJs));
-        } else if (engine === 'Unity') {
-          restoreUnityAudioContext = captureUnityAudioContexts();
-          wrapper.addEventListener('pointerdown', resumeUnityAudio, { signal });
-          wrapper.addEventListener('keydown', resumeUnityAudio, { signal });
-          await loadScript(getGameAssetPath(engineJs));
-          await startUnityGame();
-        } else {
-          throw new Error(`Unsupported game engine: ${engine ?? 'unknown'}`);
-        }
-      } catch (error) {
-        isLoading = false;
-        restoreUnityAudioContext?.();
-        restoreUnityAudioContext = undefined;
-        showError(error);
+        activeIframe.contentWindow?.focus();
+      } catch {
+        // Bezpečný fallback pro případ cizí domény.
       }
     }
 
     function resizeFullscreenGame() {
-      if (!modal) return;
-      const aspectRatio = canvas.width / canvas.height;
-      wrapper.style.width = `${Math.min(window.innerWidth * 0.96, window.innerHeight * 0.88 * aspectRatio)}px`;
+      if (!isFullscreen || !wrapper) return;
+      const targetWidth = Math.min(window.innerWidth * 0.96, window.innerHeight * 0.88 * aspectRatio);
+      wrapper.style.maxWidth = 'none';
+      wrapper.style.width = `${targetWidth}px`;
+    }
+
+    function showFullscreen() {
+      if (isFullscreen || !activeIframe) return;
+      isFullscreen = true;
+      stage.classList.remove('relative');
+      stage.classList.add(...fullscreenStageClasses);
+      minimizeButton.classList.remove('hidden');
+      minimizeButton.classList.add('flex');
+      if (main) main.style.zIndex = '100';
+      document.body.style.overflow = 'hidden';
+      resizeFullscreenGame();
+      window.addEventListener('resize', resizeFullscreenGame, { signal });
+      focusGame();
     }
 
     function minimizeGame() {
-      if (!modal || !placeholder.parentNode) return;
-      placeholder.replaceWith(wrapper);
-      modal.remove();
-      modal = undefined;
+      if (!isFullscreen || !wrapper) return;
+      isFullscreen = false;
+      stage.classList.remove(...fullscreenStageClasses);
+      stage.classList.add('relative');
+      minimizeButton.classList.add('hidden');
+      minimizeButton.classList.remove('flex');
+      if (main) main.style.zIndex = originalMainZIndex;
       document.body.style.overflow = originalBodyOverflow;
-      if (originalStyle === null) wrapper.removeAttribute('style');
-      else wrapper.setAttribute('style', originalStyle);
+      if (originalWrapperStyle === null) wrapper.removeAttribute('style');
+      else wrapper.setAttribute('style', originalWrapperStyle);
       window.removeEventListener('resize', resizeFullscreenGame);
+      focusGame();
     }
 
-    function showFullscreenGame() {
-      if (modal) return;
-      modal = document.createElement('div');
-      modal.className =
-        'fixed inset-0 z-[100] flex items-center justify-center bg-black/90 p-4 backdrop-blur-sm sm:p-8';
-      wrapper.parentNode?.insertBefore(placeholder, wrapper);
-      document.body.appendChild(modal);
-      modal.appendChild(wrapper);
-      document.body.style.overflow = 'hidden';
-      wrapper.style.maxWidth = `${wrapper.dataset.gameWidth}px`;
-      resizeFullscreenGame();
-
-      const minimizeButton = document.createElement('button');
-      minimizeButton.type = 'button';
-      minimizeButton.setAttribute('aria-label', wrapper.dataset.minimizeLabel ?? 'Minimize');
-      minimizeButton.className =
-        'absolute right-4 top-4 z-10 flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-sm font-medium text-white shadow-lg transition-colors hover:border-brand-border-accent hover:text-brand-text-accent-hover';
-      const minimizeIcon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-      minimizeIcon.setAttribute('class', 'h-5 w-5');
-      minimizeIcon.setAttribute('fill', 'none');
-      minimizeIcon.setAttribute('stroke', 'currentColor');
-      minimizeIcon.setAttribute('stroke-width', '2');
-      minimizeIcon.setAttribute('viewBox', '0 0 24 24');
-      minimizeIcon.setAttribute('aria-hidden', 'true');
-      const minimizeUse = document.createElementNS('http://www.w3.org/2000/svg', 'use');
-      const minimizeIconPath = wrapper.dataset.minimizeIcon;
-      if (!minimizeIconPath) throw new Error('Minimize icon is missing from the game page.');
-      minimizeUse.setAttribute('href', minimizeIconPath);
-      minimizeIcon.append(minimizeUse);
-      const minimizeLabel = document.createElement('span');
-      minimizeLabel.textContent = wrapper.dataset.minimizeLabel ?? 'Minimize';
-      minimizeButton.append(minimizeIcon, minimizeLabel);
-      minimizeButton.addEventListener('click', minimizeGame);
-      modal.appendChild(minimizeButton);
-      window.addEventListener('resize', resizeFullscreenGame);
+    function stopGame() {
+      minimizeGame();
+      activeIframe?.remove();
+      activeIframe = undefined;
+      frameSlot.replaceChildren();
+      playButton.disabled = false;
+      const playLabel = playButton.querySelector('span');
+      if (playLabel && wrapper) playLabel.textContent = wrapper.dataset.playLabel ?? '';
+      startOverlay.classList.remove('hidden');
+      fullscreenButton.classList.add('hidden');
+      fullscreenButton.classList.remove('inline-flex');
     }
 
-    playButton.addEventListener('click', () => void startGame(), { signal });
-    fullscreenButton.addEventListener('click', showFullscreenGame, { signal });
+    function startGame() {
+      if (activeIframe || !wrapper) return;
+      const entryUrl = wrapper.dataset.entryUrl;
+      if (!entryUrl) throw new Error('Game entry HTML URL is missing.');
+
+      playButton.disabled = true;
+      const playLabel = playButton.querySelector('span');
+      if (playLabel) playLabel.textContent = wrapper.dataset.loading ?? '';
+
+      const iframe = document.createElement('iframe');
+      iframe.src = entryUrl;
+      iframe.title = wrapper.dataset.gameName ?? 'Game';
+      iframe.className = 'block h-full w-full border-0 bg-black';
+      iframe.setAttribute('allow', 'autoplay; fullscreen; gamepad');
+      iframe.setAttribute('allowfullscreen', '');
+      iframe.addEventListener(
+        'load',
+        () => {
+          startOverlay.classList.add('hidden');
+          fullscreenButton.classList.remove('hidden');
+          fullscreenButton.classList.add('inline-flex');
+          focusGame();
+        },
+        { once: true, signal }
+      );
+
+      activeIframe = iframe;
+      frameSlot.replaceChildren(iframe);
+    }
+
+    playButton.addEventListener('click', startGame, { signal });
+    fullscreenButton.addEventListener('click', showFullscreen, { signal });
+    minimizeButton.addEventListener('click', minimizeGame, { signal });
 
     cleanupActiveGame = () => {
       controller.abort();
+      stopGame();
       wrapper.dataset.initialized = 'false';
-      restorePageIdentity?.();
-      minimizeGame();
-      restoreUnityAudioContext?.();
-      restoreUnityAudioContext = undefined;
-      unityAudioContexts.clear();
-      if (unityInstance) {
-        void unityInstance.Quit().catch((error) => console.error('Failed to stop Unity game:', error));
-      }
     };
   }
 

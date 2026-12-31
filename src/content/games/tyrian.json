@@ -1,7 +1,7 @@
 {
   "name": "Tyrian",
   "engine": "Unity",
-  "number": 2,
+  "id": 2,
   "icon": "/images/games/Tyrian.png",
   "en": {
     "genre": "Shoot ‘em up",
@@ -34,30 +34,12 @@
   "releaseDate": "2026-11-15",
   "webBuilds": {
     "desktop": {
-      "engineJs": "desktop/Build/Tyrian.loader.js",
-      "unityConfig": {
-        "dataFile": "desktop/Build/Tyrian.data.br",
-        "frameworkFile": "desktop/Build/Tyrian.framework.js.br",
-        "wasmFile": "desktop/Build/Tyrian.wasm.br",
-        "streamingAssetsDir": "desktop/StreamingAssets",
-        "companyName": "Tomáš Strachoň",
-        "productName": "Tyrian",
-        "productVersion": "1.0.0"
-      },
+      "entryHtml": "desktop/index.html",
       "viewportWidth": 1920,
       "viewportHeight": 1080
     },
     "mobile": {
-      "engineJs": "mobile/Build/Mobile.loader.js",
-      "unityConfig": {
-        "dataFile": "mobile/Build/Mobile.data.br",
-        "frameworkFile": "mobile/Build/Mobile.framework.js.br",
-        "wasmFile": "mobile/Build/Mobile.wasm.br",
-        "streamingAssetsDir": "mobile/StreamingAssets",
-        "companyName": "Tomáš Strachoň",
-        "productName": "Tyrian",
-        "productVersion": "1.0.0"
-      },
+      "entryHtml": "mobile/index.html",
       "viewportWidth": 1920,
       "viewportHeight": 1080
     }

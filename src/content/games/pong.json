@@ -1,7 +1,7 @@
 {
   "name": "Pong",
   "engine": "Godot",
-  "number": 1,
+  "id": 1,
   "icon": "/images/games/game.svg",
   "en": {
     "genre": "Sports",
@@ -21,10 +21,6 @@
       "Esc - pauza"
     ]
   },
-  "genre": {
-    "en": "Sports",
-    "cs": "Sportovní"
-  },
   "players": {
     "min": 2,
     "max": 2
@@ -37,8 +33,7 @@
   "releaseDate": "2026-07-05",
   "webBuilds": {
     "desktop": {
-      "engineJs": "desktop/index.js",
-      "initJs": "desktop/init.js",
+      "entryHtml": "desktop/index.html",
       "viewportWidth": 1152,
       "viewportHeight": 648
     }

@@ -1,19 +1,25 @@
-"""Shared prompts, validation, paths, and JSON handling for game importers."""
+"""Shared helpers for game web build import scripts."""
+
+from __future__ import annotations
 
 import json
 import re
+import shutil
+import unicodedata
+from datetime import date
 from pathlib import Path
-from typing import Optional
 
-SCRIPT_DIR = Path(__file__).resolve().parents[1]
-PROJECT_ROOT = SCRIPT_DIR.parent
-PUBLIC_GAMES_DIR = PROJECT_ROOT / "public" / "games"
-CONTENT_GAMES_DIR = PROJECT_ROOT / "src" / "content" / "games"
+ROOT_DIR = Path(__file__).resolve().parents[2]
+PUBLIC_GAMES_DIR = ROOT_DIR / "public" / "games"
+CONTENT_GAMES_DIR = ROOT_DIR / "src" / "content" / "games"
+
+SLUG_PATTERN = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+VALID_VARIANTS = ("desktop", "mobile")
 
 
-def prompt(label: str, default: Optional[str] = None) -> str:
-    hint = f" [{default}]" if default is not None else ""
-    value = input(f"{label}{hint}: ").strip()
+def prompt(label: str, default: str | None = None) -> str:
+    suffix = f" [{default}]" if default is not None else ""
+    value = input(f"{label}{suffix}: ").strip()
     return value if value else (default or "")
 
 
@@ -24,69 +30,83 @@ def prompt_required(label: str) -> str:
     return value
 
 
+def prompt_positive_int(label: str, default: int | None = None) -> int:
+    raw = prompt(label, str(default) if default is not None else None)
+    if not raw.isdigit() or int(raw) <= 0:
+        raise ValueError(f"{label} must be a positive integer.")
+    return int(raw)
+
+
 def slugify(text: str) -> str:
-    slug = re.sub(r"[^\w-]+", "-", text.lower().strip())
-    return re.sub(r"[-_]+", "-", slug).strip("-")
+    normalized = unicodedata.normalize("NFKD", text)
+    ascii_text = normalized.encode("ascii", "ignore").decode("ascii").lower()
+    return re.sub(r"[^a-z0-9]+", "-", ascii_text).strip("-")
 
 
-def validate_slug(slug: str) -> str:
-    normalized = slugify(slug)
-    if not normalized or normalized in {".", ".."}:
-        raise ValueError("The game slug must contain at least one letter or number.")
-    return normalized
+def prompt_build_variant() -> str:
+    raw = prompt("Build variant (desktop/mobile)", "desktop").lower()
+    return validate_build_variant(raw)
+
+
+def prompt_game_details(name: str) -> tuple[int, str, int, int]:
+    game_id = prompt_positive_int("Game ID (number)")
+    default_slug = slugify(name) or "game"
+    slug = prompt("Slug", default_slug).lower()
+    width = prompt_positive_int("Viewport width", 1920)
+    height = prompt_positive_int("Viewport height", 1080)
+    slug = validate_game_inputs(name, game_id, slug, width, height)
+    return game_id, slug, width, height
 
 
 def validate_build_variant(variant: str) -> str:
     normalized = variant.strip().lower()
-    if normalized not in {"desktop", "mobile"}:
-        raise ValueError("Build variant must be 'desktop' or 'mobile'.")
+    if normalized not in VALID_VARIANTS:
+        raise ValueError(f"Invalid variant '{variant}'. Expected one of: {', '.join(VALID_VARIANTS)}.")
     return normalized
 
 
-def prompt_build_variant() -> str:
-    return validate_build_variant(prompt("Build variant (desktop/mobile)", default="desktop"))
-
-
-def parse_resolution(value: str) -> tuple[int, int]:
-    match = re.fullmatch(r"\s*(\d+)\s*[xX×]\s*(\d+)\s*", value)
-    if not match:
-        raise ValueError("Resolution must use WIDTHxHEIGHT, for example 1920x1080.")
-
-    width, height = (int(part) for part in match.groups())
-    if width < 1 or height < 1:
-        raise ValueError("Resolution width and height must be positive integers.")
-    return width, height
-
-
-def validate_game_inputs(
-    name: str,
-    game_id: int,
-    slug: str,
-    width: int,
-    height: int,
-) -> str:
-    normalized_slug = validate_slug(slug)
+def validate_game_inputs(name: str, game_id: int, slug: str, width: int, height: int) -> str:
     if not name.strip():
         raise ValueError("Game name is required.")
-    if game_id < 1:
+    if game_id <= 0:
         raise ValueError("Game ID must be a positive integer.")
-    if width < 1 or height < 1:
-        raise ValueError("Resolution width and height must be positive integers.")
+    normalized_slug = slug.strip().lower()
+    if not SLUG_PATTERN.match(normalized_slug):
+        raise ValueError(
+            f"Invalid slug '{slug}'. Use lowercase letters, digits, and single hyphens."
+        )
+    if width <= 0 or height <= 0:
+        raise ValueError("Viewport width and height must be positive integers.")
     return normalized_slug
 
 
-def prompt_game_details(name: str) -> tuple[int, str, int, int]:
-    game_id_text = prompt("Game ID (positive integer)")
+def reset_variant_dir(target_dir: Path, public_games_dir: Path = PUBLIC_GAMES_DIR) -> None:
+    resolved_root = public_games_dir.resolve()
+    resolved_target = target_dir.resolve()
     try:
-        game_id = int(game_id_text)
+        resolved_target.relative_to(resolved_root)
     except ValueError as error:
-        raise ValueError("Game ID must be a positive integer.") from error
-    if game_id < 1:
-        raise ValueError("Game ID must be a positive integer.")
+        raise ValueError(f"Refusing to clear directory outside '{resolved_root}'.") from error
+    if resolved_target == resolved_root:
+        raise ValueError("Refusing to clear the root games directory.")
 
-    slug = validate_slug(prompt("URL slug", default=slugify(name)))
-    width, height = parse_resolution(prompt("Resolution", default="1920x1080"))
-    return game_id, slug, width, height
+    if resolved_target.exists():
+        shutil.rmtree(resolved_target)
+    resolved_target.mkdir(parents=True, exist_ok=True)
+
+
+def inject_iframe_styles(html: str, css: str) -> str:
+    if "data-astro-iframe-patch" in html:
+        return html
+    style_tag = f"<style data-astro-iframe-patch>\n{css.strip()}\n</style>\n"
+    patched, count = re.subn(
+        r"</head>",
+        lambda match: f"{style_tag}{match.group(0)}",
+        html,
+        count=1,
+        flags=re.IGNORECASE,
+    )
+    return patched if count else f"{style_tag}{html}"
 
 
 def default_game_data(
@@ -96,71 +116,59 @@ def default_game_data(
     variant: str,
     build_data: dict[str, object],
 ) -> dict[str, object]:
-    game_data: dict[str, object] = {
+    return {
         "name": name,
         "engine": engine,
-        "number": game_id,
+        "id": game_id,
         "icon": "/images/games/game.svg",
         "en": {
-            "genre": "Genre to be set",
-            "description": "Add an English description.",
-            "controls": ["Add controls here."],
+            "genre": "TODO",
+            "description": f"TODO description for {name}.",
+            "controls": [],
         },
         "cs": {
-            "genre": "Žánr není nastaven",
-            "description": "Doplňte český popis.",
-            "controls": ["Doplňte ovládání."],
+            "genre": "TODO",
+            "description": f"TODO popis pro hru {name}.",
+            "controls": [],
         },
-        "players": {"min": 1, "max": 1},
+        "players": {
+            "min": 1,
+            "max": 1,
+        },
         "platforms": ["Web"],
-        "webBuilds": {validate_build_variant(variant): build_data},
+        "releaseDate": date.today().isoformat(),
+        "webBuilds": {
+            variant: build_data,
+        },
     }
-    return game_data
 
 
 def save_game_json(
     json_path: Path,
     default_data: dict[str, object],
-    runtime_updates: dict[str, object],
+    engine: str,
+    variant: str,
+    build_data: dict[str, object],
 ) -> bool:
-    if json_path.exists() and not json_path.is_file():
-        raise ValueError(f"Game JSON path exists but is not a file: '{json_path}'.")
-
-    try:
-        with json_path.open("x", encoding="utf-8") as game_json:
-            json.dump(default_data, game_json, indent=2, ensure_ascii=False)
-            game_json.write("\n")
-        return True
-    except FileExistsError:
-        try:
-            game_data = json.loads(json_path.read_text(encoding="utf-8"))
-        except json.JSONDecodeError as error:
-            raise ValueError(f"Existing game JSON is not valid JSON: '{json_path}'.") from error
-        if not isinstance(game_data, dict):
-            raise ValueError(f"Existing game JSON must contain an object: '{json_path}'.")
-
-        updates = runtime_updates.copy()
-        engine_update = updates.get("engine")
-        if engine_update is not None and game_data.get("engine") not in (
-            None,
-            engine_update,
-        ):
-            raise ValueError(
-                f"Cannot import a {engine_update} build into a game already using "
-                f"{game_data['engine']}."
-            )
-        builds_update = updates.pop("webBuilds", None)
-        if builds_update is not None:
-            if not isinstance(builds_update, dict):
-                raise ValueError("Runtime update 'webBuilds' must be an object.")
-            builds = game_data.setdefault("webBuilds", {})
-            if not isinstance(builds, dict):
-                raise ValueError("Existing game JSON 'webBuilds' must be an object.")
-            builds.update(builds_update)
-            game_data["webBuilds"] = builds
-        game_data.update(updates)
+    json_path.parent.mkdir(parents=True, exist_ok=True)
+    if json_path.is_file():
+        existing = json.loads(json_path.read_text(encoding="utf-8"))
+        if not isinstance(existing, dict):
+            raise ValueError(f"Expected JSON object in '{json_path}'.")
+        existing["engine"] = engine
+        web_builds = existing.get("webBuilds")
+        if not isinstance(web_builds, dict):
+            web_builds = {}
+        web_builds[variant] = build_data
+        existing["webBuilds"] = web_builds
         json_path.write_text(
-            json.dumps(game_data, indent=2, ensure_ascii=False) + "\n",
+            json.dumps(existing, ensure_ascii=False, indent=2) + "\n",
             encoding="utf-8",
         )
         return False
+
+    json_path.write_text(
+        json.dumps(default_data, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    return True
