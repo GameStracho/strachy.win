@@ -50,10 +50,18 @@ html, body {
   height: 100% !important;
   transform: none !important;
 }
-#unity-canvas {
+#unity-fullscreen-container {
+  width: 100% !important;
+  height: 100% !important;
+}
+#unity-canvas,
+canvas {
   display: block;
   width: 100% !important;
   height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: contain;
 }
 #unity-footer {
   display: none !important;
@@ -151,6 +159,37 @@ def safe_streaming_assets_rel(html: str) -> str:
     return path.as_posix()
 
 
+def patch_unity_config(html: str) -> str:
+    uncommented = re.compile(
+        r"^(\s*matchWebGLToCanvasSize\s*:\s*)(true|false)",
+        re.MULTILINE,
+    )
+    if uncommented.search(html):
+        return uncommented.sub(r"\g<1>false", html, count=1)
+
+    config_start = re.compile(r"((?:var|let|const)\s+config\s*=\s*\{)")
+    patched, count = config_start.subn(
+        r"\1\n        matchWebGLToCanvasSize: false,",
+        html,
+        count=1,
+    )
+    if count:
+        return patched
+
+    inline_cfg = re.compile(r"(createUnityInstance\s*\([^,]+,\s*\{)")
+    return inline_cfg.sub(r"\1\n        matchWebGLToCanvasSize: false,", html, count=1)
+
+
+def patch_canvas_dimensions(html: str, width: int, height: int) -> str:
+    def replace_attrs(match: re.Match[str]) -> str:
+        tag = match.group(0)
+        tag = re.sub(r'\swidth\s*=\s*(?:"[^"]*"|\'[^\']*\'|\d+)', "", tag, flags=re.IGNORECASE)
+        tag = re.sub(r'\sheight\s*=\s*(?:"[^"]*"|\'[^\']*\'|\d+)', "", tag, flags=re.IGNORECASE)
+        return f'{tag[:-1]} width="{width}" height="{height}">'
+
+    return re.sub(r"<canvas\b[^>]*>", replace_attrs, html, count=1, flags=re.IGNORECASE)
+
+
 def import_build(
     build_dir: Path,
     name: str,
@@ -198,7 +237,9 @@ def import_build(
         shutil.copytree(template_data_source, game_assets_dir / "TemplateData", dirs_exist_ok=True)
         copied_items.append("TemplateData/")
 
-    patched_html = import_helpers.inject_iframe_styles(raw_html, IFRAME_CSS)
+    patched_html = patch_canvas_dimensions(raw_html, width, height)
+    patched_html = patch_unity_config(patched_html)
+    patched_html = import_helpers.inject_iframe_styles(patched_html, IFRAME_CSS)
     html_rel = html_path.relative_to(build_dir)
     html_dest = game_assets_dir / html_rel
     html_dest.parent.mkdir(parents=True, exist_ok=True)
@@ -211,7 +252,7 @@ def import_build(
         "viewportWidth": width,
         "viewportHeight": height,
     }
-    json_path = CONTENT_GAMES_DIR / slug + ".json"
+    json_path = CONTENT_GAMES_DIR / f"{slug}.json"
     json_created = import_helpers.save_game_json(
         json_path,
         import_helpers.default_game_data(name.strip(), game_id, "Unity", variant, build_data),

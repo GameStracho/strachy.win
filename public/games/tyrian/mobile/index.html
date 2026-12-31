@@ -25,10 +25,18 @@ html, body {
   height: 100% !important;
   transform: none !important;
 }
-#unity-canvas {
+#unity-fullscreen-container {
+  width: 100% !important;
+  height: 100% !important;
+}
+#unity-canvas,
+canvas {
   display: block;
   width: 100% !important;
   height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: contain;
 }
 #unity-footer {
   display: none !important;
@@ -38,7 +46,7 @@ html, body {
   <body>
     <div id="unity-container" class="unity-desktop">
       <div id="unity-fullscreen-container">
-        <canvas id="unity-canvas" width="1920" height="1080" tabindex="-1"></canvas>
+        <canvas id="unity-canvas" tabindex="-1" width="1920" height="1080"></canvas>
         <div id="unity-loading-container">
           <div id="unity-loading-bar">
             <div id="unity-logo"></div>
@@ -87,6 +95,7 @@ html, body {
       var buildUrl = "Build";
       var loaderUrl = buildUrl + "/Mobile.loader.js";
       var config = {
+        matchWebGLToCanvasSize: false,
         arguments: [],
         dataUrl: buildUrl + "/Mobile.data.br",
         frameworkUrl: buildUrl + "/Mobile.framework.js.br",
@@ -115,7 +124,7 @@ html, body {
       // Set this to false if you want to decouple this synchronization from
       // happening inside the engine, and you would instead like to size up
       // the canvas DOM size and WebGL render target sizes yourself.
-      // config.matchWebGLToCanvasSize = false;
+      config.matchWebGLToCanvasSize = false;
 
       // If you would like all file writes inside Unity Application.persistentDataPath
       // directory to automatically persist so that the contents are remembered when

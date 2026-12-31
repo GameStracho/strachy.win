@@ -258,7 +258,7 @@ def import_export(
         "viewportWidth": width,
         "viewportHeight": height,
     }
-    json_path = CONTENT_GAMES_DIR / slug + ".json"
+    json_path = CONTENT_GAMES_DIR / f"{slug}.json"
     json_created = import_helpers.save_game_json(
         json_path,
         import_helpers.default_game_data(name.strip(), game_id, "Godot", variant, build_data),
