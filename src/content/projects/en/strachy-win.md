@@ -1,7 +1,7 @@
 ---
 title: "🌐 strachy.win"
 publishDate: 2026-09-25
-updateDate: 2026-12-22
+updateDate: 2026-12-31
 description: "Personal hub for projects and games"
 year: "2026"
 isActive: true
@@ -13,8 +13,8 @@ techStack:
   - name: "Bun"
   - name: "Docker"
 links:
-  - label: "Patch Notes"
-    url: "/en/blog/web-v1-1-0/"
+  - label: "Latest Patch Notes"
+    url: "/en/blog/web-v1-2-0/"
     indicator: "blog"
   - label: "Repository"
     url: "https://github.com/GameStracho/strachy.win"

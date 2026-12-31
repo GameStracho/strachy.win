@@ -1,7 +1,7 @@
 ---
 title: "🌐 strachy.win"
 publishDate: 2026-09-25
-updateDate: 2026-12-22
+updateDate: 2026-12-31
 description: "Osobní centrum pro projekty a hry"
 year: "2026"
 isActive: true
@@ -13,8 +13,8 @@ techStack:
   - name: "Bun"
   - name: "Docker"
 links:
-  - label: "Poznámky k aktualizaci"
-    url: "/cs/blog/web-v1-1-0/"
+  - label: "Nejnovější poznámky k aktualizaci"
+    url: "/cs/blog/web-v1-2-0/"
     indicator: "blog"
   - label: "Repozitář"
     url: "https://github.com/GameStracho/strachy.win"
