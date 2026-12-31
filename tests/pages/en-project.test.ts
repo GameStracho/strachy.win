@@ -33,7 +33,7 @@ test('has tech stack badges with icons', async () => {
 });
 
 test('has project links', async () => {
-  const liveDemoLink = page.locator('header a[href="/en/20-games-challenge/pong/"]');
+  const liveDemoLink = page.locator('header a[href="/en/games/pong/"]');
   expect(await liveDemoLink.count()).toBe(1);
 });
 

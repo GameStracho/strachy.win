@@ -1,7 +1,7 @@
 ---
 title: "🌐 strachy.win"
 publishDate: 2026-09-25
-updateDate: 2026-12-22
+updateDate: 2026-12-31
 description: "Personal hub for projects and games"
 year: "2026"
 isActive: true
@@ -13,8 +13,8 @@ techStack:
   - name: "Bun"
   - name: "Docker"
 links:
-  - label: "Patch Notes"
-    url: "/en/blog/web-v1-1-0/"
+  - label: "Latest Patch Notes"
+    url: "/en/blog/web-v1-2-0/"
     indicator: "blog"
   - label: "Repository"
     url: "https://github.com/GameStracho/strachy.win"
@@ -39,4 +39,4 @@ screenshots:
 
 **strachy.win** is a web platform that serves as a hub for sharing my projects and games. The website features a simple design, available in both dark and light modes, and supports both Czech and English. The interface automatically adapts based on your **browser settings**.
 
-On this platform, you can read about all my completed projects. I provide updates on new project developments via the [blog](/en/blog/) section. The website features also [games](/en/20-games-challenge/) that can be played directly in your browser either solo or with friends. This section includes also titles exported from game engines such as Godot and Unity. These exported games, however, do not have online multiplayer.
+On this platform, you can read about all my completed projects. I provide updates on new project developments via the [blog](/en/blog/) section. The website features also [games](/en/games/) that can be played directly in your browser either solo or with friends. This section includes titles made with native technologies and engines such as Godot and Unity. These exported games, however, do not have online multiplayer.

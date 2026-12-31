@@ -27,6 +27,12 @@ bun test tests/content.test.ts
 bunx playwright test --config=config/playwright.config.ts
 ```
 
+The game importers also have standard-library Python tests, run separately:
+
+```bash
+python3 -B -m unittest discover -s tests -p 'test_import_*.py'
+```
+
 By default the test suite starts `astro preview` on port **4322** (separate from the dev server's 4321). Override with `BASE_URL`.
 `bun test` only discovers tests in `tests/`; Playwright specs in `e2e/` run separately with `bunx playwright test --config=config/playwright.config.ts`.
 
@@ -37,6 +43,8 @@ tests/
 ├── setup.ts                  # Preloaded globally: spawns astro preview, launches Chromium
 ├── helpers.ts                # BASE_URL constant, newPage() — creates an isolated browser context
 ├── content.test.ts           # Unit: JSON schema validation (no browser needed)
+├── test_import_godot.py      # Godot web build importer unit tests
+├── test_import_unity.py      # Unity Web - Desktop importer unit tests
 ├── redirects.test.ts         # Redirect chain + 404 (Playwright + fetch)
 ├── ui.test.ts                # Dark mode toggle, lang-switcher hrefs, footer year, aria-labels
 ├── navigation.test.ts        # E2E click-through flows
@@ -44,10 +52,10 @@ tests/
     ├── en-home.test.ts       # /en/
     ├── en-project.test.ts    # /en/projects/20-games-challenge/
     ├── cs-project.test.ts    # /cs/projects/20-games-challenge/
-    ├── en-games-list.test.ts # /en/20-games-challenge/
-    ├── cs-games-list.test.ts # /cs/20-games-challenge/
-    ├── en-pong.test.ts       # /en/20-games-challenge/pong/
-    └── cs-pong.test.ts       # /cs/20-games-challenge/pong/
+    ├── en-games-list.test.ts # /en/games/
+    ├── cs-games-list.test.ts # /cs/games/
+    ├── en-pong.test.ts       # /en/games/pong/
+    └── cs-pong.test.ts       # /cs/games/pong/
 
 e2e/
 └── lang-redirect.spec.ts     # Playwright tests for locale redirects
@@ -66,21 +74,23 @@ config/
 | File | Scenarios covered |
 |---|---|
 | `content.test.ts` | `pong.json`: field types, positive integers, non-empty strings, string arrays, viewport dimensions |
+| `test_import_godot.py` | Godot export import: suffix-based asset selection, metadata defaults, and refreshing runtime references |
+| `test_import_unity.py` | Unity Web - Desktop import: build asset discovery, StreamingAssets copying, Unity config metadata, and preserving game details |
 | `pages/en-home.test.ts` | `lang`, title, meta description, single h1, project cards, Active badge placement, card links, nav active state, no back link, footer text |
 | `pages/cs-home.test.ts` | Same as EN home in Czech |
 | `pages/en-project.test.ts` | Title with emoji, h1, Year/Active badge, tech stack badges with icons, project links, back link, screenshot gallery |
 | `pages/cs-project.test.ts` | Same as EN project page in Czech |
-| `pages/en-games-list.test.ts` | Title, h1, h2 = "Games", back link href + label, Pong row text + href |
-| `pages/cs-games-list.test.ts` | Same in Czech (h2 = "Hry", back label = "Projekty") |
-| `pages/en-pong.test.ts` | Title, h1, About/Controls headings, trivia text, control list items, canvas dimensions, game script srcs, back link, `#game-wrapper` inline style |
-| `pages/cs-pong.test.ts` | Same in Czech (O hře / Ovládání, Czech control text) |
-| `redirects.test.ts` | `/` → `/en/`, `/20-games-challenge/` → `/en/20-games-challenge/`, `/20-games-challenge/pong/` → `/en/20-games-challenge/pong/`, unknown route → HTTP 404 |
+| `pages/en-games-list.test.ts` | Title, h1, Godot section, Pong card and icon, navbar ordering, search filtering |
+| `pages/cs-games-list.test.ts` | Same in Czech, including the Pong page's games back link |
+| `pages/en-pong.test.ts` | Title, JSON metadata/description/controls, lazy game loading, fullscreen/minimize behavior, icon/title layout, canvas dimensions, back link |
+| `pages/cs-pong.test.ts` | Same in Czech with localized metadata labels, description, controls, and back link |
+| `redirects.test.ts` | `/` → `/en/`, legacy `/20-games-challenge/` routes redirect to `/games/`, unknown route → HTTP 404 |
 | `ui.test.ts` | Dark class absent on fresh load; toggle adds dark + localStorage; toggle twice reverts; dark persists across navigation; lang-switcher `href` patched correctly on all 6 routes; footer year; toggle `aria-label` in EN and CS |
-| `navigation.test.ts` | Home → games list (click); games list → Pong (click); Pong → back to list; list → back to home; EN ↔ CS via nav lang link |
+| `navigation.test.ts` | Home → Pong project → game page → games list; EN ↔ CS via nav lang link |
 
 ## Adding tests for a new game
 
-When `scripts/new_game.py` adds a game with slug `{slug}`:
+When an importer adds a game with slug `{slug}`:
 
 1. Copy `tests/pages/en-pong.test.ts` → `tests/pages/en-{slug}.test.ts`.
    - Update the `page.goto` URL.

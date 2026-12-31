@@ -1,12 +1,13 @@
 import { afterAll, beforeAll, expect, test } from 'bun:test';
 import type { Page } from 'playwright';
+import pong from '../../src/content/games/pong.json';
 import { BASE_URL, newPage } from '../helpers';
 
 let page: Page;
 
 beforeAll(async () => {
   page = await newPage();
-  await page.goto(`${BASE_URL}/cs/20-games-challenge/pong/`);
+  await page.goto(`${BASE_URL}/cs/games/pong/`);
 }, 15_000);
 
 afterAll(async () => {
@@ -22,16 +23,18 @@ test('has exactly one h1 reading "Pong"', async () => {
   expect(await page.locator('h1').textContent()).toContain('Pong');
 });
 
-test('"O hře" section heading is present', async () => {
-  expect(await page.locator('h2', { hasText: 'O hře' }).count()).toBe(1);
+test('"Popis" section heading is present', async () => {
+  expect(await page.locator('h3', { hasText: 'Popis' }).count()).toBe(1);
 });
 
-test('Czech trivia text is present', async () => {
-  expect(await page.locator('p', { hasText: 'Pong je jednou z prvních' }).count()).toBe(1);
+test('Czech description is present', async () => {
+  expect(await page.locator('p', { hasText: 'Pong je jednoduchá hra pro 2 hráče' }).count()).toBe(
+    1
+  );
 });
 
 test('"Ovládání" section heading is present', async () => {
-  expect(await page.locator('h2', { hasText: 'Ovládání' }).count()).toBe(1);
+  expect(await page.locator('h3', { hasText: 'Ovládání' }).count()).toBe(1);
 });
 
 test('W/S player 1 Czech control is listed', async () => {
@@ -44,26 +47,34 @@ test('arrow key player 2 Czech control is listed', async () => {
   expect(await page.locator('li', { hasText: 'pohyb hráče 2' }).count()).toBe(1);
 });
 
-test('canvas has width=1152 and height=648', async () => {
-  expect(await page.getAttribute('canvas#canvas', 'width')).toBe('1152');
-  expect(await page.getAttribute('canvas#canvas', 'height')).toBe('648');
+test('Czech game details are rendered from JSON metadata', async () => {
+  expect(await page.locator('li', { hasText: 'Žánr: Sportovní' }).count()).toBe(1);
+  expect(await page.locator('li', { hasText: 'Počet hráčů: 2' }).count()).toBe(1);
+  expect(await page.locator('li', { hasText: 'Platformy: Windows, Linux, Web' }).count()).toBe(1);
+  expect(await page.locator('li', { hasText: 'Datum vydání:' }).count()).toBe(1);
 });
 
-test('game engine script is present in the DOM', async () => {
-  expect(await page.locator('script[src="/games/pong/Pong.js"]').count()).toBe(1);
+test('player has 1152x648 viewport metadata', async () => {
+  const player = page.locator('[data-game-player]');
+  expect(await player.getAttribute('data-game-width')).toBe('1152');
+  expect(await player.getAttribute('data-game-height')).toBe('648');
+  expect(await player.getAttribute('data-entry-url')).toBe(
+    `/games/pong/${pong.webBuilds.desktop.entryHtml}`
+  );
 });
 
-test('game init script is present in the DOM', async () => {
-  expect(await page.locator('script[src="/games/pong/init.js"]').count()).toBe(1);
+test('game assets are not loaded before pressing Play', async () => {
+  expect(await page.locator('[data-game-frame-slot] iframe').count()).toBe(0);
+  expect(await page.locator('[data-game-fullscreen]').isVisible()).toBe(false);
 });
 
-test('back link points to /cs/20-games-challenge/ with label "← 20 Games Challenge"', async () => {
-  const backLink = page.locator('a', { hasText: '← 20 Games Challenge' });
+test('back link points to /cs/games/ with label "← Hry"', async () => {
+  const backLink = page.locator('a', { hasText: '← Hry' });
   expect(await backLink.count()).toBe(1);
-  expect(await backLink.getAttribute('href')).toBe('/cs/20-games-challenge/');
+  expect(await backLink.getAttribute('href')).toBe('/cs/games/');
 });
 
 test('#game-wrapper has max-width:1152px inline style', async () => {
-  const style = await page.getAttribute('#game-wrapper', 'style');
+  const style = await page.getAttribute('#game-wrapper-desktop', 'style');
   expect(style).toMatch(/max-width:\s*1152px/);
 });

@@ -17,7 +17,7 @@ Finally, there is a **list of completed games**. It is a collection of all the g
 
 In addition to adding new features, this update focuses on improving visual elements and unifying the color scheme. I also added a simple *pixel art* style logo.
 
-### Preview
+### Showcase
 - ![Home page](/images/web-v1-1-0/home-en.png)
 - ![Project detail](/images/web-v1-1-0/project-detail-en.png)
 - ![Gallery](/images/web-v1-1-0/gallery-en.png)

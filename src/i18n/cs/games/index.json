@@ -1,4 +1,25 @@
 {
+  "title": "Hry",
+  "description": "Prohlédněte si a zahrajte všechny dostupné hry.",
+  "search": "Hledat hry",
+  "not-found": "Nebyly nalezeny žádné hry.",
   "about": "O hře",
-  "controls": "Ovládání"
+  "controls": "Ovládání",
+  "genre": "Žánr",
+  "players": "Počet hráčů",
+  "platforms": "Platformy",
+  "engine": "Engine",
+  "release-date": "Datum vydání",
+  "description-heading": "Popis",
+  "play-game": "Hra",
+  "build-version": "Verze hry",
+  "desktop": "Desktop",
+  "mobile": "Mobil",
+  "play": "Hrát",
+  "loading": "Načítání hry...",
+  "load-error": "Hru se nepodařilo načíst.",
+  "fullscreen": "Celá obrazovka",
+  "minimize": "Zmenšit",
+  "not-announced": "Nepotvrzeno",
+  "parameters": "Parametry"
 }

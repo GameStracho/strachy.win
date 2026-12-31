@@ -1,18 +1,41 @@
 import { defineCollection, z } from 'astro:content';
 
+const localizedGameInfo = z.object({
+  genre: z.string(),
+  description: z.string(),
+  controls: z.array(z.string()),
+});
+
+const buildSchema = z.object({
+  entryHtml: z.string(),
+  viewportWidth: z.number().int().positive(),
+  viewportHeight: z.number().int().positive(),
+});
+
 const gamesCollection = defineCollection({
-  type: 'data',
-  schema: z.object({
-    name: z.string(),
-    number: z.number().int().positive(),
-    engineJs: z.string(),
-    triviaEn: z.string(),
-    triviaCs: z.string(),
-    controlsEn: z.array(z.string()),
-    controlsCs: z.array(z.string()),
-    viewportWidth: z.number().int().positive().default(1152),
-    viewportHeight: z.number().int().positive().default(864),
-  }),
+    type: 'data',
+    schema: z.object({
+      name: z.string(),
+      engine: z.enum(['Godot', 'Unity']),
+      id: z.number().int().positive(),
+      icon: z.string(),
+      en: localizedGameInfo,
+      cs: localizedGameInfo,
+      players: z.object({
+        min: z.number().int().positive(),
+        max: z.number().int().positive(),
+      }),
+      platforms: z.array(z.string()),
+      releaseDate: z.string().optional(),
+      webBuilds: z
+        .object({
+          desktop: buildSchema.optional(),
+          mobile: buildSchema.optional(),
+        })
+        .refine((builds) => Boolean(builds.desktop || builds.mobile), {
+          message: 'At least one web build (desktop or mobile) is required.',
+        }),
+    }),
 });
 
 const blogCollection = defineCollection({

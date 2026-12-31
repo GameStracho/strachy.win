@@ -17,8 +17,8 @@ interface Props {
 const { lang, title, description, backHref, backLabel, includeTitle, includeDescription } =
   Astro.props;
 ---
-
 <!DOCTYPE html>
+<!-- strachy.win version 1.2.0 -->
 <html lang={lang}>
 <head>
   <meta charset="UTF-8" />
@@ -104,7 +104,7 @@ const { lang, title, description, backHref, backLabel, includeTitle, includeDesc
       <div class="mb-8 -mt-6">
         <a href={backHref}
           data-direction="back"
-          onclick={`goBack(${backHref})`}
+          onclick={`goBack(${JSON.stringify(backHref)})`}
           class="inline-flex items-center gap-1.5 text-sm text-brand-text-ternary hover:text-brand-text-accent-hover">
           ← {backLabel}
         </a>
@@ -125,4 +125,3 @@ const { lang, title, description, backHref, backLabel, includeTitle, includeDesc
   <Footer lang={lang} />
 </body>
 </html>
-<!-- strachy.win version 1.1.0 -->

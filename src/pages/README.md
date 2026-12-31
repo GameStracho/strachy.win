@@ -16,16 +16,16 @@ pages/
     ├── blog/
     │   ├── index.astro                    # /{lang}/blog/
     │   └── [slug].astro                   # /{lang}/blog/{slug}/
-    └── 20-games-challenge/
-        ├── index.astro                    # /{lang}/20-games-challenge/
-        └── [slug].astro                   # /{lang}/20-games-challenge/{slug}/
+    └── games/
+        ├── index.astro                    # /{lang}/games/
+        └── [slug].astro                   # /{lang}/games/{slug}/
 ```
 
 The `[lang]` folder is a dynamic segment that handles multiple languages. Content is differentiated by language based on the `lang` parameter.
 
 ## Dynamic routes
 
-`[slug]/index.astro` uses `getStaticPaths()` driven by the `games` content collection. Each game page is rendered by the server. Adding a new `src/content/games/{slug}.json` automatically makes two new pages available (EN + CS) after the next build.
+`[slug].astro` uses the `games` content collection to render each game page. Adding a new `src/content/games/{slug}.json` automatically makes two new pages available (EN + CS).
 
 ## Adding a new page
 

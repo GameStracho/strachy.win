@@ -63,7 +63,7 @@ test.describe('Theme auto-detection and override', () => {
     expect(await page.evaluate(() => localStorage.getItem('theme'))).toBe('light');
 
     // Navigate to another page, theme should stay light
-    await page.goto('/en/20-games-challenge/');
+    await page.goto('/en/games/');
     expect(await page.evaluate(() => document.documentElement.classList.contains('dark'))).toBe(
       false
     );
@@ -91,7 +91,7 @@ test.describe('Theme auto-detection and override', () => {
     expect(await page.evaluate(() => localStorage.getItem('theme'))).toBe('dark');
 
     // Navigate to another page, theme should stay dark
-    await page.goto('/en/20-games-challenge/');
+    await page.goto('/en/games/');
     expect(await page.evaluate(() => document.documentElement.classList.contains('dark'))).toBe(
       true
     );

@@ -13,3 +13,6 @@ dist/
 
 # Logs
 *.log
+
+## Python cache files
+**/__pycache__/

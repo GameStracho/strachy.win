@@ -14,22 +14,9 @@ See [`../README.md`](../README.md) for the overall `src/` overview, and [SPEC.md
 
 ## Schema — `config.ts`
 
-The schema is defined in `config.ts` using Zod:
+The schema is defined in `config.ts` using Zod.
 
-```ts
-const games = defineCollection({
-  type: 'data',
-  schema: z.object({
-    name: z.string(),
-    number: z.number().int().positive(),
-    engineJs: z.string(),
-    triviaEn: z.string(),
-    triviaCs: z.string(),
-    controlsEn: z.array(z.string()),
-    controlsCs: z.array(z.string()),
-  }),
-});
-```
+Each build contains its own engine script, optional Godot init script, optional Unity configuration, and viewport dimensions. At least one variant is required.
 
 TypeScript will report a build-time error if any game JSON file violates this schema.
 
@@ -39,4 +26,4 @@ TypeScript will report a build-time error if any game JSON file violates this sc
 2. Create the data files in a new subdirectory (e.g. `src/content/posts/`).
 3. Import and query the collection with `getCollection('name')` in any page.
 
-For games specifically, use the [`scripts/new_game.py`](../../scripts/README.md) generator instead of creating the JSON manually.
+For Godot web games, use [`scripts/import-godot.py`](../../scripts/README.md); for Unity Web - Desktop or Web - Mobile games, use [`scripts/import-unity.py`](../../scripts/README.md). Both importers create the engine-specific build data documented in [`games/README.md`](games/README.md).

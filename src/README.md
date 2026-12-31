@@ -16,21 +16,23 @@ See the [full project specification](../SPEC.md) and the [root README](../README
 
 ## URL structure
 
-Pages are split by locale under `pages/en/` and `pages/cs/`. The two trees mirror each other exactly.
+Pages use the `[lang]` route segment to serve English and Czech pages.
 
 ```
-/en/                              → pages/en/index.astro
-/en/20-games-challenge/           → pages/en/20-games-challenge/index.astro
-/en/20-games-challenge/{slug}/    → pages/en/20-games-challenge/[slug]/index.astro
-/cs/                              → pages/cs/index.astro
-/cs/20-games-challenge/           → pages/cs/20-games-challenge/index.astro
-/cs/20-games-challenge/{slug}/    → pages/cs/20-games-challenge/[slug]/index.astro
+/en/                              → pages/[lang]/index.astro
+/en/games/                        → pages/[lang]/games/index.astro
+/en/games/{slug}/                 → pages/[lang]/games/[slug].astro
+/cs/                              → pages/[lang]/index.astro
+/cs/games/                        → pages/[lang]/games/index.astro
+/cs/games/{slug}/                 → pages/[lang]/games/[slug].astro
 ```
+
+The former `/20-games-challenge/` routes redirect to `/games/` and preserve game slugs.
 
 ## Adding content
 
 | Task | Where to look |
 |---|---|
 | Add a new project card | `pages/en/index.astro` **and** `pages/cs/index.astro` |
-| Add a new game | Run `python3 scripts/new_game.py` — see [`scripts/README.md`](../scripts/README.md) |
+| Add a new game | Run `scripts/import-godot.py` or `scripts/import-unity.py` — see [`scripts/README.md`](../scripts/README.md) |
 | Add a new standalone page | `pages/en/{slug}/index.astro` + `pages/cs/{slug}/index.astro` |

@@ -52,6 +52,20 @@ export const onRequest = defineMiddleware(async (context, next) => {
     return withIsolationHeaders(context.redirect(`/${locale}/`, 302));
   }
 
+  const legacyGamesPath = pathname.match(
+    /^\/(?:([a-z]{2,3})\/)?20-games-challenge(?:\/([^/]+))?\/?$/
+  );
+  if (legacyGamesPath) {
+    const requestedLocale = legacyGamesPath[1];
+    const locale =
+      requestedLocale && (SUPPORTED_LOCALES as readonly string[]).includes(requestedLocale)
+        ? (requestedLocale as Locale)
+        : detectLocale(context.request);
+    const slug = legacyGamesPath[2];
+    const target = `/${locale}/games/${slug ? `${slug}/` : ''}${context.url.search}`;
+    return withIsolationHeaders(context.redirect(target, 302));
+  }
+
   // --- 2. Skip static assets entirely ---
   if (isStaticAsset(pathname)) {
     return withIsolationHeaders(await next());

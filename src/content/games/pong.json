@@ -1,11 +1,41 @@
 {
   "name": "Pong",
-  "number": 1,
-  "engineJs": "Pong.js",
-  "triviaEn": "Pong is one of the earliest arcade video games, featuring two-dimensional table tennis where players control paddles on opposing sides of the screen. It was released by Atari in 1972 and became the first commercially successful video game.",
-  "triviaCs": "Pong je jednou z prvních arkádových videoher, ve které hráči ovládají pálky na protilehlých stranách obrazovky v dvourozměrném stolním tenisu. Vydal ji Atari v roce 1972 a stala se první komerčně úspěšnou videohrou.",
-  "controlsEn": ["W / S — player 1 movement", "↑ / ↓ — player 2 movement"],
-  "controlsCs": ["W / S — pohyb hráče 1", "↑ / ↓ — pohyb hráče 2"],
-  "viewportWidth": 1152,
-  "viewportHeight": 648
+  "engine": "Godot",
+  "id": 1,
+  "icon": "/images/games/game.svg",
+  "en": {
+    "genre": "Sports",
+    "description": "Pong is a simple two-player game in which each player uses a paddle to hit a ball into the opponent’s goal. The player with the higher score wins. This project is a remake of the original 1972 game, built in the Godot game engine using original assets that I created myself.",
+    "controls": [
+      "W / S - player 1 movement",
+      "↑ / ↓ - player 2 movement",
+      "Esc - pause"
+    ]
+  },
+  "cs": {
+    "genre": "Sportovní",
+    "description": "Pong je jednoduchá hra pro 2 hráče, kde se každý hráč snaží svým pádlem odrazit míček do brány druhého hráče. Vyhrává hráč s větším počtem bodů. Tato hra je předělávkou původní hry z roku 1972 v herním enginu Godot s originálními assety, které jsem sám vytvořil.",
+    "controls": [
+      "W / S - pohyb hráče 1",
+      "↑ / ↓ - pohyb hráče 2",
+      "Esc - pauza"
+    ]
+  },
+  "players": {
+    "min": 2,
+    "max": 2
+  },
+  "platforms": [
+    "Windows",
+    "Linux",
+    "Web"
+  ],
+  "releaseDate": "2026-07-05",
+  "webBuilds": {
+    "desktop": {
+      "entryHtml": "desktop/index.html",
+      "viewportWidth": 1152,
+      "viewportHeight": 648
+    }
+  }
 }

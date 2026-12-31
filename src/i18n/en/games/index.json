@@ -1,4 +1,25 @@
 {
+  "title": "Games",
+  "description": "Browse and play all available games.",
+  "search": "Search games",
+  "not-found": "No games found.",
   "about": "About",
-  "controls": "Controls"
+  "controls": "Controls",
+  "genre": "Genre",
+  "players": "Players",
+  "platforms": "Platforms",
+  "engine": "Engine",
+  "release-date": "Release date",
+  "description-heading": "Description",
+  "play-game": "Game",
+  "build-version": "Build version",
+  "desktop": "Desktop",
+  "mobile": "Mobile",
+  "play": "Play",
+  "loading": "Loading game...",
+  "load-error": "The game could not be loaded.",
+  "fullscreen": "Fullscreen",
+  "minimize": "Minimize",
+  "not-announced": "Not announced",
+  "parameters": "Parametry"
 }
