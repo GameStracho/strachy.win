@@ -13,6 +13,11 @@ SPEC.loader.exec_module(import_godot)
 
 
 class ImportGodotTests(unittest.TestCase):
+    def test_build_variant_validation(self) -> None:
+        self.assertEqual(import_godot.import_helpers.validate_build_variant(" MOBILE "), "mobile")
+        with self.assertRaises(ValueError):
+            import_godot.import_helpers.validate_build_variant("tablet")
+
     def test_parse_resolution(self) -> None:
         self.assertEqual(import_godot.import_helpers.parse_resolution("1920x1080"), (1920, 1080))
         self.assertEqual(import_godot.import_helpers.parse_resolution("1280 × 720"), (1280, 720))
@@ -27,8 +32,12 @@ class ImportGodotTests(unittest.TestCase):
             html_path = export_dir / "Index.HTML"
             html_path.write_text(
                 '<script src="Index.js?version=1"></script>'
-                '<script>const config = {"executable":"Index"};'
-                "const engine = new Engine(config); engine.startGame({});</script>",
+                '<script>const config = {"executable":"Index","serviceWorker":true};'
+                "const engine = new Engine(config); "
+                "const statusOverlay = document.getElementById('status'); "
+                "const statusProgress = document.getElementById('status-progress'); "
+                "const statusNotice = document.getElementById('status-notice'); "
+                "engine.startGame({});</script>",
                 encoding="utf-8",
             )
             self.assertEqual(import_godot.find_export_html(export_dir), html_path)
@@ -72,23 +81,34 @@ class ImportGodotTests(unittest.TestCase):
             }
             self.assertEqual(set(result["files"]), expected_files)
             self.assertEqual(
-                {path.name for path in (public_dir / "index-game").iterdir()},
+                {path.name for path in (public_dir / "index-game" / "desktop").iterdir()},
                 expected_files | {"init.js"},
             )
 
             game_json_path = content_dir / "index-game.json"
             game_data = json.loads(game_json_path.read_text(encoding="utf-8"))
             self.assertEqual(game_data["number"], 7)
-            self.assertEqual(game_data["engineJs"], "Index.js")
-            self.assertEqual(game_data["viewportWidth"], 1920)
-            self.assertEqual(game_data["viewportHeight"], 1080)
+            desktop_build = game_data["webBuilds"]["desktop"]
+            self.assertEqual(desktop_build["engineJs"], "desktop/Index.js")
+            self.assertEqual(desktop_build["initJs"], "desktop/init.js")
+            self.assertEqual(desktop_build["viewportWidth"], 1920)
+            self.assertEqual(desktop_build["viewportHeight"], 1080)
             self.assertEqual(game_data["players"], {"min": 1, "max": 1})
             self.assertEqual(game_data["platforms"], ["Web"])
             self.assertEqual(game_data["en"]["controls"], ["Add controls here."])
 
-            init_script = (public_dir / "index-game" / "init.js").read_text(encoding="utf-8")
-            self.assertIn('"executable":"/games/index-game/Index"', init_script)
+            init_script = (
+                public_dir / "index-game" / "desktop" / "init.js"
+            ).read_text(encoding="utf-8")
+            self.assertIn('"executable":"/games/index-game/desktop/Index"', init_script)
             self.assertIn('"canvasResizePolicy": 0', init_script)
+            self.assertIn('"serviceWorker":false', init_script)
+            self.assertIn("document.querySelector('[data-game-status]')", init_script)
+            self.assertIn("document.querySelector('[data-game-progress]')", init_script)
+            self.assertIn("document.querySelector('[data-game-notice]')", init_script)
+            self.assertNotIn("getElementById('status", init_script)
+            self.assertTrue(init_script.startswith("(function () {"))
+            self.assertTrue(init_script.rstrip().endswith("})();"))
 
             game_json_path.write_text(
                 '{"custom":"keep","engineJs":"init.js","initJs":"old-init.js"}\n',
@@ -107,8 +127,31 @@ class ImportGodotTests(unittest.TestCase):
             self.assertFalse(second_result["json_created"])
             updated_game_data = json.loads(game_json_path.read_text(encoding="utf-8"))
             self.assertEqual(updated_game_data["custom"], "keep")
-            self.assertEqual(updated_game_data["engineJs"], "Index.js")
-            self.assertEqual(updated_game_data["initJs"], "init.js")
+            self.assertEqual(
+                updated_game_data["webBuilds"]["desktop"]["engineJs"], "desktop/Index.js"
+            )
+            self.assertEqual(
+                updated_game_data["webBuilds"]["desktop"]["initJs"], "desktop/init.js"
+            )
+
+            import_godot.import_export(
+                html_path,
+                "Changed Name",
+                8,
+                "index-game",
+                390,
+                844,
+                public_dir,
+                content_dir,
+                variant="mobile",
+            )
+            updated_game_data = json.loads(game_json_path.read_text(encoding="utf-8"))
+            self.assertEqual(
+                set(updated_game_data["webBuilds"]), {"desktop", "mobile"}
+            )
+            self.assertEqual(
+                updated_game_data["webBuilds"]["mobile"]["viewportWidth"], 390
+            )
 
 
 if __name__ == "__main__":

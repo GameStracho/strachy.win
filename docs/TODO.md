@@ -1,3 +1,5 @@
+- opravit nutnost refreshe, aby se načetla hra
+
 ## Other
 - přemístit přehlídku projektů do sekce "projekty" a přidat na úvodní stránku přehlídku dostupných her a funkcí
 - přesunout `finished-games` do sekce `o mně` (odkaz kliknutím na jméno ve footer) nebo na samostatnou subdoménu

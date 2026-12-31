@@ -1,14 +1,21 @@
-## [1.1.1] Game Pages Remastered - 2026-12-29
+## [1.2.0] Game Pages Remastered - 2026-12-31
 
 ### Added
 - Games page with Native, Godot, and Unity sections and searchable game cards
 - Play and fullscreen buttons to pages for exported games
+- Playable web build of the `Tyrian` game
+- New `import-unity.py` script for importing `Web - Desktop` builds from Unity
+- Desktop and mobile web-build variants with selectable game-page tabs
 
 ### Changed
 - Updated visuals of pages for exported games
+- Renamed the `new_game.py` script to `import-godot.py` and simplified it
+- Imported the latest version of the `Pong` game
+- Game build selection is saved in the `version` URL parameter
 
 ### Fixed
 - Page title and favicon are now restored after a game is loaded
+- Godot initialization scripts no longer leak top-level declarations
 
 ### Removed
 - `20-games-challenge` pages

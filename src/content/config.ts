@@ -3,8 +3,26 @@ import { defineCollection, z } from 'astro:content';
 const localizedGameInfo = z.object({
   genre: z.string().min(1),
   description: z.string(),
-  controls: z.array(z.string())
-})
+  controls: z.array(z.string()),
+});
+
+const gameBuild = z.object({
+  engineJs: z.string().min(1),
+  initJs: z.string().min(1).optional(),
+  unityConfig: z
+    .object({
+      dataFile: z.string().min(1),
+      frameworkFile: z.string().min(1),
+      wasmFile: z.string().min(1),
+      streamingAssetsDir: z.string().default('StreamingAssets'),
+      companyName: z.string(),
+      productName: z.string(),
+      productVersion: z.string(),
+    })
+    .optional(),
+  viewportWidth: z.number().int().positive().default(1152),
+  viewportHeight: z.number().int().positive().default(864),
+});
 
 const gamesCollection = defineCollection({
   type: 'data',
@@ -23,21 +41,32 @@ const gamesCollection = defineCollection({
       .refine(({ min, max }) => max >= min),
     platforms: z.array(z.string().min(1)).min(1),
     releaseDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
-    engineJs: z.string(),
-    initJs: z.string().default('init.js'),
-    unityConfig: z
+    webBuilds: z
       .object({
-        dataFile: z.string().min(1),
-        frameworkFile: z.string().min(1),
-        wasmFile: z.string().min(1),
-        streamingAssetsDir: z.string().default('StreamingAssets'),
-        companyName: z.string(),
-        productName: z.string(),
-        productVersion: z.string(),
+        desktop: gameBuild.optional(),
+        mobile: gameBuild.optional(),
       })
-      .optional(),
-    viewportWidth: z.number().int().positive().default(1152),
-    viewportHeight: z.number().int().positive().default(864),
+      .refine(({ desktop, mobile }) => desktop !== undefined || mobile !== undefined, {
+        message: 'At least one desktop or mobile web build is required.',
+      }),
+  }).superRefine((game, context) => {
+    for (const [variant, build] of Object.entries(game.webBuilds)) {
+      if (!build) continue;
+      if (game.engine === 'Godot' && !build.initJs) {
+        context.addIssue({
+          code: 'custom',
+          path: ['webBuilds', variant, 'initJs'],
+          message: 'Godot builds require an initialization script.',
+        });
+      }
+      if (game.engine === 'Unity' && !build.unityConfig) {
+        context.addIssue({
+          code: 'custom',
+          path: ['webBuilds', variant, 'unityConfig'],
+          message: 'Unity builds require a Unity WebGL configuration.',
+        });
+      }
+    }
   }),
 });
 

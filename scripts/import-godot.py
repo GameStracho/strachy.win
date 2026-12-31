@@ -181,6 +181,33 @@ def patch_canvas_resize_policy(init_script: str) -> str:
     return patched
 
 
+def disable_service_worker_fallback(init_script: str) -> str:
+    service_worker = re.compile(
+        r"""((?:"serviceWorker"|'serviceWorker'|serviceWorker)\s*:\s*)true\b"""
+    )
+    return service_worker.sub(r"\1false", init_script, count=1)
+
+
+def patch_status_element_selectors(init_script: str) -> str:
+    selectors = {
+        "status": "data-game-status",
+        "status-progress": "data-game-progress",
+        "status-notice": "data-game-notice",
+    }
+    for element_id, data_attribute in selectors.items():
+        pattern = re.compile(
+            rf"""document\.getElementById\(\s*(['"]){re.escape(element_id)}\1\s*\)"""
+        )
+        init_script, count = pattern.subn(
+            f"document.querySelector('[{data_attribute}]')", init_script
+        )
+        if count == 0:
+            raise ValueError(
+                f"Could not find the Godot '{element_id}' status element reference."
+            )
+    return init_script
+
+
 def patch_executable_path(init_script: str, slug: str, executable: str) -> str:
     executable_key = re.compile(
         r'(["\']executable["\']\s*:\s*)(["\'])[^"\']*\2'
@@ -194,6 +221,10 @@ def patch_executable_path(init_script: str, slug: str, executable: str) -> str:
     return patched
 
 
+def scope_init_script(init_script: str) -> str:
+    return f"(function () {{\n{init_script}\n}})();\n"
+
+
 def import_export(
     export_html: Path,
     name: str,
@@ -203,7 +234,9 @@ def import_export(
     height: int,
     public_games_dir: Path = PUBLIC_GAMES_DIR,
     content_games_dir: Path = CONTENT_GAMES_DIR,
+    variant: str = "desktop",
 ) -> dict[str, object]:
+    variant = import_helpers.validate_build_variant(variant)
     slug = import_helpers.validate_game_inputs(name, game_id, slug, width, height)
 
     export_html = export_html.resolve()
@@ -216,11 +249,15 @@ def import_export(
         raise ValueError("Could not find the Godot Engine initialization script in the HTML.")
 
     engine_script, runtime_assets = find_engine_script(export_html, parser)
-    engine_js = engine_script.name
     init_script = patch_canvas_resize_policy(parser.init_script)
-    init_script = patch_executable_path(init_script, slug, engine_script.stem)
+    init_script = disable_service_worker_fallback(init_script)
+    init_script = patch_status_element_selectors(init_script)
+    init_script = patch_executable_path(
+        init_script, slug, f"{variant}/{engine_script.stem}"
+    )
+    init_script = scope_init_script(init_script)
 
-    game_assets_dir = public_games_dir / slug
+    game_assets_dir = public_games_dir / slug / variant
     game_assets_dir.mkdir(parents=True, exist_ok=True)
     files_to_copy = [engine_script, *runtime_assets]
     for source in files_to_copy:
@@ -228,6 +265,14 @@ def import_export(
 
     init_js_path = game_assets_dir / "init.js"
     init_js_path.write_text(init_script, encoding="utf-8")
+    engine_js = f"{variant}/{engine_script.name}"
+    init_js = f"{variant}/init.js"
+    build_data = {
+        "engineJs": engine_js,
+        "initJs": init_js,
+        "viewportWidth": width,
+        "viewportHeight": height,
+    }
 
     content_games_dir.mkdir(parents=True, exist_ok=True)
     json_path = content_games_dir / f"{slug}.json"
@@ -237,12 +282,10 @@ def import_export(
             name.strip(),
             game_id,
             "Godot",
-            engine_js,
-            width,
-            height,
-            {"initJs": "init.js"},
+            variant,
+            build_data,
         ),
-        {"engineJs": engine_js, "initJs": "init.js"},
+        {"engine": "Godot", "webBuilds": {variant: build_data}},
     )
 
     return {
@@ -268,19 +311,22 @@ def main() -> int:
             raise ValueError("Path to Godot web build is required.")
         build_path = Path(build_path_text).expanduser().resolve()
 
+        variant = import_helpers.prompt_build_variant()
         game_id, slug, width, height = import_helpers.prompt_game_details(name)
         export_html = find_export_html(build_path)
-        result = import_export(export_html, name, game_id, slug, width, height)
+        result = import_export(
+            export_html, name, game_id, slug, width, height, variant=variant
+        )
     except (OSError, ValueError) as error:
         print(f"Error: {error}", file=sys.stderr)
         return 1
 
     print()
-    print(f"Imported Godot engine: {result['engine_js']}")
-    print(f"Copied runtime files to public/games/{slug}/:")
+    print(f"Imported Godot {variant} build: {result['engine_js']}")
+    print(f"Copied runtime files to public/games/{slug}/{variant}/:")
     for filename in result["files"]:
         print(f"  {filename}")
-    print(f"  init.js")
+    print(f"  {variant}/init.js")
 
     if result["json_created"]:
         print(f"Created {result['json_path']}")

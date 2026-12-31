@@ -227,8 +227,8 @@
     "firstFinishedYear": 2017,
     "lastPlayedYear": 2020,
     "rank": 18,
-    "hasAllAchievements": false,
-    "timesFinished": 7,
+    "hasAllAchievements": true,
+    "timesFinished": 8,
     "additionalInfo": ["All bosses defeated on NG+2 (including DLCs)"],
     "additionalInfoCs": ["Všichni bossové poraženi na NG+2 (včetně rozšíření)"]
   },

@@ -148,7 +148,9 @@ def import_build(
     height: int,
     public_games_dir: Path = PUBLIC_GAMES_DIR,
     content_games_dir: Path = CONTENT_GAMES_DIR,
+    variant: str = "desktop",
 ) -> dict[str, object]:
+    variant = import_helpers.validate_build_variant(variant)
     slug = import_helpers.validate_game_inputs(name, game_id, slug, width, height)
 
     build_dir = find_build_directory(build_dir)
@@ -156,14 +158,15 @@ def import_build(
     assets = find_runtime_assets(loader_script)
     html = find_build_html(build_dir, loader_script)
 
-    engine_js = loader_script.relative_to(build_dir).as_posix()
-    data_file = assets["data"].relative_to(build_dir).as_posix()
-    framework_file = assets["framework"].relative_to(build_dir).as_posix()
-    wasm_file = assets["wasm"].relative_to(build_dir).as_posix()
-    streaming_assets_dir = safe_relative_path(
+    engine_js = f"{variant}/{loader_script.relative_to(build_dir).as_posix()}"
+    data_file = f"{variant}/{assets['data'].relative_to(build_dir).as_posix()}"
+    framework_file = f"{variant}/{assets['framework'].relative_to(build_dir).as_posix()}"
+    wasm_file = f"{variant}/{assets['wasm'].relative_to(build_dir).as_posix()}"
+    streaming_assets_path = safe_relative_path(
         config_string(html, "streamingAssetsUrl", "StreamingAssets"),
         "StreamingAssets",
     )
+    streaming_assets_dir = f"{variant}/{streaming_assets_path}"
     unity_config = {
         "dataFile": data_file,
         "frameworkFile": framework_file,
@@ -173,8 +176,14 @@ def import_build(
         "productName": config_string(html, "productName", name.strip()),
         "productVersion": config_string(html, "productVersion", "1.0"),
     }
+    build_data = {
+        "engineJs": engine_js,
+        "unityConfig": unity_config,
+        "viewportWidth": width,
+        "viewportHeight": height,
+    }
 
-    game_assets_dir = public_games_dir / slug
+    game_assets_dir = public_games_dir / slug / variant
     game_assets_dir.mkdir(parents=True, exist_ok=True)
     files_to_copy = [loader_script, *assets.values()]
     for source in files_to_copy:
@@ -183,32 +192,25 @@ def import_build(
         destination.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(source, destination)
 
-    streaming_source = build_dir / streaming_assets_dir
+    streaming_source = build_dir / streaming_assets_path
     copied_streaming_assets = False
     if streaming_source.is_dir():
-        streaming_destination = game_assets_dir / streaming_assets_dir
+        streaming_destination = game_assets_dir / streaming_assets_path
         shutil.copytree(streaming_source, streaming_destination, dirs_exist_ok=True)
         copied_streaming_assets = True
 
     content_games_dir.mkdir(parents=True, exist_ok=True)
     json_path = content_games_dir / f"{slug}.json"
-    runtime_updates = {
-        "engine": "Unity",
-        "engineJs": engine_js,
-        "unityConfig": unity_config,
-    }
     json_created = import_helpers.save_game_json(
         json_path,
         import_helpers.default_game_data(
             name.strip(),
             game_id,
             "Unity",
-            engine_js,
-            width,
-            height,
-            {"unityConfig": unity_config},
+            variant,
+            build_data,
         ),
-        runtime_updates,
+        {"engine": "Unity", "webBuilds": {variant: build_data}},
     )
 
     return {
@@ -223,31 +225,35 @@ def import_build(
 
 def main() -> int:
     print("=" * 60)
-    print("  import-unity.py — Unity Web - Desktop build importer")
+    print("  import-unity.py — Unity Web build importer")
     print("=" * 60)
     print()
 
     try:
         name = import_helpers.prompt_required("Game name")
 
-        build_path_text = import_helpers.prompt("Path to Unity Web - Desktop build directory")
+        build_path_text = import_helpers.prompt("Path to Unity Web build directory")
         if not build_path_text:
             raise ValueError("Unity build directory is required.")
         build_dir = find_build_directory(Path(build_path_text).expanduser().resolve())
 
+        variant = import_helpers.prompt_build_variant()
         game_id, slug, width, height = import_helpers.prompt_game_details(name)
-        result = import_build(build_dir, name, game_id, slug, width, height)
+        result = import_build(
+            build_dir, name, game_id, slug, width, height, variant=variant
+        )
     except (OSError, ValueError) as error:
         print(f"Error: {error}", file=sys.stderr)
         return 1
 
     print()
-    print(f"Imported Unity loader: {result['engine_js']}")
-    print(f"Copied runtime files to public/games/{slug}/:")
+    print(f"Imported Unity {variant} build: {result['engine_js']}")
+    print(f"Copied runtime files to public/games/{slug}/{variant}/:")
     for filename in result["files"]:
         print(f"  {filename}")
     if result["streaming_assets_copied"]:
-        print(f"  {result['unity_config']['streamingAssetsDir']}/")
+        streaming_assets_dir = result["unity_config"]["streamingAssetsDir"]
+        print(f"  {streaming_assets_dir.removeprefix(f'{variant}/')}/")
 
     if result["json_created"]:
         print(f"Created {result['json_path']}")

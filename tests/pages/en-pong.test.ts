@@ -28,7 +28,7 @@ test('"Description" section heading is present', async () => {
 });
 
 test('English description is present', async () => {
-  expect(await page.locator('p', { hasText: 'Pong is one of the earliest' }).count()).toBe(1);
+  expect(await page.locator('p', { hasText: 'Pong is a simple two-player game' }).count()).toBe(1);
 });
 
 test('"Controls" section heading is present', async () => {
@@ -89,18 +89,29 @@ test('game information matches the rendered Markdown typography', async () => {
 });
 
 test('canvas has width=1152 and height=648', async () => {
-  expect(await page.getAttribute('canvas#canvas', 'width')).toBe('1152');
-  expect(await page.getAttribute('canvas#canvas', 'height')).toBe('648');
+  expect(await page.getAttribute('[data-game-canvas]', 'id')).toBe('game-canvas-desktop');
+  expect(await page.getAttribute('[data-game-canvas]', 'width')).toBe('1152');
+  expect(await page.getAttribute('[data-game-canvas]', 'height')).toBe('648');
+});
+
+test('selects the available desktop build and stores it in the URL', async () => {
+  expect(await page.getByRole('tab').count()).toBe(1);
+  expect(await page.getByRole('tab', { name: 'Desktop' }).getAttribute('aria-selected')).toBe(
+    'true'
+  );
+  expect(new URL(page.url()).searchParams.get('version')).toBe('desktop');
+  expect(await page.locator('[data-build-panel="desktop"]').isVisible()).toBe(true);
 });
 
 test('game assets load only after Play and fullscreen can be minimized', async () => {
-  expect(await page.locator(`script[src="/games/pong/${pong.engineJs}"]`).count()).toBe(0);
-  expect(await page.locator('script[src="/games/pong/init.js"]').count()).toBe(0);
-  expect(await page.locator('#game-fullscreen').isVisible()).toBe(false);
-  expect(await page.locator('#game-play use').getAttribute('href')).toBe(
+  const desktopBuild = pong.webBuilds.desktop;
+  expect(await page.locator(`script[src="/games/pong/${desktopBuild.engineJs}"]`).count()).toBe(0);
+  expect(await page.locator(`script[src="/games/pong/${desktopBuild.initJs}"]`).count()).toBe(0);
+  expect(await page.locator('[data-game-fullscreen]').isVisible()).toBe(false);
+  expect(await page.locator('[data-game-play] use').getAttribute('href')).toBe(
     '/images/games/icons/play.svg#icon'
   );
-  expect(await page.locator('#game-fullscreen use').getAttribute('href')).toBe(
+  expect(await page.locator('[data-game-fullscreen] use').getAttribute('href')).toBe(
     '/images/games/icons/fullscreen.svg#icon'
   );
 
@@ -108,7 +119,7 @@ test('game assets load only after Play and fullscreen can be minimized', async (
   const originalFavicon = await page.locator('head link[rel~="icon"]').getAttribute('href');
 
   const loadedScripts: string[] = [];
-  await page.route(`**/games/pong/${pong.engineJs}`, async (route) => {
+  await page.route(`**/games/pong/${desktopBuild.engineJs}`, async (route) => {
     loadedScripts.push('engine');
     await route.fulfill({
       contentType: 'application/javascript',
@@ -123,23 +134,23 @@ test('game assets load only after Play and fullscreen can be minimized', async (
         window.pongEngineLoaded = true;`,
     });
   });
-  await page.route('**/games/pong/init.js', async (route) => {
+  await page.route(`**/games/pong/${desktopBuild.initJs}`, async (route) => {
     loadedScripts.push('init');
     await route.fulfill({
       contentType: 'application/javascript',
       body: `if (typeof Engine !== 'function') throw new Error('Engine was not loaded before init');
-        document.getElementById('status')?.remove();`,
+        document.querySelector('[data-game-status]')?.remove();`,
     });
   });
 
-  await page.locator('#game-play').click();
+  await page.locator('[data-game-play]').click();
   await page.getByRole('button', { name: 'Fullscreen' }).waitFor({ state: 'visible' });
   expect(loadedScripts).toEqual(['engine', 'init']);
   expect(await page.title()).toBe(originalTitle);
   expect(await page.locator('head link[rel~="icon"]').count()).toBe(1);
   expect(await page.locator('head link[rel~="icon"]').getAttribute('href')).toBe(originalFavicon);
 
-  await page.locator('#game-fullscreen').click();
+  await page.locator('[data-game-fullscreen]').click();
   const minimizeButton = page.getByRole('button', { name: 'Minimize' });
   await minimizeButton.waitFor({ state: 'visible' });
   expect(await minimizeButton.locator('use').getAttribute('href')).toBe(
@@ -147,7 +158,9 @@ test('game assets load only after Play and fullscreen can be minimized', async (
   );
   await minimizeButton.click();
   expect(
-    await page.locator('#game-wrapper').evaluate((wrapper) => wrapper.parentElement?.tagName)
+    await page
+      .locator('#game-wrapper-desktop')
+      .evaluate((wrapper) => wrapper.parentElement?.tagName)
   ).toBe('DIV');
 });
 
@@ -182,10 +195,10 @@ test('game page sections use consistent mb-8 spacing', async () => {
   expect(headings).toEqual(['!mt-4', null, null, null]);
 
   const sections = article.locator(':scope > section');
-  expect(await sections.count()).toBe(4);
+  expect(await sections.count()).toBe(3);
   expect(await sections.nth(0).getAttribute('class')).toBe('mb-8');
   expect(await sections.nth(1).getAttribute('class')).toBe('mb-8');
-  expect(await sections.nth(2).getAttribute('class')).toBe('mb-8');
+  expect(await sections.nth(2).getAttribute('class')).toBeNull();
 
   const spacing = await article.evaluate((root) => {
     const header = root.querySelector('header');
@@ -212,13 +225,13 @@ test('back link points to /en/games/ with label "← Games"', async () => {
 });
 
 test('#game-wrapper has max-width:1152px inline style', async () => {
-  const style = await page.getAttribute('#game-wrapper', 'style');
+  const style = await page.getAttribute('#game-wrapper-desktop', 'style');
   expect(style).toMatch(/max-width:\s*1152px/);
 });
 
 test('Unity WebGL loader receives asset URLs from the game JSON config', async () => {
   await page.goto(`${BASE_URL}/en/games/pong/`);
-  await page.locator('#game-wrapper').evaluate((wrapper) => {
+  await page.locator('#game-wrapper-desktop').evaluate((wrapper) => {
     wrapper.setAttribute('data-game-engine', 'Unity');
     wrapper.setAttribute(
       'data-unity-config',
@@ -233,19 +246,35 @@ test('Unity WebGL loader receives asset URLs from the game JSON config', async (
       })
     );
   });
-  await page.route(`**/games/pong/${pong.engineJs}`, async (route) => {
+  await page.evaluate(() => {
+    Object.defineProperty(window, 'AudioContext', {
+      configurable: true,
+      writable: true,
+      value: class {
+        state = 'suspended';
+        async resume() {
+          this.state = 'running';
+          (window as typeof window & { unityAudioResumeCount?: number }).unityAudioResumeCount =
+            ((window as typeof window & { unityAudioResumeCount?: number }).unityAudioResumeCount ??
+              0) + 1;
+        }
+      },
+    });
+  });
+  await page.route(`**/games/pong/${pong.webBuilds.desktop.engineJs}`, async (route) => {
     await route.fulfill({
       contentType: 'application/javascript',
       body: `window.createUnityInstance = async (_canvas, config, progress) => {
         window.unityConfigForTest = config;
+        window.unityAudioContextForTest = new AudioContext();
         progress(1);
-        document.getElementById('status')?.remove();
+        document.querySelector('[data-game-status]')?.remove();
         return { Quit: async () => {} };
       };`,
     });
   });
 
-  await page.locator('#game-play').click();
+  await page.locator('[data-game-play]').click();
   await page.getByRole('button', { name: 'Fullscreen' }).waitFor({ state: 'visible' });
   const config = await page.evaluate(
     () =>
@@ -255,4 +284,75 @@ test('Unity WebGL loader receives asset URLs from the game JSON config', async (
   expect(config?.frameworkUrl).toBe('/games/pong/Build/Pong.framework.js');
   expect(config?.codeUrl).toBe('/games/pong/Build/Pong.wasm');
   expect(config?.streamingAssetsUrl).toBe('/games/pong/StreamingAssets');
+  expect(
+    await page.evaluate(
+      () =>
+        (
+          window as typeof window & {
+            unityAudioResumeCount?: number;
+            unityAudioContextForTest?: { state: string };
+          }
+        ).unityAudioContextForTest?.state
+    )
+  ).toBe('running');
+  await page.evaluate(() => {
+    const testWindow = window as typeof window & {
+      unityLateAudioContextForTest?: { state: string };
+    };
+    testWindow.unityLateAudioContextForTest = new AudioContext();
+    document
+      .querySelector('[data-game-canvas]')
+      ?.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }));
+  });
+  expect(
+    await page.evaluate(
+      () =>
+        (
+          window as typeof window & {
+            unityLateAudioContextForTest?: { state: string };
+          }
+        ).unityLateAudioContextForTest?.state
+    )
+  ).toBe('running');
+});
+
+test('switching build tabs updates the URL and hides desktop controls', async () => {
+  await page.goto(`${BASE_URL}/en/games/pong/?version=desktop`);
+  await page.locator('[data-build-tabs]').evaluate((tabList) => {
+    const desktopTab = tabList.querySelector<HTMLButtonElement>('[data-build-tab="desktop"]');
+    const desktopPanel = document.querySelector<HTMLElement>('[data-build-panel="desktop"]');
+    if (!desktopTab || !desktopPanel) throw new Error('Desktop build tab or panel is missing.');
+
+    const mobileTab = desktopTab.cloneNode(true) as HTMLButtonElement;
+    mobileTab.id = 'game-build-tab-mobile';
+    mobileTab.dataset.buildTab = 'mobile';
+    mobileTab.setAttribute('aria-controls', 'game-build-panel-mobile');
+    mobileTab.setAttribute('aria-selected', 'false');
+    mobileTab.tabIndex = -1;
+    mobileTab.textContent = 'Mobile';
+    tabList.append(mobileTab);
+
+    const mobilePanel = desktopPanel.cloneNode(true) as HTMLElement;
+    mobilePanel.id = 'game-build-panel-mobile';
+    mobilePanel.dataset.buildPanel = 'mobile';
+    mobilePanel.setAttribute('aria-labelledby', 'game-build-tab-mobile');
+    mobilePanel.hidden = true;
+    mobilePanel.querySelector('section')?.remove();
+    const mobileWrapper = mobilePanel.querySelector<HTMLElement>('[data-game-player]');
+    if (!mobileWrapper) throw new Error('Cloned mobile game player is missing.');
+    mobileWrapper.id = 'game-wrapper-mobile';
+    mobileWrapper.dataset.gameVariant = 'mobile';
+    mobileWrapper.dataset.engineJs = 'mobile/index.js';
+    desktopPanel.after(mobilePanel);
+    tabList.dataset.initialized = 'false';
+  });
+  await page.evaluate(() => window.dispatchEvent(new PopStateEvent('popstate')));
+
+  await page.getByRole('tab', { name: 'Mobile' }).click();
+  expect(new URL(page.url()).searchParams.get('version')).toBe('mobile');
+  expect(await page.locator('[data-build-panel="mobile"]').isVisible()).toBe(true);
+  expect(await page.locator('[data-build-panel="desktop"]').isVisible()).toBe(false);
+  expect(
+    await page.locator('[data-build-panel="mobile"] h3', { hasText: 'Controls' }).count()
+  ).toBe(0);
 });

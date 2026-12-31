@@ -13,10 +13,11 @@ describe('pong.json schema', () => {
     expect(pong.number).toBe(1);
   });
 
-  test('engineJs is a non-empty string', () => {
-    expect(typeof pong.engineJs).toBe('string');
-    expect(pong.engineJs.length).toBeGreaterThan(0);
-    expect(pong.engineJs).toBe('index.js');
+  test('has a desktop Godot build with its runtime and viewport metadata', () => {
+    expect(pong.webBuilds.desktop?.engineJs).toBe('index.js');
+    expect(pong.webBuilds.desktop?.initJs).toBe('init.js');
+    expect(pong.webBuilds.desktop?.viewportWidth).toBe(1152);
+    expect(pong.webBuilds.desktop?.viewportHeight).toBe(648);
   });
 
   test('game display metadata is present in JSON', () => {
@@ -29,15 +30,7 @@ describe('pong.json schema', () => {
     expect(pong.en.controls.length).toBeGreaterThan(0);
   });
 
-  test('viewportWidth is a positive integer equal to 1152', () => {
-    expect(Number.isInteger(pong.viewportWidth)).toBe(true);
-    expect(pong.viewportWidth).toBeGreaterThan(0);
-    expect(pong.viewportWidth).toBe(1152);
-  });
-
-  test('viewportHeight is a positive integer equal to 648', () => {
-    expect(Number.isInteger(pong.viewportHeight)).toBe(true);
-    expect(pong.viewportHeight).toBeGreaterThan(0);
-    expect(pong.viewportHeight).toBe(648);
+  test('supports one or both named build variants', () => {
+    expect(Object.keys(pong.webBuilds)).toEqual(['desktop']);
   });
 });

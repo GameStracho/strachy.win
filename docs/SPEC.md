@@ -248,17 +248,14 @@ Defined in `src/content/config.ts` with `type: 'data'`.
 | `engine` | `"Native" \| "Godot" \| "Unity"` | Game technology |
 | `number` | `number` (int, positive) | Challenge entry number |
 | `icon` | `string` | Game icon URL |
-| `genre` | `{ en: string, cs: string }` | Localized game genre |
+| `en`, `cs` | `{ genre, description, controls }` | Localized game details |
 | `players` | `{ min: number, max: number }` | Supported player count or range |
 | `platforms` | `string[]` | Supported platforms |
 | `releaseDate` | `string` (ISO date, optional) | Game release date |
-| `engineJs` | `string` | Godot runtime JS or Unity WebGL loader |
-| `initJs` | `string` (defaults to `"init.js"`) | Godot initialization script |
-| `unityConfig` | `object` (Unity only) | Unity WebGL asset names and product metadata |
-| `triviaEn` | `string` | About / trivia paragraph (English) |
-| `triviaCs` | `string` | About / trivia paragraph (Czech) |
-| `controlsEn` | `string[]` | Controls list (English) — one entry per control |
-| `controlsCs` | `string[]` | Controls list (Czech) — one entry per control |
+| `webBuilds` | `{ desktop?, mobile? }` | At least one build; each contains its runtime paths and viewport dimensions |
+| `webBuilds.*.engineJs` | `string` | Godot runtime JS or Unity WebGL loader |
+| `webBuilds.*.initJs` | `string` (Godot only) | Godot initialization script |
+| `webBuilds.*.unityConfig` | `object` (Unity only) | Unity WebGL asset names and product metadata |
 
 Each game is one JSON file at `src/content/games/{slug}.json`. The `slug` (file name without extension) is used as the URL path segment.
 
@@ -321,35 +318,36 @@ src/content/games/
 
 public/games/
 └── {slug}/
-    ├── {engine}.js    ← Godot Engine JavaScript
-    ├── {game}.wasm    ← WebAssembly binary
-    ├── {game}.pck     ← Godot resource pack
-    └── init.js        ← Engine initialisation script (canvasResizePolicy: 0)
+    ├── desktop/       ← Desktop runtime assets
+    └── mobile/        ← Mobile runtime assets, when available
 ```
+
+Each game’s `webBuilds` metadata points to the actual runtime paths.
 
 ### Individual game page layout
 
 ```
 <header>           icon + title, followed by game parameters
 [Description]      localized description from JSON
-[Controls]         localized bullet list from JSON
-[Game window]      disabled play overlay; load the engine only after Play
+[Build tabs]       desktop/mobile tabs for available variants; selection stored in `?version=`
+[Desktop panel]    localized controls and the desktop game window
+[Mobile panel]     mobile game window without keyboard controls
 [Fullscreen]       enlarge the loaded game with a minimize control
 ```
 
 ### Adding a new game
 
-1. Export the game from Godot using the Web export template, or Unity using the Web - Desktop profile.
+1. Export the game from Godot using the Web export template, or Unity using the Web - Desktop / Web - Mobile profile.
 2. Run the matching importer from the project root:
    - Godot: `python3 scripts/import-godot.py`
    - Unity: `python3 scripts/import-unity.py`
-3. The importer:
-   - For Godot, discovers the engine `.js` from the export HTML and copies it with matching `.wasm`, `.pck`, and optional worklet/worker assets; it writes the patched Engine init script to `public/games/{slug}/init.js`
-   - For Unity, discovers the loader and matching `.data`, `.framework.js`, and `.wasm` files, plus `StreamingAssets` when present
+3. Choose desktop or mobile when prompted. Run the importer again for the other variant if needed. Each import:
+   - For Godot, discovers the engine `.js` from the export HTML and copies it with matching `.wasm`, `.pck`, and optional worklet/worker assets into `public/games/{slug}/{variant}/`
+   - For Unity, discovers the loader and matching `.data`, `.framework.js`, and `.wasm` files, plus `StreamingAssets` when present, under `public/games/{slug}/{variant}/`
    - Creates `src/content/games/{slug}.json` with editable default metadata if it does not exist
 4. Rebuild the Docker image to deploy: `docker compose --project-directory . -f config/docker-compose.yml up --build`
 
-The game page is generated automatically by the `[slug]/index.astro` dynamic route — no manual HTML editing required.
+The game page is generated automatically by the `[lang]/games/[slug].astro` dynamic route — no manual HTML editing required.
 
 ---
 

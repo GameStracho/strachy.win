@@ -29,9 +29,18 @@
     "min": 2,
     "max": 2
   },
-  "platforms": ["Windows", "Linux", "Web"],
+  "platforms": [
+    "Windows",
+    "Linux",
+    "Web"
+  ],
   "releaseDate": "2026-07-05",
-  "engineJs": "index.js",
-  "viewportWidth": 1152,
-  "viewportHeight": 648
+  "webBuilds": {
+    "desktop": {
+      "engineJs": "desktop/index.js",
+      "initJs": "desktop/init.js",
+      "viewportWidth": 1152,
+      "viewportHeight": 648
+    }
+  }
 }

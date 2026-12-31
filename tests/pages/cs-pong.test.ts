@@ -28,7 +28,9 @@ test('"Popis" section heading is present', async () => {
 });
 
 test('Czech description is present', async () => {
-  expect(await page.locator('p', { hasText: 'Pong je jednou z prvních' }).count()).toBe(1);
+  expect(await page.locator('p', { hasText: 'Pong je jednoduchá hra pro 2 hráče' }).count()).toBe(
+    1
+  );
 });
 
 test('"Ovládání" section heading is present', async () => {
@@ -53,14 +55,18 @@ test('Czech game details are rendered from JSON metadata', async () => {
 });
 
 test('canvas has width=1152 and height=648', async () => {
-  expect(await page.getAttribute('canvas#canvas', 'width')).toBe('1152');
-  expect(await page.getAttribute('canvas#canvas', 'height')).toBe('648');
+  expect(await page.getAttribute('[data-game-canvas]', 'width')).toBe('1152');
+  expect(await page.getAttribute('[data-game-canvas]', 'height')).toBe('648');
 });
 
 test('game assets are not loaded before pressing Play', async () => {
-  expect(await page.locator(`script[src="/games/pong/${pong.engineJs}"]`).count()).toBe(0);
-  expect(await page.locator('script[src="/games/pong/init.js"]').count()).toBe(0);
-  expect(await page.locator('#game-fullscreen').isVisible()).toBe(false);
+  expect(
+    await page.locator(`script[src="/games/pong/${pong.webBuilds.desktop.engineJs}"]`).count()
+  ).toBe(0);
+  expect(
+    await page.locator(`script[src="/games/pong/${pong.webBuilds.desktop.initJs}"]`).count()
+  ).toBe(0);
+  expect(await page.locator('[data-game-fullscreen]').isVisible()).toBe(false);
 });
 
 test('back link points to /cs/games/ with label "← Hry"', async () => {
@@ -70,6 +76,6 @@ test('back link points to /cs/games/ with label "← Hry"', async () => {
 });
 
 test('#game-wrapper has max-width:1152px inline style', async () => {
-  const style = await page.getAttribute('#game-wrapper', 'style');
+  const style = await page.getAttribute('#game-wrapper-desktop', 'style');
   expect(style).toMatch(/max-width:\s*1152px/);
 });

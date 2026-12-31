@@ -33,30 +33,40 @@ src/content/games/pong.json  →  /en/games/pong/
   },
   "players": { "min": 2, "max": 2 },
   "platforms": ["Web"],
-  "engineJs": "Pong.js",
-  "initJs": "init.js",
-  "viewportWidth": 1152,
-  "viewportHeight": 648
+  "webBuilds": {
+    "desktop": {
+      "engineJs": "desktop/Pong.js",
+      "initJs": "desktop/init.js",
+      "viewportWidth": 1152,
+      "viewportHeight": 648
+    },
+    "mobile": {
+      "engineJs": "mobile/Pong.js",
+      "initJs": "mobile/init.js",
+      "viewportWidth": 390,
+      "viewportHeight": 844
+    }
+  }
 }
 ```
 
-Game details, localized descriptions, and controls live in this JSON file. `releaseDate` is an optional ISO date. Godot entries use `engineJs` and `initJs` (defaults to `init.js`). Unity entries use `engineJs` for the WebGL loader and include a `unityConfig` object with `dataFile`, `frameworkFile`, `wasmFile`, `companyName`, `productName`, and `productVersion`.
+Game details, localized descriptions, and controls live in this JSON file. `releaseDate` is an optional ISO date. Add either or both `webBuilds.desktop` and `webBuilds.mobile`; each build has its own runtime paths and viewport dimensions. Godot builds set `engineJs` and `initJs`. Unity builds set `engineJs` for the WebGL loader and include a `unityConfig` object with `dataFile`, `frameworkFile`, `wasmFile`, `companyName`, `productName`, and `productVersion`.
 
 `en.controls` / `cs.controls` are arrays of strings rendered as bullet points on the game page. `players` supports a single count (`min` = `max`) or a range.
 
 ## Adding a game
 
-Use the matching interactive importer for Godot or Unity Web - Desktop builds:
+Use the matching interactive importer for a Godot web export or Unity Web build. Choose desktop or mobile, and run the importer once for each build you want to provide:
 
 ```bash
 # Godot
 python3 scripts/import-godot.py
 
-# Unity Web - Desktop
+# Unity Web - Desktop or Web - Mobile
 python3 scripts/import-unity.py
 ```
 
-The importers copy only the engine runtime assets to `public/games/{slug}/` and create the JSON entry here if it does not exist. On re-import, they refresh their runtime references while preserving the rest of the game metadata. See [`scripts/README.md`](../../../scripts/README.md) for details.
+The importers copy only the engine runtime assets to `public/games/{slug}/{variant}/` and create the JSON entry here if it does not exist. On re-import, they refresh only the selected variant while preserving other builds and game metadata. The game page shows tabs for available builds and stores the selected variant in the `version` URL parameter. See [`scripts/README.md`](../../../scripts/README.md) for details.
 
 ## Existing games
 

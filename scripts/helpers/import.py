@@ -36,6 +36,17 @@ def validate_slug(slug: str) -> str:
     return normalized
 
 
+def validate_build_variant(variant: str) -> str:
+    normalized = variant.strip().lower()
+    if normalized not in {"desktop", "mobile"}:
+        raise ValueError("Build variant must be 'desktop' or 'mobile'.")
+    return normalized
+
+
+def prompt_build_variant() -> str:
+    return validate_build_variant(prompt("Build variant (desktop/mobile)", default="desktop"))
+
+
 def parse_resolution(value: str) -> tuple[int, int]:
     match = re.fullmatch(r"\s*(\d+)\s*[xX×]\s*(\d+)\s*", value)
     if not match:
@@ -82,10 +93,8 @@ def default_game_data(
     name: str,
     game_id: int,
     engine: str,
-    engine_js: str,
-    width: int,
-    height: int,
-    engine_fields: Optional[dict[str, object]] = None,
+    variant: str,
+    build_data: dict[str, object],
 ) -> dict[str, object]:
     game_data: dict[str, object] = {
         "name": name,
@@ -104,11 +113,8 @@ def default_game_data(
         },
         "players": {"min": 1, "max": 1},
         "platforms": ["Web"],
-        "engineJs": engine_js,
-        "viewportWidth": width,
-        "viewportHeight": height,
+        "webBuilds": {validate_build_variant(variant): build_data},
     }
-    game_data.update(engine_fields or {})
     return game_data
 
 
@@ -133,7 +139,26 @@ def save_game_json(
         if not isinstance(game_data, dict):
             raise ValueError(f"Existing game JSON must contain an object: '{json_path}'.")
 
-        game_data.update(runtime_updates)
+        updates = runtime_updates.copy()
+        engine_update = updates.get("engine")
+        if engine_update is not None and game_data.get("engine") not in (
+            None,
+            engine_update,
+        ):
+            raise ValueError(
+                f"Cannot import a {engine_update} build into a game already using "
+                f"{game_data['engine']}."
+            )
+        builds_update = updates.pop("webBuilds", None)
+        if builds_update is not None:
+            if not isinstance(builds_update, dict):
+                raise ValueError("Runtime update 'webBuilds' must be an object.")
+            builds = game_data.setdefault("webBuilds", {})
+            if not isinstance(builds, dict):
+                raise ValueError("Existing game JSON 'webBuilds' must be an object.")
+            builds.update(builds_update)
+            game_data["webBuilds"] = builds
+        game_data.update(updates)
         json_path.write_text(
             json.dumps(game_data, indent=2, ensure_ascii=False) + "\n",
             encoding="utf-8",

@@ -1,11 +1,12 @@
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"/games/pong/index","experimentalVK":false,"fileSizes":{"index.pck":2060484,"index.wasm":32196286},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+(function () {
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"/games/pong/desktop/index","experimentalVK":false,"fileSizes":{"index.pck":2060484,"index.wasm":32196286},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
 (function () {
-	const statusOverlay = document.getElementById('status');
-	const statusProgress = document.getElementById('status-progress');
-	const statusNotice = document.getElementById('status-notice');
+	const statusOverlay = document.querySelector('[data-game-status]');
+	const statusProgress = document.querySelector('[data-game-progress]');
+	const statusNotice = document.querySelector('[data-game-notice]');
 
 	let initializing = true;
 	let statusMode = '';
@@ -101,3 +102,4 @@ const engine = new Engine(GODOT_CONFIG);
 		}, displayFailureNotice);
 	}
 }());
+})();
