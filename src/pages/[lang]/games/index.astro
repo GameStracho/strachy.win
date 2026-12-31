@@ -8,7 +8,7 @@ const { lang = 'en' } = Astro.params;
 const translate = useTranslations(lang as 'en' | 'cs');
 
 const games = (await getCollection('games'))
-  .sort((a, b) => a.data.number - b.data.number)
+  .sort((a, b) => a.data.id - b.data.id)
   .map((game) => ({
     name: game.data.name,
     engine: game.data.engine,
