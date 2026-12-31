@@ -2,7 +2,7 @@
 
 One JSON file per playable game. Each file is an entry in the `games` content collection and drives a card on the games page and a playable game route.
 
-See [`../README.md`](../README.md) for the collection schema, and [SPEC.md — Games](../../../SPEC.md#20-games-challenge) for the full feature description.
+See [`../README.md`](../README.md) for the collection schema, and [SPEC.md — Games](../../../docs/SPEC.md#20-games-challenge) for the full feature description.
 
 ## File naming
 
@@ -19,7 +19,7 @@ src/content/games/pong.json  →  /en/games/pong/
 {
   "name": "Pong",
   "engine": "Godot", // Godot, Unity, or Native
-  "number": 1,
+  "id": 1,
   "icon": "/images/games/game.svg",
   "en": {
     "genre": "Sports",
@@ -35,14 +35,12 @@ src/content/games/pong.json  →  /en/games/pong/
   "platforms": ["Web"],
   "webBuilds": {
     "desktop": {
-      "engineJs": "desktop/Pong.js",
-      "initJs": "desktop/init.js",
+      "entryHtml": "desktop/index.html",
       "viewportWidth": 1152,
       "viewportHeight": 648
     },
     "mobile": {
-      "engineJs": "mobile/Pong.js",
-      "initJs": "mobile/init.js",
+      "entryHtml": "mobile/index.html",
       "viewportWidth": 390,
       "viewportHeight": 844
     }
@@ -50,7 +48,7 @@ src/content/games/pong.json  →  /en/games/pong/
 }
 ```
 
-Game details, localized descriptions, and controls live in this JSON file. `releaseDate` is an optional ISO date. Add either or both `webBuilds.desktop` and `webBuilds.mobile`; each build has its own runtime paths and viewport dimensions. Godot builds set `engineJs` and `initJs`. Unity builds set `engineJs` for the WebGL loader and include a `unityConfig` object with `dataFile`, `frameworkFile`, `wasmFile`, `companyName`, `productName`, and `productVersion`.
+Game details, localized descriptions, and controls live in this JSON file. `releaseDate` is an optional ISO date. Add either or both `webBuilds.desktop` and `webBuilds.mobile`; each build points to its iframe `entryHtml` (relative to `/games/{slug}/`) and viewport dimensions.
 
 `en.controls` / `cs.controls` are arrays of strings rendered as bullet points on the game page. `players` supports a single count (`min` = `max`) or a range.
 
@@ -66,10 +64,11 @@ python3 scripts/import-godot.py
 python3 scripts/import-unity.py
 ```
 
-The importers copy only the engine runtime assets to `public/games/{slug}/{variant}/` and create the JSON entry here if it does not exist. On re-import, they refresh only the selected variant while preserving other builds and game metadata. The game page shows tabs for available builds and stores the selected variant in the `version` URL parameter. See [`scripts/README.md`](../../../scripts/README.md) for details.
+The importers copy the build assets and patched entry HTML to `public/games/{slug}/{variant}/` and create the JSON entry here if it does not exist. On re-import, they refresh only the selected variant while preserving other builds and game metadata. The game page shows tabs for available builds and stores the selected variant in the `version` URL parameter. See [`scripts/README.md`](../../../scripts/README.md) for required Godot 4.7 and Unity 6000.6 export settings and full details.
 
 ## Existing games
 
-| File | Game | # |
+| File | Game | ID |
 |---|---|---|
 | `pong.json` | Pong | 1 |
+| `tyrian.json` | Tyrian | 2 |

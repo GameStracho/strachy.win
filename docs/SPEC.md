@@ -306,9 +306,9 @@ Rules:
 
 ---
 
-## 20 Games Challenge
+## Games
 
-The games page includes playable games, including entries from the 20 Games Challenge. Each game is grouped by its Native, Godot, or Unity engine. Game metadata, localized descriptions, and controls are read from each game's JSON file.
+The games page includes playable games. Each game is grouped by its Native, Godot, or Unity engine. Game metadata, localized descriptions, and controls are read from each game's JSON file.
 
 ### Content structure
 
