@@ -2,11 +2,11 @@
 
 ### Added
 - Games page with Native, Godot, and Unity sections and searchable game cards
-- Play and fullscreen buttons to pages for exported games
+- Play and fullscreen buttons on pages for exported games
 - Playable web build of the `Tyrian` game
 - New `import-unity.py` script for importing builds from Unity
 - Desktop and mobile web-build variants with selectable game-page tabs
-- A new stage to CI/CD pipeline that executes Python tests
+- A new stage in the CI/CD pipeline that executes Python tests
 
 ### Changed
 - Updated visuals of pages for exported games
