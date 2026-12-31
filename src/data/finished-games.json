@@ -2121,5 +2121,17 @@
       "5x s hráči Nms + Domzak94 a/nebo Cpt. John 22",
       "nejvyšší dokončená obtížnost: Ascent 4 (sám), Ascent 3 (kooperace)"
     ]
+  },
+  {
+    "title": "Halo 4",
+    "releaseYear": 2012,
+    "developer": "343 Industries",
+    "platforms": ["Steam"],
+    "coverUrl": "https://m.media-amazon.com/images/M/MV5BNzA1MjAzMjM5OV5BMl5BanBnXkFtZTcwMzk3OTI2OA@@._V1_.jpg",
+    "firstFinishedYear": 2026,
+    "lastPlayedYear": 2026,
+    "rank": 170,
+    "hasAllAchievements": false,
+    "timesFinished": 1
   }
 ]
