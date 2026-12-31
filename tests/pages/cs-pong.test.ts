@@ -54,18 +54,17 @@ test('Czech game details are rendered from JSON metadata', async () => {
   expect(await page.locator('li', { hasText: 'Datum vydání:' }).count()).toBe(1);
 });
 
-test('canvas has width=1152 and height=648', async () => {
-  expect(await page.getAttribute('[data-game-canvas]', 'width')).toBe('1152');
-  expect(await page.getAttribute('[data-game-canvas]', 'height')).toBe('648');
+test('player has 1152x648 viewport metadata', async () => {
+  const player = page.locator('[data-game-player]');
+  expect(await player.getAttribute('data-game-width')).toBe('1152');
+  expect(await player.getAttribute('data-game-height')).toBe('648');
+  expect(await player.getAttribute('data-entry-url')).toBe(
+    `/games/pong/${pong.webBuilds.desktop.entryHtml}`
+  );
 });
 
 test('game assets are not loaded before pressing Play', async () => {
-  expect(
-    await page.locator(`script[src="/games/pong/${pong.webBuilds.desktop.engineJs}"]`).count()
-  ).toBe(0);
-  expect(
-    await page.locator(`script[src="/games/pong/${pong.webBuilds.desktop.initJs}"]`).count()
-  ).toBe(0);
+  expect(await page.locator('[data-game-frame-slot] iframe').count()).toBe(0);
   expect(await page.locator('[data-game-fullscreen]').isVisible()).toBe(false);
 });
 

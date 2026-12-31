@@ -7,15 +7,14 @@ describe('pong.json schema', () => {
     expect(pong.name.length).toBeGreaterThan(0);
   });
 
-  test('number is a positive integer equal to 1', () => {
-    expect(Number.isInteger(pong.number)).toBe(true);
-    expect(pong.number).toBeGreaterThan(0);
-    expect(pong.number).toBe(1);
+  test('id is a positive integer equal to 1', () => {
+    expect(Number.isInteger(pong.id)).toBe(true);
+    expect(pong.id).toBeGreaterThan(0);
+    expect(pong.id).toBe(1);
   });
 
-  test('has a desktop Godot build with its runtime and viewport metadata', () => {
-    expect(pong.webBuilds.desktop?.engineJs).toBe('index.js');
-    expect(pong.webBuilds.desktop?.initJs).toBe('init.js');
+  test('has a desktop Godot build with its entry HTML and viewport metadata', () => {
+    expect(pong.webBuilds.desktop?.entryHtml).toBe('desktop/index.html');
     expect(pong.webBuilds.desktop?.viewportWidth).toBe(1152);
     expect(pong.webBuilds.desktop?.viewportHeight).toBe(648);
   });

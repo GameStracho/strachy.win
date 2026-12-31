@@ -60,9 +60,12 @@ test('game card fits on narrow screens', async () => {
 });
 
 test('engine section title has a one-pixel divider', async () => {
-  const divider = page.locator('section > div > .h-px');
-  expect(await divider.count()).toBe(1);
-  expect(await divider.evaluate((element) => getComputedStyle(element).height)).toBe('1px');
+  const dividers = page.locator('section > div > .h-px');
+  expect(await dividers.count()).toBeGreaterThanOrEqual(1);
+  const heights = await dividers.evaluateAll((elements) =>
+    elements.map((element) => getComputedStyle(element).height)
+  );
+  expect(heights.every((height) => height === '1px')).toBe(true);
 });
 
 test('Games is linked in the navbar after Blog', async () => {

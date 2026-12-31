@@ -88,10 +88,14 @@ test('game information matches the rendered Markdown typography', async () => {
   }
 });
 
-test('canvas has width=1152 and height=648', async () => {
-  expect(await page.getAttribute('[data-game-canvas]', 'id')).toBe('game-canvas-desktop');
-  expect(await page.getAttribute('[data-game-canvas]', 'width')).toBe('1152');
-  expect(await page.getAttribute('[data-game-canvas]', 'height')).toBe('648');
+test('player has 1152x648 viewport metadata', async () => {
+  const player = page.locator('[data-game-player]');
+  expect(await player.getAttribute('id')).toBe('game-wrapper-desktop');
+  expect(await player.getAttribute('data-game-width')).toBe('1152');
+  expect(await player.getAttribute('data-game-height')).toBe('648');
+  expect(await player.getAttribute('data-entry-url')).toBe(
+    `/games/pong/${pong.webBuilds.desktop.entryHtml}`
+  );
 });
 
 test('selects the available desktop build and stores it in the URL', async () => {
@@ -105,8 +109,7 @@ test('selects the available desktop build and stores it in the URL', async () =>
 
 test('game assets load only after Play and fullscreen can be minimized', async () => {
   const desktopBuild = pong.webBuilds.desktop;
-  expect(await page.locator(`script[src="/games/pong/${desktopBuild.engineJs}"]`).count()).toBe(0);
-  expect(await page.locator(`script[src="/games/pong/${desktopBuild.initJs}"]`).count()).toBe(0);
+  expect(await page.locator('[data-game-frame-slot] iframe').count()).toBe(0);
   expect(await page.locator('[data-game-fullscreen]').isVisible()).toBe(false);
   expect(await page.locator('[data-game-play] use').getAttribute('href')).toBe(
     '/images/games/icons/play.svg#icon'
@@ -118,34 +121,18 @@ test('game assets load only after Play and fullscreen can be minimized', async (
   const originalTitle = await page.title();
   const originalFavicon = await page.locator('head link[rel~="icon"]').getAttribute('href');
 
-  const loadedScripts: string[] = [];
-  await page.route(`**/games/pong/${desktopBuild.engineJs}`, async (route) => {
-    loadedScripts.push('engine');
+  let loadedEntry = false;
+  await page.route(`**/games/pong/${desktopBuild.entryHtml}`, async (route) => {
+    loadedEntry = true;
     await route.fulfill({
-      contentType: 'application/javascript',
-      body: `document.title = 'Pong (DEBUG)';
-        const Engine = function () {};
-        const favicon = document.querySelector('head link[rel~="icon"]');
-        favicon?.setAttribute('href', '/games/pong/Pong.icon.png');
-        const injectedFavicon = document.createElement('link');
-        injectedFavicon.rel = 'icon';
-        injectedFavicon.href = '/games/pong/Pong.icon.png';
-        document.head.append(injectedFavicon);
-        window.pongEngineLoaded = true;`,
-    });
-  });
-  await page.route(`**/games/pong/${desktopBuild.initJs}`, async (route) => {
-    loadedScripts.push('init');
-    await route.fulfill({
-      contentType: 'application/javascript',
-      body: `if (typeof Engine !== 'function') throw new Error('Engine was not loaded before init');
-        document.querySelector('[data-game-status]')?.remove();`,
+      contentType: 'text/html',
+      body: '<!DOCTYPE html><html><head><title>Pong (DEBUG)</title></head><body>OK</body></html>',
     });
   });
 
   await page.locator('[data-game-play]').click();
   await page.getByRole('button', { name: 'Fullscreen' }).waitFor({ state: 'visible' });
-  expect(loadedScripts).toEqual(['engine', 'init']);
+  expect(loadedEntry).toBe(true);
   expect(await page.title()).toBe(originalTitle);
   expect(await page.locator('head link[rel~="icon"]').count()).toBe(1);
   expect(await page.locator('head link[rel~="icon"]').getAttribute('href')).toBe(originalFavicon);
@@ -156,7 +143,17 @@ test('game assets load only after Play and fullscreen can be minimized', async (
   expect(await minimizeButton.locator('use').getAttribute('href')).toBe(
     '/images/games/icons/minimize.svg#icon'
   );
+  const hitMinimize = await minimizeButton.evaluate((button) => {
+    const rect = button.getBoundingClientRect();
+    const topEl = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
+    return button.contains(topEl);
+  });
+  expect(hitMinimize).toBe(true);
+  expect(await page.locator('main').evaluate((el) => getComputedStyle(el).zIndex)).toBe('100');
+
   await minimizeButton.click();
+  expect(await minimizeButton.isVisible()).toBe(false);
+  expect(await page.locator('main').evaluate((el) => getComputedStyle(el).zIndex)).toBe('auto');
   expect(
     await page
       .locator('#game-wrapper-desktop')
@@ -187,35 +184,18 @@ test('game icon sits beside the left-aligned title', async () => {
 
 test('game page sections use consistent mb-8 spacing', async () => {
   const article = page.locator('article > .prose');
-  expect(await article.locator('h3').count()).toBe(4);
+  expect(await article.locator('h3').count()).toBe(3);
 
   const headings = await article
     .locator('h3')
     .evaluateAll((elements) => elements.map((element) => element.getAttribute('class')));
-  expect(headings).toEqual(['!mt-4', null, null, null]);
+  expect(headings).toEqual([null, null, '!mt-4']);
 
   const sections = article.locator(':scope > section');
-  expect(await sections.count()).toBe(3);
-  expect(await sections.nth(0).getAttribute('class')).toBe('mb-8');
+  expect(await sections.count()).toBe(4);
   expect(await sections.nth(1).getAttribute('class')).toBe('mb-8');
-  expect(await sections.nth(2).getAttribute('class')).toBeNull();
-
-  const spacing = await article.evaluate((root) => {
-    const header = root.querySelector('header');
-    const parametersHeading = root.querySelector('section h3');
-    if (!header || !parametersHeading)
-      throw new Error('Game header or Parameters heading is missing.');
-    const headingStyle = getComputedStyle(parametersHeading);
-    return {
-      gapAfterHeader:
-        parametersHeading.getBoundingClientRect().top - header.getBoundingClientRect().bottom,
-      headingMarginTop: headingStyle.marginTop,
-    };
-  });
-  expect(spacing).toEqual({
-    gapAfterHeader: 16,
-    headingMarginTop: '16px',
-  });
+  expect(await sections.nth(2).getAttribute('class')).toBe('mb-8');
+  expect(await sections.nth(3).getAttribute('class')).toBe('mb-8');
 });
 
 test('back link points to /en/games/ with label "← Games"', async () => {
@@ -229,91 +209,21 @@ test('#game-wrapper has max-width:1152px inline style', async () => {
   expect(style).toMatch(/max-width:\s*1152px/);
 });
 
-test('Unity WebGL loader receives asset URLs from the game JSON config', async () => {
-  await page.goto(`${BASE_URL}/en/games/pong/`);
-  await page.locator('#game-wrapper-desktop').evaluate((wrapper) => {
-    wrapper.setAttribute('data-game-engine', 'Unity');
-    wrapper.setAttribute(
-      'data-unity-config',
-      JSON.stringify({
-        dataFile: 'Build/Pong.data',
-        frameworkFile: 'Build/Pong.framework.js',
-        wasmFile: 'Build/Pong.wasm',
-        streamingAssetsDir: 'StreamingAssets',
-        companyName: 'Test',
-        productName: 'Pong',
-        productVersion: '1.0',
-      })
-    );
-  });
-  await page.evaluate(() => {
-    Object.defineProperty(window, 'AudioContext', {
-      configurable: true,
-      writable: true,
-      value: class {
-        state = 'suspended';
-        async resume() {
-          this.state = 'running';
-          (window as typeof window & { unityAudioResumeCount?: number }).unityAudioResumeCount =
-            ((window as typeof window & { unityAudioResumeCount?: number }).unityAudioResumeCount ??
-              0) + 1;
-        }
-      },
-    });
-  });
-  await page.route(`**/games/pong/${pong.webBuilds.desktop.engineJs}`, async (route) => {
-    await route.fulfill({
-      contentType: 'application/javascript',
-      body: `window.createUnityInstance = async (_canvas, config, progress) => {
-        window.unityConfigForTest = config;
-        window.unityAudioContextForTest = new AudioContext();
-        progress(1);
-        document.querySelector('[data-game-status]')?.remove();
-        return { Quit: async () => {} };
-      };`,
-    });
-  });
-
-  await page.locator('[data-game-play]').click();
-  await page.getByRole('button', { name: 'Fullscreen' }).waitFor({ state: 'visible' });
-  const config = await page.evaluate(
-    () =>
-      (window as typeof window & { unityConfigForTest?: Record<string, string> }).unityConfigForTest
+test('Unity game page renders iframe entry URLs for desktop and mobile builds', async () => {
+  await page.goto(`${BASE_URL}/en/games/tyrian/`);
+  expect(await page.getByRole('tab', { name: 'Desktop' }).getAttribute('aria-selected')).toBe(
+    'true'
   );
-  expect(config?.dataUrl).toBe('/games/pong/Build/Pong.data');
-  expect(config?.frameworkUrl).toBe('/games/pong/Build/Pong.framework.js');
-  expect(config?.codeUrl).toBe('/games/pong/Build/Pong.wasm');
-  expect(config?.streamingAssetsUrl).toBe('/games/pong/StreamingAssets');
-  expect(
-    await page.evaluate(
-      () =>
-        (
-          window as typeof window & {
-            unityAudioResumeCount?: number;
-            unityAudioContextForTest?: { state: string };
-          }
-        ).unityAudioContextForTest?.state
-    )
-  ).toBe('running');
-  await page.evaluate(() => {
-    const testWindow = window as typeof window & {
-      unityLateAudioContextForTest?: { state: string };
-    };
-    testWindow.unityLateAudioContextForTest = new AudioContext();
-    document
-      .querySelector('[data-game-canvas]')
-      ?.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }));
-  });
-  expect(
-    await page.evaluate(
-      () =>
-        (
-          window as typeof window & {
-            unityLateAudioContextForTest?: { state: string };
-          }
-        ).unityLateAudioContextForTest?.state
-    )
-  ).toBe('running');
+  expect(await page.locator('#game-wrapper-desktop').getAttribute('data-entry-url')).toBe(
+    '/games/tyrian/desktop/index.html'
+  );
+  expect(await page.locator('[data-game-frame-slot] iframe').count()).toBe(0);
+
+  await page.getByRole('tab', { name: 'Mobile' }).click();
+  expect(new URL(page.url()).searchParams.get('version')).toBe('mobile');
+  expect(await page.locator('#game-wrapper-mobile').getAttribute('data-entry-url')).toBe(
+    '/games/tyrian/mobile/index.html'
+  );
 });
 
 test('switching build tabs updates the URL and hides desktop controls', async () => {

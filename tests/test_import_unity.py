@@ -3,6 +3,7 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 SCRIPT_PATH = Path(__file__).resolve().parents[1] / "scripts" / "import-unity.py"
 SPEC = importlib.util.spec_from_file_location("import_unity", SCRIPT_PATH)
@@ -23,18 +24,29 @@ class ImportUnityTests(unittest.TestCase):
             streaming_assets.mkdir(parents=True)
             (build_dir / "index.html").write_text(
                 """
-                <script src="Build/Release.loader.js"></script>
-                <script>
-                  const config = {
-                    dataUrl: "Build/Release.data.br",
-                    frameworkUrl: "Build/Release.framework.js.br",
-                    codeUrl: "Build/Release.wasm.br",
-                    streamingAssetsUrl: "StreamingAssets",
-                    companyName: "Example Studio",
-                    productName: "Release Game",
-                    productVersion: "2.5"
-                  };
-                </script>
+                <!DOCTYPE html>
+                <html>
+                  <head><title>Release Game</title></head>
+                  <body>
+                    <div id="unity-container" class="unity-desktop">
+                      <div id="unity-fullscreen-container">
+                        <canvas id="unity-canvas" width="960" height="600"></canvas>
+                      </div>
+                    </div>
+                    <script src="Build/Release.loader.js"></script>
+                    <script>
+                      const config = {
+                        dataUrl: "Build/Release.data.br",
+                        frameworkUrl: "Build/Release.framework.js.br",
+                        codeUrl: "Build/Release.wasm.br",
+                        streamingAssetsUrl: "StreamingAssets",
+                        companyName: "Example Studio",
+                        productName: "Release Game",
+                        productVersion: "2.5"
+                      };
+                    </script>
+                  </body>
+                </html>
                 """,
                 encoding="utf-8",
             )
@@ -52,97 +64,116 @@ class ImportUnityTests(unittest.TestCase):
 
             public_dir = root / "public" / "games"
             content_dir = root / "src" / "content" / "games"
-            result = import_unity.import_build(
-                build_dir,
-                "Release Game",
-                9,
-                "release-game",
-                1920,
-                1080,
-                public_dir,
-                content_dir,
-            )
+            with (
+                mock.patch.object(import_unity, "PUBLIC_GAMES_DIR", public_dir),
+                mock.patch.object(import_unity, "CONTENT_GAMES_DIR", content_dir),
+            ):
+                result = import_unity.import_build(
+                    build_dir,
+                    "Release Game",
+                    9,
+                    "release-game",
+                    1920,
+                    1080,
+                )
 
-            expected_files = {
-                "Build/Release.loader.js",
-                "Build/Release.data.br",
-                "Build/Release.framework.js.br",
-                "Build/Release.wasm.br",
-            }
-            self.assertEqual(set(result["files"]), expected_files)
-            imported_assets = public_dir / "release-game"
-            self.assertEqual(
-                {
-                    path.relative_to(imported_assets).as_posix()
-                    for path in imported_assets.rglob("*")
-                    if path.is_file()
-                },
-                {f"desktop/{filename}" for filename in expected_files}
-                | {"desktop/StreamingAssets/aa/asset.bundle"},
-            )
+                expected_files = {
+                    "Build/Release.loader.js",
+                    "Build/Release.data.br",
+                    "Build/Release.framework.js.br",
+                    "Build/Release.wasm.br",
+                    "StreamingAssets/",
+                    "index.html",
+                }
+                self.assertEqual(result["entry_html"], "desktop/index.html")
+                self.assertEqual(set(result["files"]), expected_files)
+                self.assertTrue(result["json_created"])
+                self.assertTrue(result["needs_encoding_headers"])
+                self.assertFalse(result["uses_unityweb"])
 
-            json_path = content_dir / "release-game.json"
-            game_data = json.loads(json_path.read_text(encoding="utf-8"))
-            self.assertEqual(game_data["engine"], "Unity")
-            self.assertEqual(game_data["number"], 9)
-            desktop_build = game_data["webBuilds"]["desktop"]
-            self.assertEqual(desktop_build["engineJs"], "desktop/Build/Release.loader.js")
-            self.assertEqual(
-                desktop_build["unityConfig"],
-                {
-                    "dataFile": "desktop/Build/Release.data.br",
-                    "frameworkFile": "desktop/Build/Release.framework.js.br",
-                    "wasmFile": "desktop/Build/Release.wasm.br",
-                    "streamingAssetsDir": "desktop/StreamingAssets",
-                    "companyName": "Example Studio",
-                    "productName": "Release Game",
-                    "productVersion": "2.5",
-                },
-            )
-            self.assertEqual(desktop_build["viewportWidth"], 1920)
-            self.assertEqual(desktop_build["viewportHeight"], 1080)
+                imported_assets = public_dir / "release-game"
+                self.assertEqual(
+                    {
+                        path.relative_to(imported_assets).as_posix()
+                        for path in imported_assets.rglob("*")
+                        if path.is_file()
+                    },
+                    {
+                        "desktop/Build/Release.loader.js",
+                        "desktop/Build/Release.data.br",
+                        "desktop/Build/Release.framework.js.br",
+                        "desktop/Build/Release.wasm.br",
+                        "desktop/StreamingAssets/aa/asset.bundle",
+                        "desktop/index.html",
+                    },
+                )
 
-            game_data["en"]["description"] = "User-authored description."
-            game_data["webBuilds"]["desktop"]["engineJs"] = "stale.loader.js"
-            json_path.write_text(json.dumps(game_data), encoding="utf-8")
-            result = import_unity.import_build(
-                build_dir,
-                "Changed Name",
-                10,
-                "release-game",
-                1280,
-                720,
-                public_dir,
-                content_dir,
-            )
+                patched_html = (imported_assets / "desktop" / "index.html").read_text(
+                    encoding="utf-8"
+                )
+                self.assertIn("data-astro-iframe-patch", patched_html)
+                self.assertIn("#unity-fullscreen-container", patched_html)
+                self.assertIn("matchWebGLToCanvasSize: false,", patched_html)
+                self.assertIn('width="1920" height="1080"', patched_html)
 
-            self.assertFalse(result["json_created"])
-            updated_game_data = json.loads(json_path.read_text(encoding="utf-8"))
-            self.assertEqual(updated_game_data["name"], "Release Game")
-            self.assertEqual(updated_game_data["number"], 9)
-            self.assertEqual(
-                updated_game_data["webBuilds"]["desktop"]["engineJs"],
-                "desktop/Build/Release.loader.js",
-            )
-            self.assertEqual(updated_game_data["en"]["description"], "User-authored description.")
+                json_path = content_dir / "release-game.json"
+                game_data = json.loads(json_path.read_text(encoding="utf-8"))
+                self.assertEqual(game_data["engine"], "Unity")
+                self.assertEqual(game_data["id"], 9)
+                desktop_build = game_data["webBuilds"]["desktop"]
+                self.assertEqual(desktop_build["entryHtml"], "desktop/index.html")
+                self.assertEqual(desktop_build["viewportWidth"], 1920)
+                self.assertEqual(desktop_build["viewportHeight"], 1080)
 
-            import_unity.import_build(
-                build_dir,
-                "Changed Name",
-                10,
-                "release-game",
-                390,
-                844,
-                public_dir,
-                content_dir,
-                variant="mobile",
-            )
-            updated_game_data = json.loads(json_path.read_text(encoding="utf-8"))
-            self.assertEqual(set(updated_game_data["webBuilds"]), {"desktop", "mobile"})
-            self.assertEqual(
-                updated_game_data["webBuilds"]["mobile"]["viewportWidth"], 390
-            )
-            self.assertEqual(updated_game_data["en"]["description"], "User-authored description.")
+                game_data["en"]["description"] = "User-authored description."
+                game_data["webBuilds"]["desktop"]["entryHtml"] = "stale/index.html"
+                json_path.write_text(json.dumps(game_data), encoding="utf-8")
+                result = import_unity.import_build(
+                    build_dir,
+                    "Changed Name",
+                    10,
+                    "release-game",
+                    1280,
+                    720,
+                )
+
+                self.assertFalse(result["json_created"])
+                updated_game_data = json.loads(json_path.read_text(encoding="utf-8"))
+                self.assertEqual(updated_game_data["name"], "Release Game")
+                self.assertEqual(updated_game_data["id"], 9)
+                self.assertEqual(
+                    updated_game_data["webBuilds"]["desktop"]["entryHtml"],
+                    "desktop/index.html",
+                )
+                self.assertEqual(
+                    updated_game_data["webBuilds"]["desktop"]["viewportWidth"],
+                    1280,
+                )
+                self.assertEqual(
+                    updated_game_data["en"]["description"], "User-authored description."
+                )
+
+                import_unity.import_build(
+                    build_dir,
+                    "Changed Name",
+                    10,
+                    "release-game",
+                    390,
+                    844,
+                    variant="mobile",
+                )
+                updated_game_data = json.loads(json_path.read_text(encoding="utf-8"))
+                self.assertEqual(set(updated_game_data["webBuilds"]), {"desktop", "mobile"})
+                self.assertEqual(
+                    updated_game_data["webBuilds"]["mobile"]["entryHtml"],
+                    "mobile/index.html",
+                )
+                self.assertEqual(
+                    updated_game_data["webBuilds"]["mobile"]["viewportWidth"], 390
+                )
+                self.assertEqual(
+                    updated_game_data["en"]["description"], "User-authored description."
+                )
 
 
 if __name__ == "__main__":
